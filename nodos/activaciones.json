@@ -26116,6 +26116,13 @@
       "c": "Paris, FR",
       "la": 48.9,
       "lo": 2.3
+    },
+    "0xcd65b81ce45b5267d0f6a4f216bcc44a0abb2665": {
+      "t": 1795879620000,
+      "n": "Sectora Node Kolkata",
+      "c": "Kolkata, IN",
+      "la": 22.5,
+      "lo": 88.4
     }
   }
 }
