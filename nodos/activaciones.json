@@ -26123,6 +26123,13 @@
       "c": "Kolkata, IN",
       "la": 22.5,
       "lo": 88.4
+    },
+    "0xeccc6720182d444ba9745ba06a4fd209badad9c1": {
+      "t": 1795886720000,
+      "n": "Sectora Node Cuiaba",
+      "c": "Cuiaba, BR",
+      "la": -15.6,
+      "lo": -56.1
     }
   }
 }
