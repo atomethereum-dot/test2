@@ -26130,6 +26130,13 @@
       "c": "Cuiaba, BR",
       "la": -15.6,
       "lo": -56.1
+    },
+    "0x1fd97beecc8e4ab4a492d3e0b83fb944b133606b": {
+      "t": 1795926297000,
+      "n": "Sectora Node Caracas",
+      "c": "Caracas, VE",
+      "la": 10.5,
+      "lo": -66.9
     }
   }
 }
