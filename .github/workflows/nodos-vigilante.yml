@@ -1,0 +1,39 @@
+name: Nodos vigilante
+
+# Si GitHub corta la tarea "Nodos activados" (como el 29 de noviembre a las 03:02 UTC) y no queda
+# ninguna vuelta en marcha ni en cola, la vuelve a lanzar. Pasa cada 15 minutos y tarda unos segundos.
+# Solo mira y relanza: no toca la web, el staking, los rewards ni nodos/activaciones.json.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: nodos-vigilante
+  cancel-in-progress: true
+
+jobs:
+  vigila:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Relanzar "Nodos activados" si no hay ninguna vuelta activa
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref_name }}
+        run: |
+          activas=0
+          for s in in_progress queued pending waiting requested; do
+            n=$(gh run list --repo "$REPO" --workflow nodos-activados.yml --status "$s" --limit 5 --json databaseId --jq 'length' || echo 1)
+            activas=$((activas + n))
+          done
+          echo "Vueltas de Nodos activados en marcha o en cola: $activas"
+          if [ "$activas" -eq 0 ]; then
+            gh workflow run nodos-activados.yml --repo "$REPO" --ref "$REF"
+            echo "No habia ninguna: relanzada."
+          fi
