@@ -26137,6 +26137,13 @@
       "c": "Caracas, VE",
       "la": 10.5,
       "lo": -66.9
+    },
+    "0x7b81d869a238d453b7c54b7895b6b77d0dd8246e": {
+      "t": 1795956587000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "Sao Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
     }
   }
 }
