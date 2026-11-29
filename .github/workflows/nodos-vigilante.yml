@@ -34,6 +34,5 @@ jobs:
           done
           echo "Vueltas de Nodos activados en marcha o en cola: $activas"
           if [ "$activas" -eq 0 ]; then
-            gh workflow run nodos-activados.yml --repo "$REPO" --ref "$REF"
-            echo "No habia ninguna: relanzada."
+            gh workflow run nodos-activados.yml --repo "$REPO" --ref "$REF" && echo "No habia ninguna: relanzada." || echo "GitHub no respondio; se reintenta en 15 minutos."
           fi
