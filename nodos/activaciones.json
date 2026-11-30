@@ -26214,6 +26214,13 @@
       "c": "New York, US",
       "la": 40.7,
       "lo": -74
+    },
+    "0xa35bc3acaf93a2b631cfc8a7de8d17ccc99a47ab": {
+      "t": 1796055617000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "Sao Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
     }
   }
 }
