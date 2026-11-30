@@ -26207,6 +26207,13 @@
       "c": "Lisbon, PT",
       "la": 38.7,
       "lo": -9.1
+    },
+    "0x16988622c33d5cfc5a74203ab1e761e766007c11": {
+      "t": 1796019910000,
+      "n": "Sectora Node New York",
+      "c": "New York, US",
+      "la": 40.7,
+      "lo": -74
     }
   }
 }
