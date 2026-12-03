@@ -26326,6 +26326,13 @@
       "c": "Test, XX",
       "la": 48.8,
       "lo": 2.3
+    },
+    "0x1513726bf578e4a20af0d25353481cbeb9319bc7": {
+      "t": 1796338340000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "Sao Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
     }
   }
 }
