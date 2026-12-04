@@ -1627,6 +1627,19 @@
   .wh-lb-pq{margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--blue);border-radius:3px;font-size:14.5px;line-height:1.6;color:var(--wh-ink-2);
     background:color-mix(in srgb,rgba(21,105,255,.07),rgba(77,141,255,.12) calc(var(--tinta,0)*100%))}
   .wh-lb-pq b{font-weight:500;color:var(--wh-ink)}
+  .wh-lb-pqs{margin:12px 0 0}
+  .wh-lb-pqs-k{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--wh-ink-3);margin:0 0 8px}
+  .wh-lb-pql{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  @media (max-width:1180px){ .wh-lb-pql{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:640px){ .wh-lb-pql{grid-template-columns:minmax(0,1fr)} }
+  .wh-lb-pql li{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--wh-line);border-left:3px solid var(--blue);border-radius:3px}
+  .wh-lb-pql li > span{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--wh-blue)}
+  .wh-lb-pql li > b{font-weight:500;font-size:14px;color:var(--wh-ink)}
+  .wh-lb-pqr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 0;font-size:11px;letter-spacing:.08em;color:var(--wh-blue)}
+  .wh-lb-pqr b{font-weight:500;color:var(--wh-ink-3);text-transform:uppercase;letter-spacing:.14em;font-size:10px;margin-right:4px}
+  .wh-lb-pqr i{font-style:normal;color:var(--wh-ink-4)}
+  .wh-lb-what .wh-lb-pq{margin:14px 0 0}
+  .wh-lb-what .wh-lb-pqr{margin:10px 0 0;font-size:11px;line-height:1.4;color:var(--wh-blue)}
   .wh-lb-chips li{padding:6px 10px;border:1px solid var(--wh-line);border-radius:999px;font-size:10.5px;line-height:1.3;color:var(--wh-blue)}
   .wh-lb-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:clamp(8px,1vw,12px);margin-top:clamp(18px,2.4vw,28px)}
   .wh-lb-tile{display:flex;flex-direction:column;gap:2px;min-width:0;padding:clamp(14px,1.4vw,20px);border:1px solid var(--wh-line);border-radius:3px}
@@ -5893,7 +5906,7 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
           <span class="gs-crn c1" aria-hidden="true"></span><span class="gs-crn c2" aria-hidden="true"></span><span class="gs-crn c3" aria-hidden="true"></span><span class="gs-crn c4" aria-hidden="true"></span>
           <div class="wh-band mono"><span>Sectora Shield</span><b>SS·PQ·12·26</b></div>
           <div class="wh-media">
-            <video data-src="media/sectora-shield-post-quantum-en-1080p.mp4" data-src-m="media/sectora-shield-post-quantum-en-720p.mp4" muted playsinline preload="none" disableremoteplayback aria-label="Video: Sectora Shield, post-quantum security"></video>
+            <video data-src="media/sectora-shield-post-quantum-en-1080p-v2.mp4" data-src-m="media/sectora-shield-post-quantum-en-720p-v2.mp4" muted playsinline preload="none" disableremoteplayback aria-label="Video: Sectora Shield, post-quantum security"></video>
             <img class="film-cv" src="images/film-shield-cover.jpg" width="1920" height="1080" alt="Sectora Shield: post-quantum security. Migrate before the threat arrives, not after." loading="lazy" decoding="async">
             <button class="pr-snd wsh-snd" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Sound</span></button>
           </div>
@@ -5908,7 +5921,7 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
       </div>
       <div class="wh-lb-what">
         <h4>What is Sectora Shield?</h4>
-        <p>Sectora Shield is Sectora's post-quantum cybersecurity engine. It is built on NIST's new post-quantum cryptography standards (FIPS 203, 204 and 205) and protects custody, trading and live data across the whole network. It is running on testnet today and it is the security layer of SectoraEVM, whose mainnet launches on March 22, 2027.</p>
+        <p>Sectora Shield is Sectora's post-quantum cybersecurity engine. It is built on NIST's new post-quantum cryptography standards (FIPS 203, 204 and 205) and protects custody, trading and live data across the whole network. It is running on testnet today and it is the security layer of SectoraEVM.</p>
         <ul class="wh-lb-chips mono">
           <li>NIST post-quantum cryptography · FIPS 203 · 204 · 205</li>
           <li>Running on testnet</li>
@@ -5937,7 +5950,7 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
         </ol>
       </div>
       <div class="wh-lb-foot">
-        <p class="wh-sh-note"><span>Shield is running on testnet ahead of the SectoraEVM mainnet (March 22, 2027). We will keep adding new post-quantum technologies and publishing every step.</span></p>
+        <p class="wh-sh-note"><span>Shield is running on testnet ahead of the SectoraEVM mainnet. We will keep adding new post-quantum technologies and publishing every step.</span></p>
         <div class="wh-lb-cta">
           <a class="btn btn-primary mono" href="https://sectoraorg.com/security"><span>Open Sectora Shield</span><span class="arrow">→</span></a>
         </div>
@@ -5982,6 +5995,18 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
               <li>Every coin paired with #SECT</li>
             </ul>
             <p class="wh-lb-pq"><b>Post-quantum security.</b> <span>Every coin launched on SectoraEVM, and every coin that migrates to it, will be protected by Sectora Shield's post-quantum security.</span></p>
+            <div class="wh-lb-pqs">
+              <span class="wh-lb-pqs-k mono">Protections for every coin on SectoraEVM</span>
+              <ul class="wh-lb-pql">
+                <li><span class="mono">FIPS 203 · ML-KEM</span><b>Quantum-resistant channels</b></li>
+                <li><span class="mono">FIPS 204 · ML-DSA</span><b>Signatures that can't be forged</b></li>
+                <li><span class="mono">FIPS 205 · SLH-DSA</span><b>Custody records built to last</b></li>
+                <li><span class="mono">Integrity ledger</span><b>Continuous re-verification</b></li>
+                <li><span class="mono">On-chain monitoring</span><b>Abnormal outflows paused</b></li>
+                <li><span class="mono">Verify before you sign</span><b>No blind signatures</b></li>
+              </ul>
+              <p class="wh-lb-pqr mono"><b>Active response</b><span>Detect</span><i aria-hidden="true">→</i><span>Contain</span><i aria-hidden="true">→</i><span>Block</span><i aria-hidden="true">→</i><span>Re-verify</span></p>
+            </div>
           </div>
       <div class="wh-lb-how">
           <p class="wh-lb-p">You don't invest in #SECT here: you buy a coin. But every coin is priced in #SECT, so every purchase made with ETH or USDT first becomes a market buy of #SECT. At launch, 98% of that #SECT is locked forever in the coin's pool and can never be withdrawn. More coins means more #SECT bought and less #SECT in circulation.</p>
@@ -10925,7 +10950,7 @@ window.SECT_DPR = () => Math.min(window.devicePixelRatio || 1,
     if(pidiendo) return pidiendo;
     pidiendo = new Promise((ok, mal) => {
       const sc = document.createElement('script');
-      sc.src = 'i18n-home.js?v=20261204m';
+      sc.src = 'i18n-home.js?v=20261204p';
       sc.onload = () => { TR = window.__SECT_TR || {}; ok(TR); };
       sc.onerror = () => { pidiendo = null; mal(); };
       document.head.appendChild(sc);
