@@ -5967,9 +5967,9 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
       </div>
       <div class="wh-lb-what">
         <h4>What is Sectora Shield?</h4>
-        <p>Sectora Shield is Sectora's post-quantum cybersecurity engine. It is built on NIST's new standards (FIPS 203, 204 and 205) and protects custody, trading and live data across the whole network. It is running on testnet today and it is the security layer of SectoraEVM, whose mainnet launches on March 22, 2027.</p>
+        <p>Sectora Shield is Sectora's post-quantum cybersecurity engine. It is built on NIST's new post-quantum cryptography standards (FIPS 203, 204 and 205) and protects custody, trading and live data across the whole network. It is running on testnet today and it is the security layer of SectoraEVM, whose mainnet launches on March 22, 2027.</p>
         <ul class="wh-lb-chips mono">
-          <li>Built on NIST FIPS 203 · 204 · 205</li>
+          <li>NIST post-quantum cryptography · FIPS 203 · 204 · 205</li>
           <li>Running on testnet</li>
           <li>Security layer of SectoraEVM</li>
           <li>New technologies, published step by step</li>
@@ -6933,7 +6933,7 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
           <img src="images/press-watcherguru-poster.jpg" alt="Sectora press release on Watcher Guru" width="1280" height="720" loading="lazy" decoding="async">
         </div>
         <div class="dp-meta mono"><div><span class="k">Published</span><span class="v">Oct 15, 2026</span></div><div><span class="k">Release</span><span class="v">Final testing</span></div><div><span class="k">Section</span><span class="v">News</span></div></div>
-        <p class="dp-title">Sectora Shield is built on the NIST FIPS 203, 204 and 205 post-quantum standards.</p>
+        <p class="dp-title">Sectora Shield is built on the NIST FIPS 203, 204 and 205 post-quantum cryptography standards.</p>
         <a class="dp-go mono" href="https://watcher.guru/news/sectora-foundation-announces-final-testing-of-four-products-and-sect-token-availability-on-uniswap" target="_blank" rel="noopener noreferrer"><span>Read on Watcher Guru</span><span aria-hidden="true">↗</span></a>
       </article>
       <article class="dp reveal">
@@ -10921,7 +10921,7 @@ window.SECT_DPR = () => Math.min(window.devicePixelRatio || 1,
     if(pidiendo) return pidiendo;
     pidiendo = new Promise((ok, mal) => {
       const sc = document.createElement('script');
-      sc.src = 'i18n-home.js?v=20261204q';
+      sc.src = 'i18n-home.js?v=20261204c';
       sc.onload = () => { TR = window.__SECT_TR || {}; ok(TR); };
       sc.onerror = () => { pidiendo = null; mal(); };
       document.head.appendChild(sc);
