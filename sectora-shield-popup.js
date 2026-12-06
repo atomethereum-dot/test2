@@ -1,5 +1,5 @@
 /* Sectora — aviso de Sectora Shield (pruebas finales 11/15, tecnologia NIST y migraciones).
- * Se usa en la pagina principal y en /staking. Es un archivo aparte: no toca nada de la pagina,
+ * Se usa en la principal, /staking, /dashboard, SectoraScan, /airdrop, /myairdrop y /security. Es un archivo aparte: no toca nada de la pagina,
  * de los contratos ni de la consola de staking. Sale una vez por visita, 1,5 s despues de que
  * termina la intro de la pagina; en /staking espera a que se cierre el aviso de Sectora Labs.
  * Se cierra con "Ahora no", la x, el fondo o Escape. Sigue el idioma de la pagina (14 idiomas).
@@ -153,7 +153,11 @@
       "</div>";
     box.querySelector(".ssp-x").addEventListener("click", close);
     box.querySelector(".ssp-later").addEventListener("click", close);
+    var path = location.pathname;
+    if (/^\/security(\/|\/index\.html)?$/.test(path)) here(".ssp-go");
+    if (/^\/(explorer(\.html)?|sectorascan(\/|\/index\.html)?)$/.test(path)) here(".ssp-gd");
   }
+  function here(sel) { var a = box.querySelector(sel); if (a) a.addEventListener("click", function (e) { e.preventDefault(); close(); }); }
   function keys(e) {
     if (e.key === "Escape") { e.preventDefault(); close(); return; }
     if (e.key !== "Tab") return;
@@ -189,12 +193,23 @@
     setTimeout(function () { if (bd.parentNode) bd.parentNode.removeChild(bd); var s = document.getElementById("sspCss"); if (s) s.remove(); }, 350);
     if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
   }
-  /* espera a que termine la intro de la pagina (#intro, html.intro-lock); en /staking, ademas,
+  var INTROS = ["intro", "hni", "aint", "scanIntro", "shIntro"];
+  function introBusy() {
+    if (document.documentElement.classList.contains("intro-lock")) return true;
+    for (var i = 0; i < INTROS.length; i++) {
+      var el = document.getElementById(INTROS[i]);
+      if (!el || !el.getClientRects().length) continue;
+      var cs = getComputedStyle(el);
+      if (cs.display !== "none" && cs.visibility !== "hidden" && parseFloat(cs.opacity) > 0.05) return true;
+    }
+    return false;
+  }
+  /* espera a que termine la intro de la pagina (#intro, #hni, #aint, #scanIntro, #shIntro); en /staking, ademas,
      a que se cierre el aviso de Sectora Labs (.slp-bd), para que nunca salgan dos a la vez */
   function start() {
     var waited = 0;
     (function wait() {
-      var busy = document.getElementById("intro") || document.documentElement.classList.contains("intro-lock");
+      var busy = introBusy();
       if (busy && waited < 12000) { waited += 250; setTimeout(wait, 250); return; }
       setTimeout(function labs() {
         if (document.querySelector(".slp-bd")) { setTimeout(labs, 400); return; }
