@@ -124,6 +124,9 @@
        Es el mismo diseno en todas las pantallas de ordenador; si la pantalla es baja, fit() lo reduce entero para que quepa.
        En el movil y la tablet no cambia nada: todo esto solo aplica desde 900 px de ancho. */
     "@media (min-width:900px) and (min-height:480px){" +
+      /* sin desenfoque del fondo: con la pagina animada detras bajaba a la mitad los cuadros por segundo */
+      ".ssp-bd{background:rgba(0,0,0,.8);-webkit-backdrop-filter:none;backdrop-filter:none}" +
+      ".ssp-x{-webkit-backdrop-filter:none;backdrop-filter:none}" +
       ".ssp{width:min(820px,100%);border-radius:20px;font-weight:400;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 0 90px rgba(21,105,255,.14),0 40px 100px rgba(0,0,0,.75)}" +
       ".ssp-img{aspect-ratio:16/5;background:#000 url(" + IMG_WIDE + ") center/auto 100% no-repeat;border-radius:20px 20px 0 0;-webkit-mask-image:none;mask-image:none}" +
       ".ssp-pq{position:static;margin-top:6px;gap:9px;font-size:11px;letter-spacing:.24em}.ssp-pq svg{width:14px;height:14px}" +
