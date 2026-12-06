@@ -12,6 +12,7 @@
 
   var DONE = 11, TOTAL = 15;
   var IMG = "/images/shield-popup-2.jpg?v=1";
+  var IMG_WIDE = "/images/shield-popup-wide.jpg?v=1"; /* solo en ordenador: la intro en alta resolucion */
   var URL_SHIELD = "/security/", URL_SCAN = "/sectorascan/";
   var PQ_LINE = "Protected by post-quantum security"; /* va en ingles, como la imagen de la intro */
 
@@ -119,6 +120,29 @@
     "@media (max-height:820px){.ssp-img{aspect-ratio:7/3}.ssp-in{padding-top:8px}.ssp-prog{margin-top:10px}.ssp-lbl{margin-top:11px}.ssp-mig{margin-top:10px}.ssp-cta{margin-top:12px}.ssp-gd{margin-top:8px}}" +
     "@media (max-height:620px){.ssp-img{aspect-ratio:3/1}.ssp-pq{font-size:7.5px;letter-spacing:.14em}.ssp-in{padding-bottom:10px}.ssp-cta{margin-top:10px}.ssp-gd{margin-top:6px}}" +
     "@media (max-width:300px){.ssp-cta{flex-direction:column}.ssp-go,.ssp-later{flex:none;width:100%}}" +
+    /* ordenador: mas grande, en dos columnas, con la imagen de la intro en alta resolucion y letra algo mas gruesa.
+       Es el mismo diseno en todas las pantallas de ordenador; si la pantalla es baja, fit() lo reduce entero para que quepa.
+       En el movil y la tablet no cambia nada: todo esto solo aplica desde 900 px de ancho. */
+    "@media (min-width:900px) and (min-height:480px){" +
+      ".ssp{width:min(820px,100%);border-radius:20px;font-weight:400;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 0 90px rgba(21,105,255,.14),0 40px 100px rgba(0,0,0,.75)}" +
+      ".ssp-img{aspect-ratio:16/5;background:#000 url(" + IMG_WIDE + ") center/auto 100% no-repeat;border-radius:20px 20px 0 0;-webkit-mask-image:none;mask-image:none}" +
+      ".ssp-pq{position:static;margin-top:6px;gap:9px;font-size:11px;letter-spacing:.24em}.ssp-pq svg{width:14px;height:14px}" +
+      ".ssp-x{top:14px;right:14px;width:34px;height:34px}.ssp-x svg{width:12px;height:12px}[dir=rtl] .ssp-x{right:auto;left:14px}" +
+      ".ssp-in{display:grid;grid-template-columns:1fr 1.08fr;column-gap:44px;align-items:stretch;padding:18px 40px 22px}" +
+      ".ssp-l{display:flex;flex-direction:column}" +
+      ".ssp-eb{font-size:11px;letter-spacing:.18em;gap:9px}.ssp-eb i{width:6px;height:6px}" +
+      ".ssp h2{margin-top:12px;font-size:28px;line-height:1.22;font-weight:300}.ssp h2 b{font-weight:400;white-space:nowrap}" +
+      ".ssp-p{margin-top:10px;font-size:15px;line-height:1.6;font-weight:400;color:rgba(255,255,255,.66)}" +
+      ".ssp-prog{margin-top:auto;padding-top:16px}.ssp-ph{font-size:11px}.ssp-ph span:last-child{font-size:13px}.ssp-bar{gap:4px;margin-top:9px}.ssp-bar i{height:3px}" +
+      ".ssp-lbl{margin-top:22px;font-size:11px;letter-spacing:.16em}.ssp-r>.ssp-lbl:first-child{margin-top:2px}" +
+      ".ssp-tech{margin-top:10px}.ssp-tech div{padding:13px 0;padding-inline-start:14px}" +
+      ".ssp-tech b{font-size:15px;font-weight:500}.ssp-tech em{margin-top:3px;font-size:10.5px}.ssp-tech span{margin-top:4px;font-size:12.5px;font-weight:400}" +
+      ".ssp-mig{margin-top:18px}.ssp-mig .ssp-lbl{margin-top:0}.ssp-mig p.ssp-m{margin-top:8px;font-size:14.5px;line-height:1.6;font-weight:400;color:rgba(255,255,255,.62)}" +
+      ".ssp-f{grid-column:1/-1;display:flex;align-items:center;gap:28px;margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}" +
+      ".ssp-cta{flex:0 1 440px;margin-top:0;gap:10px}" +
+      ".ssp-cta a,.ssp-cta button{min-height:46px;padding:0 22px;border-radius:11px;font-size:15px;font-weight:500}" +
+      ".ssp-gd{margin:0;margin-inline-start:auto;font-size:13px;font-weight:400}" +
+    "}" +
     "@media (prefers-reduced-motion:reduce){.ssp-bd,.ssp{transition:none}}";
 
   var XICO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -147,14 +171,20 @@
       '<button type="button" class="ssp-x" aria-label="' + esc(T.close) + '">' + XICO + "</button>" +
       '<div class="ssp-hero"><div class="ssp-img" role="img" aria-label="Sectora Shield. Don\'t trust. Verify."></div><div class="ssp-pq">' + SHIELD + esc(PQ_LINE) + "</div></div>" +
       '<div class="ssp-in">' +
-        '<p class="ssp-eb"><i></i>' + esc(T.eb) + "</p>" +
-        '<h2 id="sspT">' + title(T.t) + "</h2>" +
-        '<p class="ssp-p">' + esc(T.p) + "</p>" +
-        '<div class="ssp-prog"><div class="ssp-ph"><span>' + esc(T.pl) + "</span><span>" + DONE + " / " + TOTAL + '</span></div><div class="ssp-bar">' + bar + "</div></div>" +
-        '<p class="ssp-lbl">' + esc(T.tl) + '</p><div class="ssp-tech">' + tech + "</div>" +
-        '<div class="ssp-mig"><p class="ssp-lbl">' + esc(T.ml) + '</p><p class="ssp-m">' + esc(T.m1) + " <span>" + esc(T.m2) + "</span></p></div>" +
-        '<div class="ssp-cta"><a class="ssp-go" href="' + URL_SHIELD + '" target="_blank" rel="noopener">' + esc(T.go) + '</a><button type="button" class="ssp-later">' + esc(T.later) + "</button></div>" +
-        '<a class="ssp-gd" href="' + URL_SCAN + '" target="_blank" rel="noopener">' + esc(T.gd) + " →</a>" +
+        '<div class="ssp-l">' +
+          '<p class="ssp-eb"><i></i>' + esc(T.eb) + "</p>" +
+          '<h2 id="sspT">' + title(T.t) + "</h2>" +
+          '<p class="ssp-p">' + esc(T.p) + "</p>" +
+          '<div class="ssp-prog"><div class="ssp-ph"><span>' + esc(T.pl) + "</span><span>" + DONE + " / " + TOTAL + '</span></div><div class="ssp-bar">' + bar + "</div></div>" +
+        "</div>" +
+        '<div class="ssp-r">' +
+          '<p class="ssp-lbl">' + esc(T.tl) + '</p><div class="ssp-tech">' + tech + "</div>" +
+          '<div class="ssp-mig"><p class="ssp-lbl">' + esc(T.ml) + '</p><p class="ssp-m">' + esc(T.m1) + " <span>" + esc(T.m2) + "</span></p></div>" +
+        "</div>" +
+        '<div class="ssp-f">' +
+          '<div class="ssp-cta"><a class="ssp-go" href="' + URL_SHIELD + '" target="_blank" rel="noopener">' + esc(T.go) + '</a><button type="button" class="ssp-later">' + esc(T.later) + "</button></div>" +
+          '<a class="ssp-gd" href="' + URL_SCAN + '" target="_blank" rel="noopener">' + esc(T.gd) + " →</a>" +
+        "</div>" +
       "</div>";
     box.querySelector(".ssp-x").addEventListener("click", close);
     box.querySelector(".ssp-later").addEventListener("click", close);
@@ -170,7 +200,24 @@
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
-  function relang() { if (box) { shownLang = ""; text(); } }
+  function relang() { if (box) { shownLang = ""; text(); fit(); } }
+  /* ordenador: el diseno es siempre el mismo; si la pantalla es baja (portatiles con barras del navegador),
+     se reduce entero con zoom para que quepa sin cortarse ni desplazarse. En el movil no hace nada. */
+  var DESK = "(min-width:900px) and (min-height:480px)", fitRaf = 0;
+  var CAN_ZOOM = !!(window.CSS && window.CSS.supports && window.CSS.supports("zoom", "0.9")); /* window.CSS: aqui CSS es el texto de estilos */
+  function fit() {
+    if (!box || closed) return;
+    box.style.zoom = ""; box.style.maxHeight = "";
+    if (!CAN_ZOOM || !(window.matchMedia && matchMedia(DESK).matches)) return;
+    var avail = window.innerHeight - 32;
+    box.style.maxHeight = "none";
+    var h = box.scrollHeight;
+    if (h <= avail) { box.style.maxHeight = ""; return; }
+    var z = Math.floor(Math.max(0.6, avail / h) * 1000) / 1000;
+    box.style.zoom = String(z);
+    if (h * z > avail) box.style.maxHeight = Math.floor(avail / z) + "px";   /* pantalla muy baja: se desplaza */
+  }
+  function refit() { if (window.cancelAnimationFrame) cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fit); }
   function open() {
     try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
     var st = document.createElement("style"); st.id = "sspCss"; st.textContent = CSS; document.head.appendChild(st);
@@ -179,6 +226,9 @@
     box = bd.firstChild;
     document.body.appendChild(bd);
     text();
+    fit();
+    window.addEventListener("resize", refit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
     bd.addEventListener("click", function (e) { if (e.target === bd) close(); });
     document.addEventListener("keydown", keys);
     window.addEventListener("sectora:lang", relang);                     /* /staking */
@@ -192,7 +242,7 @@
   }
   function close() {
     if (closed) return; closed = true;
-    document.removeEventListener("keydown", keys); window.removeEventListener("sectora:lang", relang);
+    document.removeEventListener("keydown", keys); window.removeEventListener("sectora:lang", relang); window.removeEventListener("resize", refit);
     if (mo) mo.disconnect();
     bd.classList.remove("on"); document.documentElement.style.overflow = "";
     setTimeout(function () { if (bd.parentNode) bd.parentNode.removeChild(bd); var s = document.getElementById("sspCss"); if (s) s.remove(); }, 350);
