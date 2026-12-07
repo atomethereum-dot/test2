@@ -26375,6 +26375,13 @@
       "c": "Jakarta, ID",
       "la": -6.2,
       "lo": 106.8
+    },
+    "0xff94883e8c2b0bcae728abba35defcda5fe5d7e4": {
+      "t": 1796648217000,
+      "n": "Sectora Node Madrid",
+      "c": "Madrid, ES",
+      "la": 40.4,
+      "lo": -3.7
     }
   }
 }
