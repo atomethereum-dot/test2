@@ -26382,6 +26382,13 @@
       "c": "Madrid, ES",
       "la": 40.4,
       "lo": -3.7
+    },
+    "0xbea931f4fa84b53cd5998ac1dc17d963cf8c3e85": {
+      "t": 1796667695000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "Sao Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
     }
   }
 }
