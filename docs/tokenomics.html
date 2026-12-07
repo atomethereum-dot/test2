@@ -92,6 +92,8 @@ h2{
 }
 p{margin:0 0 15px; max-width:66ch}
 p:last-child{margin-bottom:0}
+h3{font-weight:400; font-size:19px; letter-spacing:-.005em; margin:34px 0 8px}
+code{font-family:'IBM Plex Mono',monospace; font-size:.9em}
 
 /* tabla de datos */
 .tab{width:100%; border-collapse:collapse; margin:22px 0 0; font-size:15px}
@@ -209,6 +211,25 @@ footer p{max-width:70ch}
     <p class="note">Because the contract has no mint function and its ownership is renounced,
       total supply can only decrease. It cannot be increased by the foundation or by anyone else,
       under any condition.</p>
+
+    <h3 id="burn-contract">Burn contract</h3>
+    <p>The 25,000,000 $SECT of the reduction, 50% of the total supply, are already locked in a
+      dedicated burn contract. It has no owner and no withdrawal function: before 15 March 2027 no
+      one can move them, and from that date anyone can call <code>burn()</code>, which sends the
+      full balance to the dead address, where the tokens become permanently irrecoverable.</p>
+    <table class="tab">
+      <tr><td>Burn contract</td><td class="brk"><a href="https://etherscan.io/address/0xd9399875799312653adc1c38466d1354490da948#code" target="_blank" rel="noopener noreferrer">0xd9399875799312653adc1c38466d1354490da948</a></td></tr>
+      <tr><td>Tokens locked</td><td>25,000,001 $SECT (50% of supply)</td></tr>
+      <tr><td>Burn date</td><td>15 Mar 2027, 00:00 UTC</td></tr>
+      <tr><td>Destination</td><td class="brk">0x000000000000000000000000000000000000dEaD</td></tr>
+      <tr><td>Owner or admin</td><td class="none">None</td></tr>
+      <tr><td>Withdrawal function</td><td class="none">None</td></tr>
+      <tr><td>Source code</td><td>Verified on Etherscan</td></tr>
+    </table>
+    <p class="lock-cta">
+      <a href="https://etherscan.io/address/0xd9399875799312653adc1c38466d1354490da948#readContract" target="_blank" rel="noopener noreferrer">Check the locked balance on Etherscan &#8599;</a>
+      <a href="https://sectoraorg.com/burn/">Burn countdown &#8594;</a>
+    </p>
   </section>
 
   <section>

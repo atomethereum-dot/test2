@@ -5600,6 +5600,7 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
           <dt>Ticker</dt><dd><b>SECT</b></dd>
           <dt>Initial supply</dt><dd>50,000,000</dd>
           <dt>Supply after burn</dt><dd><b>25,000,000</b></dd>
+          <dt>Burn contract</dt><dd><a class="sheet-addr" href="https://etherscan.io/address/0xd9399875799312653adc1c38466d1354490da948#code" target="_blank" rel="noopener noreferrer">0xd939…a948 <i>↗</i></a></dd>
           <dt>Buy/Sell tax</dt><dd><b>0%</b></dd>
           <dt>Contract</dt><dd class="wh-ok">Renounced</dd>
           <dt>Address</dt><dd><a class="sheet-addr" href="https://etherscan.io/token/0x8c9984b06281f1ca9416e493c2e602aab08513db?a=0xa12a11fc202827b7c734cf2019f2c7a6cf061d69" target="_blank" rel="noopener noreferrer">0x8C99…13db <i>↗</i></a></dd>
@@ -10950,7 +10951,7 @@ window.SECT_DPR = () => Math.min(window.devicePixelRatio || 1,
     if(pidiendo) return pidiendo;
     pidiendo = new Promise((ok, mal) => {
       const sc = document.createElement('script');
-      sc.src = 'i18n-home.js?v=20261204p';
+      sc.src = 'i18n-home.js?v=20261207a';
       sc.onload = () => { TR = window.__SECT_TR || {}; ok(TR); };
       sc.onerror = () => { pidiendo = null; mal(); };
       document.head.appendChild(sc);
