@@ -26396,6 +26396,13 @@
       "c": "Shanghai, CN",
       "la": 31.2,
       "lo": 121.5
+    },
+    "0x9495036f8d24e8198e4878bd7ca63ea5e186e4ba": {
+      "t": 1796770247000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "São Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
     }
   }
 }
