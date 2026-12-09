@@ -26424,6 +26424,13 @@
       "c": "Sao Paulo, BR",
       "la": -23.5,
       "lo": -46.6
+    },
+    "0xab38418f302e03aadc30b2c49f7d7fb1d5b20772": {
+      "t": 1796782208000,
+      "n": "Sectora Node Fortaleza",
+      "c": "Fortaleza, BR",
+      "la": -3.7,
+      "lo": -38.5
     }
   }
 }
