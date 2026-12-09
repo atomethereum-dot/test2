@@ -26410,6 +26410,13 @@
       "c": "Paris, França",
       "la": 48.9,
       "lo": 2.3
+    },
+    "0xcbe778f3bc5bea46da5bbe94cc0b5335fab95dde": {
+      "t": 1796776553000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "Sao Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
     }
   }
 }
