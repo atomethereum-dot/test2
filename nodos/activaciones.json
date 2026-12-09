@@ -26417,6 +26417,13 @@
       "c": "Sao Paulo, BR",
       "la": -23.5,
       "lo": -46.6
+    },
+    "0x07ebcda2fd149f8fa4fa4b64cf3895e2420dc172": {
+      "t": 1796781782000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "Sao Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
     }
   }
 }
