@@ -26452,6 +26452,13 @@
       "c": "Sao Paulo, BR",
       "la": -23.5,
       "lo": -46.6
+    },
+    "0x0c51e3e7b3a13f091d70f6998d73a60b7f0622f0": {
+      "t": 1796829824000,
+      "n": "Sectora Node Recife",
+      "c": "Recife, BR",
+      "la": -8.1,
+      "lo": -34.9
     }
   }
 }
