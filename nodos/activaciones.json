@@ -26466,6 +26466,13 @@
       "c": "Sao Paulo, BR",
       "la": -23.5,
       "lo": -46.6
+    },
+    "0x30da27c72c3ba2ff0227a64ebaa280d6c4b4d72b": {
+      "t": 1796994151000,
+      "n": "Sectora Node Yerevan",
+      "c": "Yerevan, AM",
+      "la": 40.2,
+      "lo": 44.5
     }
   }
 }
