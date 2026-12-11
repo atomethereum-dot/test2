@@ -26473,6 +26473,13 @@
       "c": "Yerevan, AM",
       "la": 40.2,
       "lo": 44.5
+    },
+    "0x7bbfa46daa9fb70c3db92c21bcb691923e85b754": {
+      "t": 1797023886000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "São Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
     }
   }
 }
