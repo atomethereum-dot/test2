@@ -26494,6 +26494,13 @@
       "c": "Buenos Aires, AR",
       "la": -34.6,
       "lo": -58.5
+    },
+    "0x6cac587365eed5a747faca570e867432c39a339f": {
+      "t": 1797111883000,
+      "n": "Sectora Node Minsk",
+      "c": "Minsk, BY",
+      "la": 53.9,
+      "lo": 27.6
     }
   }
 }
