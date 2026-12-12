@@ -26487,6 +26487,13 @@
       "c": "Sao Paulo, BR",
       "la": -23.5,
       "lo": -46.6
+    },
+    "0x716f3178adb4ba266feabc6e757f63f4cfc0d17f": {
+      "t": 1797103598000,
+      "n": "Sectora Node Buenos Aires",
+      "c": "Buenos Aires, AR",
+      "la": -34.6,
+      "lo": -58.5
     }
   }
 }
