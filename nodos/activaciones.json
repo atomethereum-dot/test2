@@ -26501,6 +26501,13 @@
       "c": "Minsk, BY",
       "la": 53.9,
       "lo": 27.6
+    },
+    "0x3bcfa13ac5b7f383efc856b4e43419fe8cf643a6": {
+      "t": 1797154507000,
+      "n": "Sectora Node v1.0",
+      "c": "Vilnius, LT",
+      "la": 54.7,
+      "lo": 25.3
     }
   }
 }
