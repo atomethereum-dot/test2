@@ -49,7 +49,7 @@
 <script src="/analytics.js" defer></script>
 </head>
 <body>
-<!-- intro de Sectorascan: pruebas finales 11/15 (la 11 completada). El logo
+<!-- intro de Sectorascan: pruebas finales 12/15 (la 12 completada). El logo
      como pieza de metal pulido trazada por rayos en WebGL; luces de estudio la
      barren en cada prueba y al completarse la 10 la cara se enciende en azul. ~5 s, en cada
      visita; no aparece con "reducir movimiento". Sin WebGL queda el logo
@@ -136,9 +136,9 @@
     <div class="k m" id="siK">Latest final test · Security validators</div>
     <div class="nm" id="siNm"><span class="a" id="siNum">00</span><span class="b">/15</span></div>
     <div class="st">
-      <h2 id="siH2"><span class="g">Test 11 completed.</span><span class="v" id="siH2v"></span></h2>
+      <h2 id="siH2"><span class="g">Test 12 completed.</span><span class="v" id="siH2v"></span></h2>
       <p id="siP">Final testing of the Sectora L3 network is underway.</p>
-      <div class="chip" id="siChip"><svg viewBox="0 0 16 16"><path d="M2.5 8.5 6.2 12 13.5 4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Final tests · 11 / 15</div>
+      <div class="chip" id="siChip"><svg viewBox="0 0 16 16"><path d="M2.5 8.5 6.2 12 13.5 4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Final tests · 12 / 15</div>
       <div class="pq" id="siPq"><svg viewBox="0 0 16 16"><path d="M8 1.5 13.5 3.6v4.1c0 3.2-2.3 5.7-5.5 6.8C4.8 13.4 2.5 10.9 2.5 7.7V3.6Z" fill="none" stroke="#5ee7ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.6 8.1 7.3 9.8 10.6 6.4" fill="none" stroke="#5ee7ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Protected by Sectora Shield · Post-quantum security</span></div>
       <div class="sub m" id="siSub"><span>DEX interface · 100% complete</span><span>Sectora Labs interface · 100% complete</span></div>
     </div>
@@ -158,7 +158,7 @@
 
   /* guion: pruebas 01-09 a golpe; la 10 se verifica de 1.8 s a 3.3 s, cuando
      la pieza se enciende en azul */
-  var PASS=[.45,.6,.75,.9,1.05,1.2,1.35,1.5,1.65,1.8],V0=1.95,V1=3.3,HEAD=3.35,EXIT=4.75,END=5.35;
+  var PASS=[.45,.585,.72,.855,.99,1.125,1.26,1.395,1.53,1.665,1.8],V0=1.95,V1=3.3,HEAD=3.35,EXIT=4.75,END=5.35;
   var cl=function(v){return v<0?0:v>1?1:v;},seg=function(t,a,b){return cl((t-a)/(b-a));};
   var eo=function(k){return 1-Math.pow(1-k,3);},eio=function(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;};
   var lerp=function(a,b,k){return a+(b-a)*k;},pk=function(t,t0,d){var k=(t-t0)/d;return k<0||k>1?0:Math.pow(1-k,2.2);};
@@ -263,7 +263,7 @@
     fade(tp,seg(t,.1,.6),-8);fade(k,seg(t,.35,.85),10);k.textContent=scr(KT,seg(t,.35,1.1),t,3);
     nm.style.opacity=seg(t,.5,.9);
     var n=PASS.filter(function(x){return t>=x;}).length+(t>=V1?1:0);a.textContent=(n<10?'0':'')+n;a.classList.toggle('blue',t>=V1);
-    var kh=seg(t,HEAD,HEAD+.5);fade(h2,kh,14);h2.textContent=kh>0?scr('Test 11 completed.',seg(t,HEAD,HEAD+.55),t,9):'';
+    var kh=seg(t,HEAD,HEAD+.5);fade(h2,kh,14);h2.textContent=kh>0?scr('Test 12 completed.',seg(t,HEAD,HEAD+.55),t,9):'';
     fade(p,seg(t,HEAD+.18,HEAD+.65),12);fade(chip,seg(t,HEAD+.32,HEAD+.8),12);fade(pq,seg(t,HEAD+.4,HEAD+.88),12);fade(sub,seg(t,HEAD+.45,HEAD+.95),12);
     bt.style.opacity=seg(t,.2,.6);
     var bb=1-Math.pow(1-seg(t,.25,EXIT-.15),2.2);fill.style.transform='scaleX('+bb+')';pc.textContent=Math.round(bb*100)+'%';
