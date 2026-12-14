@@ -26508,6 +26508,13 @@
       "c": "Vilnius, LT",
       "la": 54.7,
       "lo": 25.3
+    },
+    "0x55c01bcb631f56eb1b82bed67b3405397027231d": {
+      "t": 1797237419000,
+      "n": "Sectora Node Jakarta",
+      "c": "Jakarta, ID",
+      "la": -6.2,
+      "lo": 106.8
     }
   }
 }
