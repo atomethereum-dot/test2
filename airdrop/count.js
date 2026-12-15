@@ -124,7 +124,9 @@
   }
   function logs(topic1) {
     var s = scan(LOGS, STAKING, [[T_DEP, T_WD], topic1 || null], DEPLOYED);
-    return topic1 ? s.catch(function () { return explorer("https://eth.blockscout.com/api", STAKING, topic1, [T_DEP, T_WD]); }) : s;
+    // respaldos para una wallet: Blockscout y, si tambien falla, Routescan (misma API publica, mismo formato)
+    return topic1 ? s.catch(function () { return explorer("https://eth.blockscout.com/api", STAKING, topic1, [T_DEP, T_WD]); })
+      .catch(function () { return explorer("https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api", STAKING, topic1, [T_DEP, T_WD]); }) : s;
   }
   // respaldo para los eventos de una wallet: la API publica de Blockscout (formato Etherscan, con la hora del bloque)
   function explorer(base, address, topic1, topic0s) {
@@ -195,9 +197,11 @@
   // momento un nodo recien activado: las paginas publicas no se conectan a ntfy. Vale la primera de cada wallet.
   var actP = null;
   function guardadas() {
-    return fetch(ACT_URL + "?m=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+    // con tiempo limite: si la descarga se cuelga, se sigue sin ella en vez de esperar para siempre
+    var ctl = new AbortController(), tm = setTimeout(function () { ctl.abort(); }, 12000);
+    return fetch(ACT_URL + "?m=" + Math.floor(Date.now() / 60000), { cache: "no-store", signal: ctl.signal })
       .then(function (r) { if (!r.ok) throw new Error("act"); return r.json(); })
-      .then(function (j) { return (j && j.nodos) || {}; });
+      .then(function (j) { clearTimeout(tm); return (j && j.nodos) || {}; }, function (e) { clearTimeout(tm); throw e; });
   }
   function texto(v, max) { return String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, max); }
   // misma validacion que .github/scripts/nodos-sync.mjs

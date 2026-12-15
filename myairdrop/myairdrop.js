@@ -152,21 +152,32 @@
       });
     }).catch(function () { return { st: "unknown" }; });
   }
+  // espera una promesa como mucho `ms`; si tarda o falla, sigue con null (la pagina nunca se queda en "Leyendo")
+  function late(p, ms) {
+    return new Promise(function (ok) {
+      var done = false, tm = setTimeout(function () { if (!done) { done = true; ok(null); } }, ms);
+      p.then(function (v) { if (!done) { done = true; clearTimeout(tm); ok(v); } }, function () { if (!done) { done = true; clearTimeout(tm); ok(null); } });
+    });
+  }
   function read(addr) {
     var a = pad(addr);
     var stake = call(MAINNET, STAKING, SEL.accountView + a).then(function (h) { return { staked: units(word(h, 0)), claim: units(word(h, 1)), wallet: units(word(h, 2)) }; });
-    var hist = C && C.wallet ? C.wallet(addr).catch(function () { return null; }) : Promise.resolve(null);
+    var histP = C && C.wallet ? C.wallet(addr).catch(function () { return null; }) : Promise.resolve(null);
     // nodo activado en el Dashboard: el registro publico de activaciones o, recien activado, el de este navegador
     var me = addr.toLowerCase();
     var act = C && C.activos ? C.activos().then(function (m) { return m[me] || null; }, function () { return null; }) : Promise.resolve(null);
-    return Promise.all([stake, readNode(addr), hist, act]).then(function (r) {
+    return Promise.all([stake, readNode(addr), late(histP, 20000), late(act, 12000)]).then(function (r) {
       var n = r[1], h = r[2], ac = r[3], loc = ac ? null : local(me);
       // la constancia publica tarda hasta 10 minutos: mientras tanto cuenta la de este navegador, como en el Dashboard
-      if (loc && h && C.junta && !(h.node && h.node.act)) h.node = C.junta(h.node, loc, me);
+      function fix(h) { if (loc && h && C.junta && !(h.node && h.node.act)) h.node = C.junta(h.node, loc, me); return h; }
+      h = fix(h);
       ac = ac || loc;
       if (ac) n = { st: "on", name: n.st === "on" && n.name ? n.name : ac.n, place: ac.c || "",
         at: n.at && (n.st === "on" || n.st === "paused") ? Math.min(n.at, ac.t) : ac.t };
-      return { addr: addr, stake: r[0], node: n, hist: h, at: Date.now() };
+      var d = { addr: addr, stake: r[0], node: n, hist: h, at: Date.now(), fix: fix };
+      // si el historial llego tarde, se completa la cuenta en cuanto llegue
+      if (!h) d.later = histP.then(function (x) { return x ? fix(x) : null; });
+      return d;
     });
   }
   function local(me) {
@@ -238,7 +249,19 @@
     try { localStorage.setItem("ma_addr", addr); } catch (e) {}
     if (!data || data.addr.toLowerCase() !== addr.toLowerCase()) app.innerHTML = '<p class="loading"><span class="spin"></span>' + esc(t("reading")) + "</p>";
     busy = true;
-    read(addr).then(function (d) { busy = false; if (cur !== addr) return; data = d; render(); })
+    read(addr).then(function (d) {
+      busy = false; if (cur !== addr) return; data = d; render();
+      // si el historial no llego (servidor caido o saturado), se reintenta solo: 3 veces, cada 20 s
+      var tries = 3;
+      function retry() {
+        if (cur !== addr || data !== d || d.hist || !(C && C.wallet) || tries-- <= 0) return;
+        setTimeout(function () {
+          if (cur !== addr || data !== d || d.hist) return;
+          C.wallet(addr).then(function (h) { if (h && cur === addr && data === d) { d.hist = d.fix(h); render(); } else retry(); }, retry);
+        }, 20000);
+      }
+      if (d.later) d.later.then(function (h) { if (h && cur === addr && data === d) { d.hist = h; render(); } else retry(); });
+    })
       .catch(function () { busy = false; if (cur === addr) start(t("err")); });
   }
 
