@@ -123,10 +123,12 @@
     });
   }
   function logs(topic1) {
-    var s = scan(LOGS, STAKING, [[T_DEP, T_WD], topic1 || null], DEPLOYED);
-    // respaldos para una wallet: Blockscout y, si tambien falla, Routescan (misma API publica, mismo formato)
-    return topic1 ? s.catch(function () { return explorer("https://eth.blockscout.com/api", STAKING, topic1, [T_DEP, T_WD]); })
-      .catch(function () { return explorer("https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api", STAKING, topic1, [T_DEP, T_WD]); }) : s;
+    if (!topic1) return scan(LOGS, STAKING, [[T_DEP, T_WD], null], DEPLOYED);
+    // una wallet: primero Blockscout (una sola consulta, con la hora de cada bloque); si falla, el recorrido por
+    // tramos en los nodos RPC (lento: muchas consultas) y, por ultimo, Routescan (misma API publica, mismo formato)
+    return explorer("https://eth.blockscout.com/api", STAKING, topic1, [T_DEP, T_WD])
+      .catch(function () { return scan(LOGS, STAKING, [[T_DEP, T_WD], topic1], DEPLOYED); })
+      .catch(function () { return explorer("https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api", STAKING, topic1, [T_DEP, T_WD]); });
   }
   // respaldo para los eventos de una wallet: la API publica de Blockscout (formato Etherscan, con la hora del bloque)
   function explorer(base, address, topic1, topic0s) {
