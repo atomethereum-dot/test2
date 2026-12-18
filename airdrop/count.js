@@ -196,7 +196,13 @@
     var list = Object.keys(nd).map(function (k) { return nd[k]; });
     if (!list.length) return Promise.resolve(nd);
     var since = Math.min.apply(null, list.map(function (n) { return n.at; }));
-    return scan(SEPOLIA, REGISTRY, [[T_OFF, T_ON, T_UPD], topic1 || null], since).then(function (l) { return times(SEPOLIA, l); }).then(function (x) {
+    // panel de conteo (todos los nodos): primero Blockscout de Sepolia, que da el historial completo en una consulta
+    // (los nodos RPC publicos ya no dan eventos antiguos sin token); si falla, el recorrido de antes.
+    // Mismos eventos, mismo calculo. Una sola wallet (paginas publicas): igual que antes.
+    var src = topic1 ? scan(SEPOLIA, REGISTRY, [[T_OFF, T_ON, T_UPD], topic1], since)
+      : explorerAll("https://eth-sepolia.blockscout.com/api", REGISTRY, [T_OFF, T_ON, T_UPD])
+          .catch(function () { return scan(SEPOLIA, REGISTRY, [[T_OFF, T_ON, T_UPD], null], since); });
+    return src.then(function (l) { return times(SEPOLIA, l); }).then(function (x) {
       var by = {};
       x.forEach(function (o) { var w = "0x" + o.l.topics[1].slice(26).toLowerCase(); (by[w] = by[w] || []).push({ t: o.t, on: o.l.topics[0] !== T_OFF }); });
       list.forEach(function (n) { n.spans = spans(n, by[n.who] || []); });
