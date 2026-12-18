@@ -26571,6 +26571,13 @@
       "c": "Kuala Lumpur, MY",
       "la": 3.2,
       "lo": 101.7
+    },
+    "0xfcc512dbe7ff5d8fc03c569a5bab3c0581625612": {
+      "t": 1797592948000,
+      "n": "Sectora Node Bucharest",
+      "c": "Bucharest, RO",
+      "la": 44.4,
+      "lo": 26.1
     }
   }
 }
