@@ -383,7 +383,26 @@
       return n ? history({ x: n }, pad(addr)).then(function () { return n; }) : null;
     }).catch(function () { return null; });
     return Promise.all([logs(pad(addr)).then(stamp), nd, activos()])
-      .then(function (r) { var a = addr.toLowerCase(); return { ev: r[0], node: junta(r[1] && Object.assign(r[1], { reg: true }), r[2][a], a) }; });
+      .then(function (r) { var a = addr.toLowerCase(), h = { ev: r[0], node: junta(r[1] && Object.assign(r[1], { reg: true }), r[2][a], a) }; reenvia(a, h); return h; });
+  }
+  // Activacion guardada en este navegador (la persona pulso "Activar mi nodo") que aun no esta en el registro: se
+  // reenvia en silencio el mismo aviso del Dashboard (wallet publica, nombre del nodo y ciudad; sin IP ni firmas), con la
+  // hora de su clic, desde cualquier pagina que lea la wallet (Dashboard, My Airdrop, Airdrop, Staking). Asi entran
+  // tambien quienes activaron mientras ntfy rechazaba los avisos (desde el 14/12) sin tener que hacer nada.
+  // Solo si la activacion tiene menos de 30 dias; como mucho una vez cada 20 minutos por wallet (la misma marca que usa
+  // el Dashboard, para no mandarlo dos veces). Los que ya estan en el registro no envian nada.
+  var AVISO = "https://sectora-avisos.sectoraorg.workers.dev/aviso";
+  function reenvia(a, h) {
+    try {
+      if (!root.localStorage || typeof fetch !== "function" || !h || (h.node && (h.node.act || h.node.reg))) return;
+      var loc = JSON.parse(root.localStorage.getItem("sectora:v2:node:" + a) || "null");
+      if (!loc || !loc.t || !(Date.now() - loc.t < 30 * DAY) || !isFinite(loc.lat) || !isFinite(loc.lon)) return;
+      var k = "sectora:v2:sent:" + a;
+      if (Date.now() - (+root.localStorage.getItem(k) || 0) < 20 * 60000) return;
+      root.localStorage.setItem(k, String(Date.now()));
+      var msg = JSON.stringify({ w: a, n: loc.name, c: loc.place || "", la: loc.lat, lo: loc.lon, t0: loc.t });
+      fetch(AVISO, { method: "POST", body: msg, keepalive: true }).catch(function () {});
+    } catch (e) {}
   }
   function everyone(onStep) {
     onStep && onStep("staking");
