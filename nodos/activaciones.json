@@ -26522,6 +26522,20 @@
       "c": "Yangon, MM",
       "la": 16.8,
       "lo": 96.2
+    },
+    "0xd818b7850b763cc0fe8e15324efccb5e297befde": {
+      "t": 1797579845000,
+      "n": "Sectora Node New York",
+      "c": "New York, US",
+      "la": 40.7,
+      "lo": -74
+    },
+    "0x8aa08a5a3cab846c4dcad3b1868470c9d890b101": {
+      "t": 1797579875000,
+      "n": "Sectora Node New York",
+      "c": "New York, US",
+      "la": 40.7,
+      "lo": -74
     }
   }
 }
