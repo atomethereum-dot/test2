@@ -26557,6 +26557,13 @@
       "c": "Makassar, ID",
       "la": -5.1,
       "lo": 119.4
+    },
+    "0x1c66143e2f6cfb5f41093a69abb55bee801e7ee7": {
+      "t": 1797581992000,
+      "n": "Sectora Node Kuala Lumpur",
+      "c": "Kuala Lumpur, MY",
+      "la": 3.2,
+      "lo": 101.7
     }
   }
 }
