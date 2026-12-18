@@ -26578,6 +26578,13 @@
       "c": "Bucharest, RO",
       "la": 44.4,
       "lo": 26.1
+    },
+    "0x0a0a86a9efdc6f9489cbe7e3506929a3ba62e79f": {
+      "t": 1797603119000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "Sao Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
     }
   }
 }
