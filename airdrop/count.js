@@ -128,18 +128,26 @@
     if (!topic1) return explorerAll("https://eth.blockscout.com/api", STAKING, [T_DEP, T_WD])
       .catch(function () { return explorerAll("https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api", STAKING, [T_DEP, T_WD]); })
       .catch(function () { return scan(LOGS, STAKING, [[T_DEP, T_WD], null], DEPLOYED, 5000); });
-    // una wallet: primero Blockscout (una sola consulta, con la hora de cada bloque); si falla, el recorrido por
-    // tramos en los nodos RPC (lento: muchas consultas) y, por ultimo, Routescan (misma API publica, mismo formato)
+    // una wallet: primero Blockscout (una sola consulta, con la hora de cada bloque; si pone limite, espera y
+    // reintenta una vez); si falla, Routescan (misma API publica, mismos datos) y, por ultimo, el recorrido por
+    // tramos en los nodos RPC (los publicos ya casi no dan eventos antiguos: lento y suele fallar)
     return explorer("https://eth.blockscout.com/api", STAKING, topic1, [T_DEP, T_WD])
-      .catch(function () { return scan(LOGS, STAKING, [[T_DEP, T_WD], topic1], DEPLOYED); })
-      .catch(function () { return explorer("https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api", STAKING, topic1, [T_DEP, T_WD]); });
+      .catch(function () { return explorer("https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api", STAKING, topic1, [T_DEP, T_WD]); })
+      .catch(function () { return scan(LOGS, STAKING, [[T_DEP, T_WD], topic1], DEPLOYED); });
   }
   // respaldo para los eventos de una wallet: la API publica de Blockscout (formato Etherscan, con la hora del bloque)
-  function explorer(base, address, topic1, topic0s) {
+  function explorer(base, address, topic1, topic0s, retry) {
     var ctl = new AbortController(), tm = setTimeout(function () { ctl.abort(); }, 20000);
     return fetch(base + "?module=logs&action=getLogs&fromBlock=0&toBlock=latest&address=" + address + "&topic1=" + topic1, { signal: ctl.signal })
-      .then(function (r) { clearTimeout(tm); return r.json(); }, function (e) { clearTimeout(tm); throw e; })
+      .then(function (r) {
+        clearTimeout(tm);
+        // limite de peticiones: se espera un momento y se reintenta una vez
+        if (r.status === 429 && !retry) return new Promise(function (ok) { setTimeout(ok, 2500); })
+          .then(function () { return explorer(base, address, topic1, topic0s, 1); }).then(function (l) { return { listo: l }; });
+        return r.json();
+      }, function (e) { clearTimeout(tm); throw e; })
       .then(function (j) {
+        if (j && j.listo) return j.listo;
         if (!j || !Array.isArray(j.result)) throw new Error("explorer");
         return j.result.filter(function (l) { return l.topics && topic0s.indexOf(String(l.topics[0]).toLowerCase()) >= 0; })
           .map(function (l) { return { topics: l.topics.filter(function (t) { return t; }), data: l.data, blockNumber: l.blockNumber, logIndex: l.logIndex || "0x0", transactionHash: l.transactionHash, blockTimestamp: l.timeStamp }; });
