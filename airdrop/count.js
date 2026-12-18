@@ -98,10 +98,10 @@
   function sect(big) { return Number(big / 10n ** 14n) / 1e4; }
 
   // eventos de un contrato desde `since`, por tramos (12 s por bloque); si el nodo rechaza el tramo, se parte a la mitad
-  function scan(urls, address, topics, since) {
+  function scan(urls, address, topics, since, step0) {
     return rpc(urls, "eth_blockNumber", []).then(function (h) {
       var latest = parseInt(h, 16), from = Math.max(0, latest - Math.ceil((Date.now() - since) / 12000) - 2000);
-      var all = [], step = 50000;
+      var all = [], step = step0 || 50000;
       function go(a) {
         if (a > latest) return Promise.resolve(all);
         var b = Math.min(latest, a + step - 1);
@@ -123,7 +123,11 @@
     });
   }
   function logs(topic1) {
-    if (!topic1) return scan(LOGS, STAKING, [[T_DEP, T_WD], null], DEPLOYED);
+    // todo el historial (panel de conteo): primero Blockscout, que lo da completo en una o pocas consultas;
+    // si falla, el recorrido por tramos en los nodos RPC (lento: los nodos publicos ya no aceptan tramos grandes)
+    if (!topic1) return explorerAll("https://eth.blockscout.com/api", STAKING, [T_DEP, T_WD])
+      .catch(function () { return explorerAll("https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api", STAKING, [T_DEP, T_WD]); })
+      .catch(function () { return scan(LOGS, STAKING, [[T_DEP, T_WD], null], DEPLOYED, 5000); });
     // una wallet: primero Blockscout (una sola consulta, con la hora de cada bloque); si falla, el recorrido por
     // tramos en los nodos RPC (lento: muchas consultas) y, por ultimo, Routescan (misma API publica, mismo formato)
     return explorer("https://eth.blockscout.com/api", STAKING, topic1, [T_DEP, T_WD])
@@ -140,6 +144,33 @@
         return j.result.filter(function (l) { return l.topics && topic0s.indexOf(String(l.topics[0]).toLowerCase()) >= 0; })
           .map(function (l) { return { topics: l.topics.filter(function (t) { return t; }), data: l.data, blockNumber: l.blockNumber, logIndex: l.logIndex || "0x0", transactionHash: l.transactionHash, blockTimestamp: l.timeStamp }; });
       });
+  }
+  // todos los eventos de un contrato en Blockscout, por paginas de 1.000 (cada pagina sigue desde el ultimo bloque leido)
+  function explorerAll(base, address, topic0s) {
+    var all = [], seen = {};
+    function page(from, n, retry) {
+      var ctl = new AbortController(), tm = setTimeout(function () { ctl.abort(); }, 45000);
+      return fetch(base + "?module=logs&action=getLogs&fromBlock=" + from + "&toBlock=latest&address=" + address, { signal: ctl.signal })
+        .then(function (r) {
+          clearTimeout(tm);
+          // limite de peticiones: se espera un momento y se reintenta (hasta 3 veces)
+          if (r.status === 429 && (retry || 0) < 3) return new Promise(function (ok) { setTimeout(ok, 2500 * ((retry || 0) + 1)); }).then(function () { return page(from, n, (retry || 0) + 1); }).then(function () { return { done: true }; });
+          return r.json();
+        }, function (e) { clearTimeout(tm); throw e; })
+        .then(function (j) {
+          if (j && j.done) return all;
+          if (!j || !Array.isArray(j.result)) throw new Error("explorer");
+          j.result.forEach(function (l) {
+            var k = l.transactionHash + ":" + (l.logIndex || "0x0");
+            if (seen[k] || !l.topics || topic0s.indexOf(String(l.topics[0]).toLowerCase()) < 0) return;
+            seen[k] = 1;
+            all.push({ topics: l.topics.filter(function (t) { return t; }), data: l.data, blockNumber: l.blockNumber, logIndex: l.logIndex || "0x0", transactionHash: l.transactionHash, blockTimestamp: l.timeStamp });
+          });
+          if (j.result.length >= 1000 && n < 50) return page(parseInt(j.result[j.result.length - 1].blockNumber, 16), n + 1);
+          return all;
+        });
+    }
+    return page(0, 0);
   }
   function stamp(list) {
     return times(LOGS, list).then(function (x) {
