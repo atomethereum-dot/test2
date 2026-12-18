@@ -18,7 +18,8 @@ const TOPIC = process.argv[2] || "sectora-hn-1ux29d4rgvyv5l";
 const FILE = process.argv[3] || "nodos/activaciones.json";
 const PEND = process.argv[4] || (/activaciones\.json$/.test(FILE) ? FILE.replace(/activaciones\.json$/, "pendientes.json") : FILE + ".pendientes.json");
 const SECT = "0x8c9984b06281f1ca9416e493c2e602aab08513db";
-const RECEPTOR = "https://sectora-avisos.sectoraorg.workers.dev/avisos";
+const RECEPTOR = process.env.RECEPTOR_URL || "https://sectora-avisos.sectoraorg.workers.dev/avisos";
+const DESDE_RECEPTOR = Date.UTC(2026, 11, 14);   // 14/12/2026: desde aqui ntfy rechazo los avisos del Dashboard
 const RPCS = ["https://ethereum-rpc.publicnode.com", "https://eth.llamarpc.com", "https://rpc.ankr.com/eth", "https://cloudflare-eth.com"];
 const H = 3600e3, RECHEQUEO = 6 * H, CADUCA = 30 * 24 * H, MAX_PEND = 6000, MAX_CHEQUEO = 1500;
 
@@ -47,7 +48,14 @@ else {
     if (!res.ok) throw new Error("receptor " + res.status);
     const lista = await res.json();
     for (const a of lista) {
-      txt += "\n" + JSON.stringify({ event: "message", time: Math.floor(Number(a.t) / 1000), message: JSON.stringify({ w: a.w, n: a.n, c: a.c, la: a.la, lo: a.lo }) });
+      const w = String(a.w || "").toLowerCase();
+      // los que ya estan en el registro no se tocan nunca desde el receptor (ni su fecha ni nada)
+      if (db.nodos[w]) continue;
+      // hora: la del clic guardada en el telefono, si es del 14/12 en adelante y no posterior a la llegada del
+      // aviso (asi no se les reinicia a los que activaron mientras ntfy rechazaba los avisos); si no, la del servidor
+      const t = Number(a.t), t0 = Number(a.t0);
+      const hora = isFinite(t0) && t0 >= DESDE_RECEPTOR && t0 <= t ? t0 : t;
+      txt += "\n" + JSON.stringify({ event: "message", time: Math.floor(hora / 1000), message: JSON.stringify({ w, n: a.n, c: a.c, la: a.la, lo: a.lo }) });
     }
     console.log("receptor:", lista.length, "avisos");
   } catch (e) { console.log("receptor no respondio:", e.message); }
