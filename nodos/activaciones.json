@@ -26585,6 +26585,13 @@
       "c": "Sao Paulo, BR",
       "la": -23.5,
       "lo": -46.6
+    },
+    "0xe201a1fc8344bc3bc5a6c6cf32aa94bebf33c12d": {
+      "t": 1797608855000,
+      "n": "Sectora Node Makassar",
+      "c": "Makassar, ID",
+      "la": -5.1,
+      "lo": 119.4
     }
   }
 }
