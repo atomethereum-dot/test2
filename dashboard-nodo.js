@@ -13,8 +13,10 @@
   var W0 = "At {l} level you had {g} SECT generated. Deposit your previous balance ({b} SECT in staking) and it runs again.", N0 = "Now: {l} level with {s} SECT in staking · prize {p} SECT.";
   var C0 = function () { return window.SACount; };
   var DAY = 864e5;
-  // aviso de activacion: lo recoge la tarea "Nodos activados" de GitHub (nodos/activaciones.json)
-  var NTFY = "https://ntfy.sh/sectora-hn-1ux29d4rgvyv5l";
+  // aviso de activacion: lo recoge la tarea "Nodos activados" de GitHub (nodos/activaciones.json).
+  // Va a nuestro receptor en Cloudflare: desde el 14/12 ntfy.sh rechaza los avisos enviados desde paginas web.
+  // Solo lleva la wallet publica, el nombre del nodo y la ciudad (de la zona horaria): nada de IP.
+  var AVISO = "https://sectora-avisos.sectoraorg.workers.dev/aviso";
   var est = null;          // { addr, carga } | { addr, r, nd, reg } | { addr, err }
   var turno = 0;
   // lo que el mercado necesita saber (mercado.js): wallet y nivel de staking
@@ -51,8 +53,8 @@
   function envia(addr, n) {
     var k = "sectora:v2:sent:" + addr.toLowerCase();
     try { if (Date.now() - (+localStorage.getItem(k) || 0) < 20 * 60000) return; localStorage.setItem(k, String(Date.now())); } catch (e) {}
-    var msg = JSON.stringify({ w: addr.toLowerCase(), n: n.name, c: n.place || "", la: n.lat, lo: n.lon });
-    try { fetch(NTFY, { method: "POST", body: msg, keepalive: true }).catch(function () {}); } catch (e) {}
+    var msg = JSON.stringify({ w: addr.toLowerCase(), n: n.name, c: n.place || "", la: n.lat, lo: n.lon, t0: n.t || 0 });
+    try { fetch(AVISO, { method: "POST", body: msg, keepalive: true }).catch(function () {}); } catch (e) {}
   }
   window.__v2Envia = envia;
   function fila(k, v) { return '<div class="row"><span class="lbl">' + esc(k) + "</span><b>" + v + "</b></div>"; }
@@ -304,9 +306,10 @@
       if (mio !== turno) return;
       var act = (w.node && w.node.act) || null;
       calcula(addr, w);
-      // activado en este navegador hace poco (lo pulso la persona) pero aun sin constancia publica: se reintenta
+      // activado en este navegador (lo pulso la persona) pero aun sin constancia publica: se reintenta
+      // (hasta 30 dias: asi entran tambien los que activaron mientras ntfy rechazaba los avisos, desde el 14/12)
       var loc = local(addr);
-      if (loc && !act && !est.reg && loc.t && Date.now() - loc.t < 12 * 36e5) envia(addr, loc);
+      if (loc && !act && !est.reg && loc.t && Date.now() - loc.t < 30 * 864e5) envia(addr, loc);
       pinta(); avisa({ addr: addr, lv: est.r.level, bal: est.r.bal, reg: est.reg, act: act });
     }).catch(function () { if (mio === turno) { est = { addr: addr, err: true }; pinta(); } });
   }

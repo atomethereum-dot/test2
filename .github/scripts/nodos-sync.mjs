@@ -18,6 +18,7 @@ const TOPIC = process.argv[2] || "sectora-hn-1ux29d4rgvyv5l";
 const FILE = process.argv[3] || "nodos/activaciones.json";
 const PEND = process.argv[4] || (/activaciones\.json$/.test(FILE) ? FILE.replace(/activaciones\.json$/, "pendientes.json") : FILE + ".pendientes.json");
 const SECT = "0x8c9984b06281f1ca9416e493c2e602aab08513db";
+const RECEPTOR = "https://sectora-avisos.sectoraorg.workers.dev/avisos";
 const RPCS = ["https://ethereum-rpc.publicnode.com", "https://eth.llamarpc.com", "https://rpc.ankr.com/eth", "https://cloudflare-eth.com"];
 const H = 3600e3, RECHEQUEO = 6 * H, CADUCA = 30 * 24 * H, MAX_PEND = 6000, MAX_CHEQUEO = 1500;
 
@@ -33,9 +34,23 @@ const ahora = Date.now();
 let txt;
 if (process.env.NTFY_FILE) txt = fs.readFileSync(process.env.NTFY_FILE, "utf8");
 else {
-  const res = await fetch(`https://ntfy.sh/${TOPIC}/json?poll=1&since=all`);
-  if (!res.ok) throw new Error("ntfy " + res.status);
-  txt = await res.text();
+  txt = "";
+  try {
+    const res = await fetch(`https://ntfy.sh/${TOPIC}/json?poll=1&since=all`);
+    if (!res.ok) throw new Error("ntfy " + res.status);
+    txt = await res.text();
+  } catch (e) { console.log("ntfy no respondio:", e.message); }
+  // receptor propio en Cloudflare: desde el 14/12 ntfy rechaza los avisos enviados desde paginas web, asi que el
+  // Dashboard los manda alli. Cada aviso entra como uno de ntfy, con la hora del servidor al recibirlo (misma regla).
+  try {
+    const res = await fetch(RECEPTOR, { cache: "no-store" });
+    if (!res.ok) throw new Error("receptor " + res.status);
+    const lista = await res.json();
+    for (const a of lista) {
+      txt += "\n" + JSON.stringify({ event: "message", time: Math.floor(Number(a.t) / 1000), message: JSON.stringify({ w: a.w, n: a.n, c: a.c, la: a.la, lo: a.lo }) });
+    }
+    console.log("receptor:", lista.length, "avisos");
+  } catch (e) { console.log("receptor no respondio:", e.message); }
 }
 const lineas = txt.split("\n").filter(Boolean);
 let nuevos = 0, malos = 0, enEspera = 0;
