@@ -26543,6 +26543,13 @@
       "c": "New York, US",
       "la": 40.7,
       "lo": -74
+    },
+    "0xd5e22daccaf4f394c367565a60f0e926e92e44a2": {
+      "t": 1797580736000,
+      "n": "Sectora Node Jakarta",
+      "c": "Jakarta, ID",
+      "la": -6.2,
+      "lo": 106.8
     }
   }
 }
