@@ -1,157 +1,172 @@
-/* Sectora — aviso de Sectora Shield (fases de prueba finales 12/15, lanzamiento pronto, tecnologia NIST y migraciones).
- * Se usa en la principal, /staking, /dashboard, SectoraScan, /airdrop, /myairdrop y /security. Es un archivo aparte: no toca nada de la pagina,
- * de los contratos ni de la consola de staking. Sale una vez por visita, 1,5 s despues de que
- * termina la intro de la pagina; en /staking espera a que se cierre el aviso de Sectora Labs.
+/* Sectora — aviso de la campana global de marketing 2027 (reemplaza al aviso de Sectora Shield en este mismo archivo,
+ * para que las paginas que ya lo cargan no cambien): presupuesto, quema del 50 % (15/03/2027), listados en exchanges
+ * centralizados y lanzamiento de SectoraEVM (sin fecha) con la seguridad poscuantica de Sectora Shield y Sectora Labs.
+ * Se usa en la principal, /staking, /dashboard, SectoraScan, /airdrop y /myairdrop. Mismo tamano que el aviso de Shield:
+ * 372 px en el movil (imagen 2:1) y 820 px en el ordenador (imagen 16:5, dos columnas).
+ * Es un archivo aparte: no toca nada de la pagina, de los contratos, del staking ni del airdrop.
+ * Sale una vez por visita, 1,5 s despues de la intro de la pagina; en /staking espera a que se cierre el aviso de Sectora Labs.
  * Se cierra con "Ahora no", la x, el fondo o Escape. Sigue el idioma de la pagina (14 idiomas).
- * ?shieldpopup=1 lo muestra siempre (para probar). */
+ * ?campaignpopup=1 lo muestra siempre (para probar). */
 (function () {
   "use strict";
-  var KEY = "sectora.shieldPopup1";
-  var FORCE = /[?&]shieldpopup=1/.test(location.search);
+  var KEY = "sectora.campaignPopup1";
+  var FORCE = /[?&]campaignpopup=1/.test(location.search);
   try { if (sessionStorage.getItem(KEY) === "1" && !FORCE) return; } catch (e) {}
 
-  var DONE = 12, TOTAL = 15;
-  var IMG = "/images/shield-popup-2.jpg?v=1";
-  var IMG_WIDE = "/images/shield-popup-wide.jpg?v=1"; /* solo en ordenador: la intro en alta resolucion */
-  var URL_SHIELD = "/security/", URL_SCAN = "/sectorascan/";
-  var PQ_LINE = "Protected by post-quantum security"; /* va en ingles, como la imagen de la intro */
+  var IMG = "/images/campaign-popup.jpg?v=1";
+  var IMG_WIDE = "/images/campaign-popup-wide.jpg?v=1"; /* solo en ordenador */
+  var BURN_AT = Date.UTC(2027, 2, 15, 0, 0, 0);          /* la misma hora que la cuenta regresiva de /burn */
+  var URL_BUY = "https://app.uniswap.org/swap?inputCurrency=0xdAC17F958D2ee523a2206206994597C13D831ec7&outputCurrency=0x8C9984B06281f1CA9416e493c2E602AaB08513db&chain=ethereum";
+  var URL_BURN = "/burn/";
 
   var TX = {
-    en: { eb: "SectoraEVM · Last final test phases", t: "Post-quantum security: <b>12 of 15</b> final test phases completed.", p: "Sectora Shield, the engine of SectoraEVM, already runs on testnet and is in its last round of tests.",
-      pl: "Final test phases", ln: "Launch · Coming soon", tl: "Post-quantum technology · NIST", k: ["Key exchange", "Digital signatures", "Hash-based signatures"], ml: "Migrations · Coming soon",
-      m1: "Once the tests are complete, migrations will open.", m2: "Every cryptocurrency, large or small, that migrates to or is created on SectoraEVM, and every real-world asset that is tokenized, will be protected with post-quantum security.",
-      go: "See Sectora Shield", later: "Not now", gd: "Follow the progress on SectoraScan", close: "Close" },
-    es: { eb: "SectoraEVM · Últimas fases de prueba", t: "Seguridad poscuántica: <b>12 de 15</b> fases de prueba finales completadas.", p: "Sectora Shield, el motor de SectoraEVM, ya funciona en testnet y está en su última ronda de pruebas.",
-      pl: "Fases de prueba finales", ln: "Lanzamiento · Pronto", tl: "Tecnología poscuántica · NIST", k: ["Intercambio de claves", "Firmas digitales", "Firmas basadas en hash"], ml: "Migraciones · Próximamente",
-      m1: "Al completar las pruebas se abrirán las migraciones.", m2: "Todas las criptomonedas, grandes o pequeñas, que migren o se creen dentro de SectoraEVM, y todos los activos reales que se tokenicen, estarán protegidos con seguridad poscuántica.",
-      go: "Ver Sectora Shield", later: "Ahora no", gd: "Seguir el avance en SectoraScan", close: "Cerrar" },
-    pt: { eb: "SectoraEVM · Últimas fases de teste", t: "Segurança pós-quântica: <b>12 de 15</b> fases de testes finais concluídas.", p: "O Sectora Shield, motor da SectoraEVM, já funciona em testnet e está na última rodada de testes.",
-      pl: "Fases de testes finais", ln: "Lançamento · Em breve", tl: "Tecnologia pós-quântica · NIST", k: ["Troca de chaves", "Assinaturas digitais", "Assinaturas baseadas em hash"], ml: "Migrações · Em breve",
-      m1: "Quando os testes terminarem, as migrações serão abertas.", m2: "Todas as criptomoedas, grandes ou pequenas, que migrarem ou forem criadas na SectoraEVM, e todos os ativos reais tokenizados, estarão protegidos com segurança pós-quântica.",
-      go: "Ver o Sectora Shield", later: "Agora não", gd: "Acompanhar o avanço no SectoraScan", close: "Fechar" },
-    fr: { eb: "SectoraEVM · Dernières phases de test", t: "Sécurité post-quantique : <b>12 sur 15</b> phases de tests finaux terminées.", p: "Sectora Shield, le moteur de SectoraEVM, fonctionne déjà sur le testnet et en est à sa dernière série de tests.",
-      pl: "Phases de tests finaux", ln: "Lancement · Bientôt", tl: "Technologie post-quantique · NIST", k: ["Échange de clés", "Signatures numériques", "Signatures basées sur le hachage"], ml: "Migrations · Bientôt",
-      m1: "Une fois les tests terminés, les migrations seront ouvertes.", m2: "Toutes les cryptomonnaies, grandes ou petites, qui migrent vers SectoraEVM ou y sont créées, ainsi que tous les actifs réels tokenisés, seront protégés par une sécurité post-quantique.",
-      go: "Voir Sectora Shield", later: "Plus tard", gd: "Suivre l’avancement sur SectoraScan", close: "Fermer" },
-    de: { eb: "SectoraEVM · Letzte Testphasen", t: "Post-Quanten-Sicherheit: <b>12 von 15</b> finalen Testphasen abgeschlossen.", p: "Sectora Shield, die Engine von SectoraEVM, läuft bereits im Testnet und befindet sich in der letzten Testrunde.",
-      pl: "Finale Testphasen", ln: "Start · Demnächst", tl: "Post-Quanten-Technologie · NIST", k: ["Schlüsselaustausch", "Digitale Signaturen", "Hash-basierte Signaturen"], ml: "Migrationen · Demnächst",
-      m1: "Sobald die Tests abgeschlossen sind, öffnen die Migrationen.", m2: "Jede Kryptowährung, ob groß oder klein, die zu SectoraEVM migriert oder dort erstellt wird, und jeder tokenisierte Sachwert wird mit Post-Quanten-Sicherheit geschützt.",
-      go: "Sectora Shield ansehen", later: "Nicht jetzt", gd: "Fortschritt auf SectoraScan verfolgen", close: "Schließen" },
-    it: { eb: "SectoraEVM · Ultime fasi di test", t: "Sicurezza post-quantistica: <b>12 su 15</b> fasi di test finali completate.", p: "Sectora Shield, il motore di SectoraEVM, funziona già sulla testnet ed è all’ultimo ciclo di test.",
-      pl: "Fasi di test finali", ln: "Lancio · Presto", tl: "Tecnologia post-quantistica · NIST", k: ["Scambio di chiavi", "Firme digitali", "Firme basate su hash"], ml: "Migrazioni · Presto",
-      m1: "Al termine dei test si apriranno le migrazioni.", m2: "Tutte le criptovalute, grandi o piccole, che migrano su SectoraEVM o vi vengono create, e tutti gli asset reali tokenizzati, saranno protetti con sicurezza post-quantistica.",
-      go: "Scopri Sectora Shield", later: "Non ora", gd: "Segui l’avanzamento su SectoraScan", close: "Chiudi" },
-    ru: { eb: "SectoraEVM · Последние этапы тестов", t: "Постквантовая безопасность: <b>12 из 15</b> финальных этапов тестов пройдено.", p: "Sectora Shield, движок SectoraEVM, уже работает в тестнете и проходит последний этап тестов.",
-      pl: "Финальные этапы тестов", ln: "Запуск · Скоро", tl: "Постквантовые технологии · NIST", k: ["Обмен ключами", "Цифровые подписи", "Подписи на основе хешей"], ml: "Миграции · Скоро",
-      m1: "После завершения тестов откроются миграции.", m2: "Все криптовалюты, большие и маленькие, которые перейдут в SectoraEVM или будут созданы в ней, а также все токенизированные реальные активы будут защищены постквантовой безопасностью.",
-      go: "Открыть Sectora Shield", later: "Не сейчас", gd: "Следить за прогрессом в SectoraScan", close: "Закрыть" },
-    zh: { eb: "SectoraEVM · 最后的测试阶段", t: "后量子安全：<b>15 个最终测试阶段已完成 12 个</b>。", p: "Sectora Shield 是 SectoraEVM 的安全引擎，已在测试网运行，正处于最后一轮测试。",
-      pl: "最终测试阶段", ln: "上线 · 即将推出", tl: "后量子技术 · NIST", k: ["密钥交换", "数字签名", "基于哈希的签名"], ml: "迁移 · 即将开放",
-      m1: "测试完成后将开放迁移。", m2: "所有迁移到 SectoraEVM 或在其上创建的加密货币（无论大小），以及所有代币化的现实世界资产，都将受到后量子安全的保护。",
-      go: "查看 Sectora Shield", later: "以后再说", gd: "在 SectoraScan 上关注进展", close: "关闭" },
-    ja: { eb: "SectoraEVM · 最後のテスト段階", t: "ポスト量子セキュリティ：最終テスト段階 <b>15段階中12段階</b> を完了。", p: "SectoraEVM のエンジンである Sectora Shield は、すでにテストネットで稼働しており、最後のテスト段階にあります。",
-      pl: "最終テスト段階", ln: "ローンチ · 近日", tl: "ポスト量子技術 · NIST", k: ["鍵交換", "デジタル署名", "ハッシュベース署名"], ml: "移行 · 近日開始",
-      m1: "テスト完了後、移行の受付を開始します。", m2: "SectoraEVM に移行する、または SectoraEVM 上で作成されるすべての暗号資産（大小を問わず）と、トークン化されるすべての実物資産は、ポスト量子セキュリティで保護されます。",
-      go: "Sectora Shield を見る", later: "後で", gd: "SectoraScan で進捗を見る", close: "閉じる" },
-    ko: { eb: "SectoraEVM · 마지막 테스트 단계", t: "포스트 양자 보안: 최종 테스트 단계 <b>15단계 중 12단계</b> 완료.", p: "SectoraEVM의 엔진인 Sectora Shield는 이미 테스트넷에서 작동 중이며 마지막 테스트 단계에 있습니다.",
-      pl: "최종 테스트 단계", ln: "출시 · 곧", tl: "포스트 양자 기술 · NIST", k: ["키 교환", "디지털 서명", "해시 기반 서명"], ml: "마이그레이션 · 곧 시작",
-      m1: "테스트가 완료되면 마이그레이션이 열립니다.", m2: "SectoraEVM으로 이전하거나 SectoraEVM에서 생성되는 모든 암호화폐(규모와 관계없이)와 토큰화되는 모든 실물 자산은 포스트 양자 보안으로 보호됩니다.",
-      go: "Sectora Shield 보기", later: "나중에", gd: "SectoraScan에서 진행 상황 보기", close: "닫기" },
-    ar: { eb: "SectoraEVM · المراحل الأخيرة من الاختبارات", t: "أمان ما بعد الكم: اكتمال <b>12 من 15</b> مرحلة من الاختبارات النهائية.", p: "يعمل Sectora Shield، محرك SectoraEVM، بالفعل على الشبكة التجريبية وهو في جولته الأخيرة من الاختبارات.",
-      pl: "مراحل الاختبارات النهائية", ln: "الإطلاق · قريبًا", tl: "تقنية ما بعد الكم · NIST", k: ["تبادل المفاتيح", "التوقيعات الرقمية", "توقيعات قائمة على التجزئة"], ml: "الترحيل · قريبًا",
-      m1: "عند اكتمال الاختبارات سيُفتح باب الترحيل.", m2: "ستكون جميع العملات المشفرة، الكبيرة والصغيرة، التي تنتقل إلى SectoraEVM أو تُنشأ عليها، وجميع الأصول الحقيقية التي تُرمَّز، محمية بأمان ما بعد الكم.",
-      go: "عرض Sectora Shield", later: "ليس الآن", gd: "تابع التقدم على SectoraScan", close: "إغلاق" },
-    hi: { eb: "SectoraEVM · अंतिम परीक्षण चरण", t: "पोस्ट-क्वांटम सुरक्षा: <b>15 में से 12</b> अंतिम परीक्षण चरण पूरे।", p: "Sectora Shield, SectoraEVM का इंजन, पहले से टेस्टनेट पर चल रहा है और परीक्षणों के अंतिम दौर में है।",
-      pl: "अंतिम परीक्षण चरण", ln: "लॉन्च · जल्द", tl: "पोस्ट-क्वांटम तकनीक · NIST", k: ["की एक्सचेंज", "डिजिटल हस्ताक्षर", "हैश-आधारित हस्ताक्षर"], ml: "माइग्रेशन · जल्द",
-      m1: "परीक्षण पूरे होने पर माइग्रेशन खुलेंगे।", m2: "SectoraEVM पर माइग्रेट होने वाली या उस पर बनने वाली हर क्रिप्टोकरेंसी, बड़ी हो या छोटी, और टोकनाइज़ होने वाली हर वास्तविक संपत्ति पोस्ट-क्वांटम सुरक्षा से सुरक्षित रहेगी।",
-      go: "Sectora Shield देखें", later: "अभी नहीं", gd: "SectoraScan पर प्रगति देखें", close: "बंद करें" },
-    tr: { eb: "SectoraEVM · Son test aşamaları", t: "Kuantum sonrası güvenlik: <b>15 son test aşamasından 12’si</b> tamamlandı.", p: "SectoraEVM’in motoru Sectora Shield, testnet’te çalışıyor ve son test turunda.",
-      pl: "Son test aşamaları", ln: "Lansman · Yakında", tl: "Kuantum sonrası teknoloji · NIST", k: ["Anahtar değişimi", "Dijital imzalar", "Hash tabanlı imzalar"], ml: "Geçişler · Yakında",
-      m1: "Testler tamamlandığında geçişler açılacak.", m2: "SectoraEVM’e geçen ya da SectoraEVM’de oluşturulan büyük veya küçük tüm kripto paralar ve tokenize edilen tüm gerçek varlıklar kuantum sonrası güvenlikle korunacak.",
-      go: "Sectora Shield’ı gör", later: "Şimdi değil", gd: "İlerlemeyi SectoraScan’de takip et", close: "Kapat" },
-    vi: { eb: "SectoraEVM · Các giai đoạn kiểm thử cuối", t: "Bảo mật hậu lượng tử: đã hoàn tất <b>12/15</b> giai đoạn kiểm thử cuối.", p: "Sectora Shield, động cơ của SectoraEVM, đã chạy trên testnet và đang ở vòng kiểm thử cuối cùng.",
-      pl: "Giai đoạn kiểm thử cuối", ln: "Ra mắt · Sắp tới", tl: "Công nghệ hậu lượng tử · NIST", k: ["Trao đổi khóa", "Chữ ký số", "Chữ ký dựa trên hàm băm"], ml: "Di chuyển · Sắp mở",
-      m1: "Khi hoàn tất kiểm thử, việc di chuyển sẽ được mở.", m2: "Mọi đồng tiền mã hóa, lớn hay nhỏ, chuyển sang hoặc được tạo trên SectoraEVM, cùng mọi tài sản thực được token hóa, sẽ được bảo vệ bằng bảo mật hậu lượng tử.",
-      go: "Xem Sectora Shield", later: "Để sau", gd: "Theo dõi tiến độ trên SectoraScan", close: "Đóng" }
+    en: { eb: "2027 · Global marketing campaign", t: "<b>$500,000+</b> to take Sectora to 17 markets worldwide.", p: "America, Europe, Africa and Asia. The campaign starts very soon.", pq: "Burn · CEX listings · SectoraEVM",
+      bl: "50% supply burn", bs: "One time, forever", dl: "{n} days left", d1: "1 day left", bdone: "Burn completed", nl: "What's coming",
+      c1: "Centralized exchange listings", c1s: "Very soon", c2: "SectoraEVM launch", c2s: "Coming soon", c2p: "Post-quantum security for every coin and every tokenized real-world asset.",
+      sh: "Post-quantum security · NIST", lb: "Token factory for creators", go: "Buy $SECT on Uniswap", later: "Not now", gd: "See the burn countdown", close: "Close" },
+    es: { eb: "2027 · Campaña global de marketing", t: "<b>$500,000+</b> para llevar Sectora a 17 mercados del mundo.", p: "América, Europa, África y Asia. La campaña empieza muy pronto.", pq: "Quema · Listados en CEX · SectoraEVM",
+      bl: "Quema del 50 %", bs: "Una sola vez, para siempre", dl: "Faltan {n} días", d1: "Falta 1 día", bdone: "Quema completada", nl: "Lo que viene",
+      c1: "Listados en exchanges centralizados", c1s: "Muy pronto", c2: "Lanzamiento de SectoraEVM", c2s: "Próximamente", c2p: "Seguridad poscuántica para cada moneda y cada activo real tokenizado.",
+      sh: "Seguridad poscuántica · NIST", lb: "Fábrica de tokens para creadores", go: "Comprar $SECT en Uniswap", later: "Ahora no", gd: "Ver la cuenta regresiva de la quema", close: "Cerrar" },
+    pt: { eb: "2027 · Campanha global de marketing", t: "<b>$500,000+</b> para levar a Sectora a 17 mercados no mundo.", p: "América, Europa, África e Ásia. A campanha começa muito em breve.", pq: "Queima · Listagens em CEX · SectoraEVM",
+      bl: "Queima de 50%", bs: "Uma única vez, para sempre", dl: "Faltam {n} dias", d1: "Falta 1 dia", bdone: "Queima concluída", nl: "O que vem por aí",
+      c1: "Listagens em exchanges centralizadas", c1s: "Muito em breve", c2: "Lançamento da SectoraEVM", c2s: "Em breve", c2p: "Segurança pós-quântica para cada moeda e cada ativo real tokenizado.",
+      sh: "Segurança pós-quântica · NIST", lb: "Fábrica de tokens para criadores", go: "Comprar $SECT na Uniswap", later: "Agora não", gd: "Ver a contagem regressiva da queima", close: "Fechar" },
+    fr: { eb: "2027 · Campagne marketing mondiale", t: "<b>$500,000+</b> pour porter Sectora sur 17 marchés dans le monde.", p: "Amérique, Europe, Afrique et Asie. La campagne commence très bientôt.", pq: "Burn · Listings CEX · SectoraEVM",
+      bl: "Burn de 50 %", bs: "Une seule fois, pour toujours", dl: "Plus que {n} jours", d1: "Plus qu’1 jour", bdone: "Burn effectué", nl: "La suite",
+      c1: "Listings sur des exchanges centralisés", c1s: "Très bientôt", c2: "Lancement de SectoraEVM", c2s: "Bientôt", c2p: "Une sécurité post-quantique pour chaque jeton et chaque actif réel tokenisé.",
+      sh: "Sécurité post-quantique · NIST", lb: "Fabrique de tokens pour créateurs", go: "Acheter du $SECT sur Uniswap", later: "Plus tard", gd: "Voir le compte à rebours du burn", close: "Fermer" },
+    de: { eb: "2027 · Globale Marketingkampagne", t: "<b>$500,000+</b>, um Sectora in 17 Märkte weltweit zu bringen.", p: "Amerika, Europa, Afrika und Asien. Die Kampagne startet sehr bald.", pq: "Burn · CEX-Listings · SectoraEVM",
+      bl: "Burn von 50 %", bs: "Einmalig und für immer", dl: "Noch {n} Tage", d1: "Noch 1 Tag", bdone: "Burn abgeschlossen", nl: "Was kommt",
+      c1: "Listings an zentralisierten Börsen", c1s: "Sehr bald", c2: "Start von SectoraEVM", c2s: "Demnächst", c2p: "Post-Quanten-Sicherheit für jeden Coin und jeden tokenisierten Sachwert.",
+      sh: "Post-Quanten-Sicherheit · NIST", lb: "Token-Fabrik für Creator", go: "$SECT auf Uniswap kaufen", later: "Nicht jetzt", gd: "Burn-Countdown ansehen", close: "Schließen" },
+    it: { eb: "2027 · Campagna di marketing globale", t: "<b>$500,000+</b> per portare Sectora in 17 mercati nel mondo.", p: "America, Europa, Africa e Asia. La campagna parte molto presto.", pq: "Burn · Listing su CEX · SectoraEVM",
+      bl: "Burn del 50%", bs: "Una sola volta, per sempre", dl: "Mancano {n} giorni", d1: "Manca 1 giorno", bdone: "Burn completato", nl: "Cosa arriva",
+      c1: "Listing sugli exchange centralizzati", c1s: "Molto presto", c2: "Lancio di SectoraEVM", c2s: "Presto", c2p: "Sicurezza post-quantistica per ogni moneta e ogni asset reale tokenizzato.",
+      sh: "Sicurezza post-quantistica · NIST", lb: "Fabbrica di token per creator", go: "Compra $SECT su Uniswap", later: "Non ora", gd: "Vedi il conto alla rovescia del burn", close: "Chiudi" },
+    ru: { eb: "2027 · Глобальная маркетинговая кампания", t: "<b>$500,000+</b>, чтобы вывести Sectora на 17 рынков мира.", p: "Америка, Европа, Африка и Азия. Кампания стартует совсем скоро.", pq: "Сжигание · Листинги на CEX · SectoraEVM",
+      bl: "Сжигание 50%", bs: "Один раз и навсегда", dl: "Осталось дней: {n}", d1: "Остался 1 день", bdone: "Сжигание завершено", nl: "Что дальше",
+      c1: "Листинги на централизованных биржах", c1s: "Совсем скоро", c2: "Запуск SectoraEVM", c2s: "Скоро", c2p: "Постквантовая безопасность для каждой монеты и каждого токенизированного реального актива.",
+      sh: "Постквантовая безопасность · NIST", lb: "Фабрика токенов для авторов", go: "Купить $SECT на Uniswap", later: "Не сейчас", gd: "Обратный отсчёт до сжигания", close: "Закрыть" },
+    zh: { eb: "2027 · 全球营销活动", t: "投入 <b>$500,000+</b>，将 Sectora 推向全球 17 个市场。", p: "覆盖美洲、欧洲、非洲和亚洲。活动即将开始。", pq: "销毁 · CEX 上线 · SectoraEVM",
+      bl: "销毁 50% 供应量", bs: "一次性，永久", dl: "还剩 {n} 天", d1: "还剩 1 天", bdone: "销毁已完成", nl: "即将到来",
+      c1: "中心化交易所上线", c1s: "很快", c2: "SectoraEVM 上线", c2s: "即将推出", c2p: "为每一枚代币和每一项代币化的现实世界资产提供后量子安全。",
+      sh: "后量子安全 · NIST", lb: "面向创作者的代币工厂", go: "在 Uniswap 购买 $SECT", later: "以后再说", gd: "查看销毁倒计时", close: "关闭" },
+    ja: { eb: "2027 · グローバル・マーケティング", t: "<b>$500,000+</b> を投じ、Sectora を世界 17 市場へ。", p: "アメリカ、ヨーロッパ、アフリカ、アジア。キャンペーンはまもなく始まります。", pq: "バーン · CEX上場 · SectoraEVM",
+      bl: "供給量の50%をバーン", bs: "一度きり、永久に", dl: "残り {n} 日", d1: "残り 1 日", bdone: "バーン完了", nl: "今後の予定",
+      c1: "中央集権型取引所への上場", c1s: "まもなく", c2: "SectoraEVM ローンチ", c2s: "近日", c2p: "すべてのコインと、トークン化されるすべての実物資産にポスト量子セキュリティを。",
+      sh: "ポスト量子セキュリティ · NIST", lb: "クリエイター向けトークン工場", go: "Uniswap で $SECT を購入", later: "後で", gd: "バーンのカウントダウンを見る", close: "閉じる" },
+    ko: { eb: "2027 · 글로벌 마케팅 캠페인", t: "<b>$500,000+</b>로 Sectora를 전 세계 17개 시장에 알립니다.", p: "미주, 유럽, 아프리카, 아시아. 캠페인이 곧 시작됩니다.", pq: "소각 · CEX 상장 · SectoraEVM",
+      bl: "공급량 50% 소각", bs: "단 한 번, 영구적으로", dl: "{n}일 남음", d1: "1일 남음", bdone: "소각 완료", nl: "다가오는 일정",
+      c1: "중앙화 거래소 상장", c1s: "곧 진행", c2: "SectoraEVM 출시", c2s: "곧 출시", c2p: "모든 코인과 토큰화되는 모든 실물 자산에 포스트 양자 보안을 제공합니다.",
+      sh: "포스트 양자 보안 · NIST", lb: "크리에이터를 위한 토큰 공장", go: "Uniswap에서 $SECT 구매", later: "나중에", gd: "소각 카운트다운 보기", close: "닫기" },
+    ar: { eb: "2027 · حملة تسويق عالمية", t: "<b>$500,000+</b> لنقل Sectora إلى 17 سوقًا حول العالم.", p: "الأمريكتان وأوروبا وأفريقيا وآسيا. تنطلق الحملة قريبًا جدًا.", pq: "الحرق · الإدراج في CEX · SectoraEVM",
+      bl: "حرق 50% من المعروض", bs: "مرة واحدة وإلى الأبد", dl: "الأيام المتبقية: {n}", d1: "متبقٍ يوم واحد", bdone: "اكتمل الحرق", nl: "ما القادم",
+      c1: "الإدراج في المنصات المركزية", c1s: "قريبًا جدًا", c2: "إطلاق SectoraEVM", c2s: "قريبًا", c2p: "أمان ما بعد الكم لكل عملة ولكل أصل حقيقي يتم ترميزه.",
+      sh: "أمان ما بعد الكم · NIST", lb: "مصنع الرموز للمبدعين", go: "اشترِ $SECT على Uniswap", later: "ليس الآن", gd: "العد التنازلي للحرق", close: "إغلاق" },
+    hi: { eb: "2027 · वैश्विक मार्केटिंग अभियान", t: "Sectora को दुनिया के 17 बाज़ारों तक ले जाने के लिए <b>$500,000+</b>।", p: "अमेरिका, यूरोप, अफ्रीका और एशिया। अभियान बहुत जल्द शुरू होगा।", pq: "बर्न · CEX लिस्टिंग · SectoraEVM",
+      bl: "सप्लाई का 50% बर्न", bs: "एक बार, हमेशा के लिए", dl: "{n} दिन बाकी", d1: "1 दिन बाकी", bdone: "बर्न पूरा हुआ", nl: "आगे क्या है",
+      c1: "सेंट्रलाइज़्ड एक्सचेंज लिस्टिंग", c1s: "बहुत जल्द", c2: "SectoraEVM लॉन्च", c2s: "जल्द", c2p: "हर कॉइन और टोकनाइज़ होने वाली हर वास्तविक संपत्ति के लिए पोस्ट-क्वांटम सुरक्षा।",
+      sh: "पोस्ट-क्वांटम सुरक्षा · NIST", lb: "क्रिएटर्स के लिए टोकन फ़ैक्टरी", go: "Uniswap पर $SECT खरीदें", later: "अभी नहीं", gd: "बर्न काउंटडाउन देखें", close: "बंद करें" },
+    tr: { eb: "2027 · Küresel pazarlama kampanyası", t: "Sectora’yı dünyada 17 pazara taşımak için <b>$500,000+</b>.", p: "Amerika, Avrupa, Afrika ve Asya. Kampanya çok yakında başlıyor.", pq: "Yakım · CEX listelemeleri · SectoraEVM",
+      bl: "%50 yakım", bs: "Tek seferlik, sonsuza dek", dl: "{n} gün kaldı", d1: "1 gün kaldı", bdone: "Yakım tamamlandı", nl: "Sırada ne var",
+      c1: "Merkezi borsalarda listelemeler", c1s: "Çok yakında", c2: "SectoraEVM lansmanı", c2s: "Yakında", c2p: "Her coin ve tokenize edilen her gerçek varlık için kuantum sonrası güvenlik.",
+      sh: "Kuantum sonrası güvenlik · NIST", lb: "Yaratıcılar için token fabrikası", go: "Uniswap’te $SECT al", later: "Şimdi değil", gd: "Yakım geri sayımını gör", close: "Kapat" },
+    vi: { eb: "2027 · Chiến dịch marketing toàn cầu", t: "<b>$500,000+</b> để đưa Sectora đến 17 thị trường trên thế giới.", p: "Châu Mỹ, châu Âu, châu Phi và châu Á. Chiến dịch sẽ bắt đầu rất sớm.", pq: "Đốt · Niêm yết CEX · SectoraEVM",
+      bl: "Đốt 50%", bs: "Một lần duy nhất, mãi mãi", dl: "Còn {n} ngày", d1: "Còn 1 ngày", bdone: "Đã đốt xong", nl: "Sắp tới",
+      c1: "Niêm yết trên sàn tập trung", c1s: "Rất sớm", c2: "Ra mắt SectoraEVM", c2s: "Sắp ra mắt", c2p: "Bảo mật hậu lượng tử cho mọi đồng coin và mọi tài sản thực được token hóa.",
+      sh: "Bảo mật hậu lượng tử · NIST", lb: "Nhà máy token cho nhà sáng tạo", go: "Mua $SECT trên Uniswap", later: "Để sau", gd: "Xem đếm ngược đốt token", close: "Đóng" }
   };
-  var TECH = [["ML-KEM", "FIPS 203"], ["ML-DSA", "FIPS 204"], ["SLH-DSA", "FIPS 205"]];
+  var SEG = 20; /* barra de la quema: 20 bloques, la mitad se quema */
 
   var CSS =
-    ".ssp-bd{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s ease}" +
-    ".ssp-bd.on{opacity:1}" +
-    ".ssp{position:relative;width:min(372px,100%);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;scrollbar-width:none;box-sizing:border-box;background:#000;color:#fff;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 64px rgba(0,0,0,.7);font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;text-align:start;line-height:normal;letter-spacing:normal;transform:translateY(10px) scale(.97);transition:transform .4s cubic-bezier(.2,.9,.25,1.05)}" +
-    ".ssp::-webkit-scrollbar{display:none}.ssp:focus{outline:none}.ssp-bd.on .ssp{transform:none}.ssp *{box-sizing:border-box}" +
-    ".ssp-hero{position:relative}" +
-    ".ssp-img{aspect-ratio:2/1;background:#000 url(" + IMG + ") center/auto 100% no-repeat;border-radius:16px 16px 0 0;" +
+    ".scp-bd{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s ease}" +
+    ".scp-bd.on{opacity:1}" +
+    ".scp{position:relative;width:min(372px,100%);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;scrollbar-width:none;box-sizing:border-box;background:#000;color:#fff;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 64px rgba(0,0,0,.7);font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;text-align:start;line-height:normal;letter-spacing:normal;transform:translateY(10px) scale(.97);transition:transform .4s cubic-bezier(.2,.9,.25,1.05)}" +
+    ".scp::-webkit-scrollbar{display:none}.scp:focus{outline:none}.scp-bd.on .scp{transform:none}.scp *{box-sizing:border-box}" +
+    ".scp-hero{position:relative}" +
+    ".scp-img{aspect-ratio:2/1;background:#000 url(" + IMG + ") center/auto 100% no-repeat;border-radius:16px 16px 0 0;" +
       "-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}" +
-    ".ssp-pq{position:absolute;left:0;right:0;top:86%;display:flex;align-items:center;justify-content:center;gap:6px;direction:ltr;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#9cc0ff}" +
-    ".ssp-pq svg{width:11px;height:11px;flex:none;color:#3d86ff}" +
-    ".ssp-x{position:absolute;top:10px;right:10px;z-index:2;width:26px;height:26px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(0,0,0,.45);color:rgba(255,255,255,.75);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}" +
-    ".ssp-x:hover{color:#fff;background:rgba(0,0,0,.65)}.ssp-x svg{width:10px;height:10px}[dir=rtl] .ssp-x{right:auto;left:10px}" +
-    ".ssp-in{padding:10px 20px 16px}" +
-    ".ssp-eb{display:flex;align-items:center;gap:7px;margin:0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.66)}" +
-    ".ssp-eb i{width:6px;height:6px;border-radius:50%;background:#f5a524;flex:none}" +
-    ".ssp h2{margin:8px 0 0;padding:0;font-family:inherit;font-size:20.5px;line-height:1.27;font-weight:400;letter-spacing:-.01em;color:#fff;text-transform:none;overflow-wrap:anywhere}" +
-    ".ssp h2 b{font-weight:600;color:#5b9bff}" +
-    ".ssp-p{margin:7px 0 0;font-size:13.5px;line-height:1.5;font-weight:400;color:rgba(255,255,255,.74)}" +
-    ".ssp-prog{margin-top:13px}" +
-    ".ssp-ph{display:flex;justify-content:space-between;align-items:baseline;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.62)}" +
-    ".ssp-ph span:last-child{direction:ltr;letter-spacing:.04em;color:#fff;font-size:13px;font-weight:600}" +
-    ".ssp-bar{display:grid;grid-template-columns:repeat(" + TOTAL + ",1fr);gap:3px;margin-top:6px;direction:ltr}" +
-    ".ssp-bar i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.12)}.ssp-bar i.ok{background:#3d86ff}" +
-    ".ssp-ln{display:flex;align-items:center;gap:7px;margin:9px 0 0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#5b9bff}" +
-    ".ssp-ln i{width:6px;height:6px;border-radius:50%;background:#3d86ff;box-shadow:0 0 0 3px rgba(61,134,255,.18);flex:none}" +
-    ".ssp-lbl{margin:13px 0 0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;font-size:10px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.62)}" +
-    ".ssp-tech{display:grid;grid-template-columns:repeat(3,1fr);margin-top:7px;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}" +
-    ".ssp-tech div{padding:8px 0;padding-inline-start:9px}.ssp-tech div:first-child{padding-inline-start:0}" +
-    ".ssp-tech div+div{border-inline-start:1px solid rgba(255,255,255,.08)}" +
-    ".ssp-tech b{display:block;font-size:13px;font-weight:600;letter-spacing:.01em;color:#fff}" +
-    ".ssp-tech em{display:block;margin-top:1px;font-style:normal;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:9.5px;font-weight:500;letter-spacing:.06em;color:#5b9bff}" +
-    ".ssp-tech span{display:block;margin-top:2px;padding-inline-end:5px;font-size:11px;line-height:1.35;font-weight:400;color:rgba(255,255,255,.66)}" +
-    ".ssp-mig{margin-top:13px}.ssp-mig .ssp-lbl{margin:0;color:#5b9bff}" +
-    ".ssp-mig p.ssp-m{margin:6px 0 0;font-size:13px;line-height:1.5;font-weight:400;color:rgba(255,255,255,.7)}.ssp-mig p.ssp-m span{color:#fff}" +
-    ".ssp-cta{display:flex;gap:8px;margin-top:15px}" +
-    ".ssp-cta a,.ssp-cta button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 12px;border-radius:10px;font:inherit;font-size:14px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}" +
-    ".ssp-go{flex:1.4 1 0;background:#1569ff;color:#fff;border:0}.ssp-go:hover{background:#0f57db;color:#fff}" +
-    ".ssp-later{flex:1 1 0;background:transparent;color:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.16)}.ssp-later:hover{border-color:rgba(255,255,255,.45);color:#fff}" +
-    ".ssp-gd{display:block;margin-top:10px;text-align:center;font-size:12px;font-weight:400;color:rgba(255,255,255,.62);text-decoration:none}.ssp-gd:hover{color:#9cc0ff}" +
-    "[lang=zh] .ssp-eb,[lang=ja] .ssp-eb,[lang=ko] .ssp-eb,[lang=ar] .ssp-eb,[lang=hi] .ssp-eb,[lang=zh] .ssp-lbl,[lang=ja] .ssp-lbl,[lang=ko] .ssp-lbl,[lang=ar] .ssp-lbl,[lang=hi] .ssp-lbl,[lang=zh] .ssp-ln,[lang=ja] .ssp-ln,[lang=ko] .ssp-ln,[lang=ar] .ssp-ln,[lang=hi] .ssp-ln{letter-spacing:.04em}" +
-    "[lang=zh] .ssp,[lang=ja] .ssp,[lang=ko] .ssp,[lang=hi] .ssp,[lang=ar] .ssp{font-weight:400}" +
-    /* moviles pequenos y pantallas bajas: todo un poco mas compacto para que quepa sin desplazarse */
-    "@media (max-width:360px){.ssp-in{padding:8px 15px 13px}.ssp h2{font-size:18.5px}.ssp-p,.ssp-mig p.ssp-m{font-size:12.5px}.ssp-tech span{font-size:10.5px}.ssp-pq{font-size:7.5px;letter-spacing:.14em}}" +
-    "@media (max-height:820px){.ssp-img{aspect-ratio:7/3}.ssp-in{padding-top:8px}.ssp-prog{margin-top:10px}.ssp-lbl{margin-top:11px}.ssp-mig{margin-top:10px}.ssp-cta{margin-top:12px}.ssp-gd{margin-top:8px}}" +
-    "@media (max-height:620px){.ssp-img{aspect-ratio:3/1}.ssp-pq{font-size:7.5px;letter-spacing:.14em}.ssp-in{padding-bottom:10px}.ssp-cta{margin-top:10px}.ssp-gd{margin-top:6px}}" +
-    "@media (max-width:300px){.ssp-cta{flex-direction:column}.ssp-go,.ssp-later{flex:none;width:100%}}" +
-    /* ordenador: mas grande, en dos columnas, con la imagen de la intro en alta resolucion y letra algo mas gruesa.
-       Es el mismo diseno en todas las pantallas de ordenador; si la pantalla es baja, fit() lo reduce entero para que quepa.
-       En el movil y la tablet no cambia nada: todo esto solo aplica desde 900 px de ancho. */
+    ".scp-pq{position:absolute;left:0;right:0;top:86%;display:flex;align-items:center;justify-content:center;gap:6px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#9cc0ff}" +
+    ".scp-pq i{width:5px;height:5px;background:#1569ff;flex:none}" +
+    ".scp-x{position:absolute;top:10px;right:10px;z-index:2;width:26px;height:26px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(0,0,0,.45);color:rgba(255,255,255,.75);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}" +
+    ".scp-x:hover{color:#fff;background:rgba(0,0,0,.65)}.scp-x svg{width:10px;height:10px}[dir=rtl] .scp-x{right:auto;left:10px}" +
+    ".scp-in{padding:10px 20px 16px}" +
+    ".scp-eb{display:flex;align-items:center;gap:7px;margin:0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.66)}" +
+    ".scp-eb i{width:6px;height:6px;border-radius:50%;background:#1569ff;flex:none}" +
+    ".scp h2{margin:8px 0 0;padding:0;font-family:inherit;font-size:20.5px;line-height:1.27;font-weight:400;letter-spacing:-.01em;color:#fff;text-transform:none;overflow-wrap:anywhere}" +
+    ".scp h2 b{font-weight:600;color:#5b9bff;white-space:nowrap}" +
+    ".scp-p{margin:7px 0 0;font-size:13.5px;line-height:1.5;font-weight:400;color:rgba(255,255,255,.74)}" +
+    /* quema */
+    ".scp-burn{margin-top:13px}" +
+    ".scp-bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.62)}" +
+    ".scp-bh span:last-child{letter-spacing:.04em;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;text-transform:none}" +
+    ".scp-num{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-top:5px;direction:ltr;justify-content:flex-start}[dir=rtl] .scp-num{justify-content:flex-end}" +
+    ".scp-num s{font-size:13px;font-weight:400;color:rgba(255,255,255,.45);text-decoration-thickness:1px}" +
+    ".scp-num span{font-size:12px;color:rgba(255,255,255,.45)}" +
+    ".scp-num b{font-size:17px;font-weight:600;letter-spacing:-.01em;color:#fff}.scp-num em{font-style:normal;font-size:12px;font-weight:500;color:#5b9bff;letter-spacing:.04em}" +
+    ".scp-bar{display:grid;grid-template-columns:repeat(" + SEG + ",1fr);gap:3px;margin-top:6px;direction:ltr}" +
+    ".scp-bar i{display:block;height:3px;border-radius:2px;background:#3d86ff}.scp-bar i.b{background:rgba(255,255,255,.12)}" +
+    ".scp-ln{display:flex;align-items:center;gap:7px;margin:9px 0 0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#5b9bff}" +
+    ".scp-ln i{width:6px;height:6px;border-radius:50%;background:#3d86ff;box-shadow:0 0 0 3px rgba(61,134,255,.18);flex:none}.scp-ln span{min-width:0;line-height:1.45}.scp-ln em{font-style:normal;color:rgba(255,255,255,.55)}" +
+    /* lo que viene */
+    ".scp-lbl{margin:14px 0 0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;font-size:10px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.62)}" +
+    ".scp-it{display:flex;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.08)}.scp-lbl+.scp-it{margin-top:7px}" +
+    ".scp-it>em{flex:none;width:20px;font-style:normal;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;font-weight:500;letter-spacing:.04em;color:#5b9bff;padding-top:2px}" +
+    ".scp-it>div{flex:1;min-width:0}" +
+    ".scp-ith{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
+    ".scp-ith b{font-size:13.5px;font-weight:600;line-height:1.3;color:#fff}" +
+    ".scp-tag{flex:none;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#1569ff;border-radius:4px;padding:3px 6px 2px;white-space:nowrap}" +
+    ".scp-it p{margin:3px 0 0;font-size:12px;line-height:1.45;color:rgba(255,255,255,.66)}" +
+    ".scp-pc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}" +
+    ".scp-pc div{display:flex;gap:7px;align-items:flex-start;padding:7px 8px;border:1px solid rgba(255,255,255,.1);border-radius:8px}" +
+    ".scp-pc svg{width:14px;height:14px;flex:none;color:#3d86ff;margin-top:1px}" +
+    ".scp-pt{display:block;min-width:0}.scp-pc b{display:block;font-size:12px;font-weight:600;line-height:1.25;color:#fff}.scp-pt span{display:block;margin-top:1px;font-size:10.5px;line-height:1.3;color:rgba(255,255,255,.6)}" +
+    ".scp-r{border-bottom:1px solid rgba(255,255,255,.08)}" +
+    /* botones */
+    ".scp-cta{display:flex;gap:8px;margin-top:14px}" +
+    ".scp-cta a,.scp-cta button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 12px;border-radius:10px;font:inherit;font-size:14px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}" +
+    ".scp-go{flex:1.4 1 0;background:#1569ff;color:#fff;border:0}.scp-go:hover{background:#0f57db;color:#fff}" +
+    ".scp-later{flex:1 1 0;background:transparent;color:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.16)}.scp-later:hover{border-color:rgba(255,255,255,.45);color:#fff}" +
+    ".scp-gd{display:block;margin-top:10px;text-align:center;font-size:12px;font-weight:400;color:rgba(255,255,255,.62);text-decoration:none}.scp-gd:hover{color:#9cc0ff}" +
+    "[lang=zh] .scp-eb,[lang=ja] .scp-eb,[lang=ko] .scp-eb,[lang=ar] .scp-eb,[lang=hi] .scp-eb,[lang=zh] .scp-lbl,[lang=ja] .scp-lbl,[lang=ko] .scp-lbl,[lang=ar] .scp-lbl,[lang=hi] .scp-lbl,[lang=zh] .scp-ln,[lang=ja] .scp-ln,[lang=ko] .scp-ln,[lang=ar] .scp-ln,[lang=hi] .scp-ln,[lang=zh] .scp-bh,[lang=ja] .scp-bh,[lang=ko] .scp-bh,[lang=ar] .scp-bh,[lang=hi] .scp-bh,[lang=zh] .scp-pq,[lang=ja] .scp-pq,[lang=ko] .scp-pq,[lang=ar] .scp-pq,[lang=hi] .scp-pq,[lang=zh] .scp-tag,[lang=ja] .scp-tag,[lang=ko] .scp-tag,[lang=ar] .scp-tag,[lang=hi] .scp-tag{letter-spacing:.04em}" +
+    /* moviles pequenos y pantallas bajas: mas compacto para que quepa sin desplazarse */
+    "@media (max-width:360px){.scp-in{padding:8px 15px 13px}.scp h2{font-size:18.5px}.scp-p{font-size:12.5px}.scp-it p{font-size:11.5px}.scp-pq{font-size:7.5px;letter-spacing:.14em}}" +
+    "@media (max-height:820px){.scp-img{aspect-ratio:7/3}.scp-in{padding-top:8px}.scp-burn{margin-top:10px}.scp-lbl{margin-top:11px}.scp-cta{margin-top:12px}.scp-gd{margin-top:8px}}" +
+    "@media (max-height:620px){.scp-img{aspect-ratio:3/1}.scp-pq{font-size:7.5px;letter-spacing:.14em}.scp-in{padding-bottom:10px}.scp-cta{margin-top:10px}.scp-gd{margin-top:6px}}" +
+    "@media (max-width:300px){.scp-cta{flex-direction:column}.scp-go,.scp-later{flex:none;width:100%}.scp-pc{grid-template-columns:1fr}}" +
+    /* ordenador: igual que el aviso de Shield, 820 px en dos columnas con la imagen ancha */
     "@media (min-width:900px) and (min-height:480px){" +
-      /* sin desenfoque del fondo: con la pagina animada detras bajaba a la mitad los cuadros por segundo */
-      ".ssp-bd{background:rgba(0,0,0,.8);-webkit-backdrop-filter:none;backdrop-filter:none}" +
-      ".ssp-x{-webkit-backdrop-filter:none;backdrop-filter:none}" +
-      ".ssp{width:min(820px,100%);border-radius:20px;font-weight:400;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 0 90px rgba(21,105,255,.14),0 40px 100px rgba(0,0,0,.75)}" +
-      ".ssp-img{aspect-ratio:16/5;background:#000 url(" + IMG_WIDE + ") center/auto 100% no-repeat;border-radius:20px 20px 0 0;-webkit-mask-image:none;mask-image:none}" +
-      ".ssp-pq{position:static;margin-top:6px;gap:9px;font-size:11px;letter-spacing:.24em}.ssp-pq svg{width:14px;height:14px}" +
-      ".ssp-x{top:14px;right:14px;width:34px;height:34px}.ssp-x svg{width:12px;height:12px}[dir=rtl] .ssp-x{right:auto;left:14px}" +
-      ".ssp-in{display:grid;grid-template-columns:1fr 1.08fr;column-gap:44px;align-items:stretch;padding:18px 40px 22px}" +
-      ".ssp-l{display:flex;flex-direction:column}" +
-      ".ssp-eb{font-size:11px;letter-spacing:.18em;gap:9px}.ssp-eb i{width:6px;height:6px}" +
-      ".ssp h2{margin-top:12px;font-size:29px;line-height:1.22;font-weight:400}.ssp h2 b{font-weight:600;white-space:nowrap}" +
-      ".ssp-p{margin-top:10px;font-size:15px;line-height:1.6;font-weight:400;color:rgba(255,255,255,.66)}" +
-      ".ssp-prog{margin-top:auto;padding-top:16px}.ssp-ph{font-size:11px}.ssp-ph span:last-child{font-size:15px}.ssp-ln{margin-top:12px;font-size:12px;gap:9px}.ssp-bar{gap:4px;margin-top:9px}.ssp-bar i{height:3px}" +
-      ".ssp-lbl{margin-top:22px;font-size:11px;letter-spacing:.16em}.ssp-r>.ssp-lbl:first-child{margin-top:2px}" +
-      ".ssp-tech{margin-top:10px}.ssp-tech div{padding:13px 0;padding-inline-start:14px}" +
-      ".ssp-tech b{font-size:15px;font-weight:500}.ssp-tech em{margin-top:3px;font-size:10.5px}.ssp-tech span{margin-top:4px;font-size:12.5px;font-weight:400}" +
-      ".ssp-mig{margin-top:18px}.ssp-mig .ssp-lbl{margin-top:0}.ssp-mig p.ssp-m{margin-top:8px;font-size:14.5px;line-height:1.6;font-weight:400;color:rgba(255,255,255,.62)}" +
-      ".ssp-f{grid-column:1/-1;display:flex;align-items:center;gap:28px;margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}" +
-      ".ssp-cta{flex:0 1 440px;margin-top:0;gap:10px}" +
-      ".ssp-cta a,.ssp-cta button{min-height:46px;padding:0 22px;border-radius:11px;font-size:15px;font-weight:500}" +
-      ".ssp-gd{margin:0;margin-inline-start:auto;font-size:13px;font-weight:400}" +
+      ".scp-bd{background:rgba(0,0,0,.8);-webkit-backdrop-filter:none;backdrop-filter:none}" +
+      ".scp-x{-webkit-backdrop-filter:none;backdrop-filter:none}" +
+      ".scp{width:min(820px,100%);border-radius:20px;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 0 90px rgba(21,105,255,.14),0 40px 100px rgba(0,0,0,.75)}" +
+      ".scp-img{aspect-ratio:16/5;background:#000 url(" + IMG_WIDE + ") center/auto 100% no-repeat;border-radius:20px 20px 0 0;-webkit-mask-image:none;mask-image:none}" +
+      ".scp-pq{position:static;margin-top:6px;gap:12px;font-size:11px;letter-spacing:.24em}.scp-pq i{width:6px;height:6px}" +
+      ".scp-x{top:14px;right:14px;width:34px;height:34px}.scp-x svg{width:12px;height:12px}[dir=rtl] .scp-x{right:auto;left:14px}" +
+      ".scp-in{display:grid;grid-template-columns:1fr 1.08fr;column-gap:44px;align-items:stretch;padding:18px 40px 22px}" +
+      ".scp-l{display:flex;flex-direction:column}" +
+      ".scp-eb{font-size:11px;letter-spacing:.18em;gap:9px}" +
+      ".scp h2{margin-top:12px;font-size:29px;line-height:1.22}" +
+      ".scp-p{margin-top:10px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.66)}" +
+      ".scp-burn{margin-top:auto;padding-top:16px}.scp-bh{font-size:11px}.scp-bh span:last-child{font-size:14px}" +
+      ".scp-num{margin-top:7px;gap:4px 10px}.scp-num s{font-size:15px}.scp-num b{font-size:21px}.scp-num em{font-size:13px}.scp-num span{font-size:13px}" +
+      ".scp-bar{gap:4px;margin-top:9px}.scp-ln{margin-top:12px;font-size:12px;gap:9px}" +
+      ".scp-lbl{margin-top:2px;font-size:11px;letter-spacing:.16em}" +
+      ".scp-it{gap:14px;padding:13px 0}.scp-lbl+.scp-it{margin-top:10px}.scp-it>em{width:22px;font-size:11px}" +
+      ".scp-ith b{font-size:16px;font-weight:500}.scp-tag{font-size:10px;padding:4px 8px 3px}" +
+      ".scp-it p{margin-top:5px;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.62)}" +
+      ".scp-pc{gap:10px;margin-top:12px}.scp-pc div{padding:10px 12px;gap:9px;border-radius:10px}.scp-pc svg{width:16px;height:16px}" +
+      ".scp-pc b{font-size:14px;font-weight:500}.scp-pt span{margin-top:2px;font-size:12px}" +
+      ".scp-f{grid-column:1/-1;display:flex;align-items:center;gap:28px;margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}" +
+      ".scp-r{border-bottom:0}.scp-cta{flex:0 1 440px;margin-top:0;gap:10px}" +
+      ".scp-cta a,.scp-cta button{min-height:46px;padding:0 22px;border-radius:11px;font-size:15px;font-weight:500}" +
+      ".scp-gd{margin:0;margin-inline-start:auto;font-size:13px}" +
     "}" +
-    "@media (prefers-reduced-motion:reduce){.ssp-bd,.ssp{transition:none}}";
+    "@media (prefers-reduced-motion:reduce){.scp-bd,.scp{transition:none}}";
 
   var XICO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   var SHIELD = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 2.8 3.5v4.1c0 3.2 2.2 5.9 5.2 6.9 3-1 5.2-3.7 5.2-6.9V3.5L8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m5.8 8 1.6 1.6 2.9-3.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var LABS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1.8h4M6.6 1.8v4.1L2.7 12.6c-.5.9.1 1.9 1.1 1.9h8.4c1 0 1.6-1 1.1-1.9L9.4 5.9V1.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 10h6.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
 
   function lang() {
     var l = (window.SectoraStakeLang && window.SectoraStakeLang()) || document.documentElement.lang || "en";
@@ -159,8 +174,19 @@
     return TX[l] ? l : "en";
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  /* el titular trae <b>…</b> en su propia traduccion (texto fijo de este archivo): se escapa todo y se devuelve solo <b> */
   function title(s) { return esc(s).replace(/&lt;b&gt;/g, "<b>").replace(/&lt;\/b&gt;/g, "</b>"); }
+  function loc(L) { return L === "ar" ? "ar-u-nu-latn" : L === "hi" ? "hi-IN-u-nu-latn" : L; }
+  function num(L, n) { try { return new Intl.NumberFormat(loc(L)).format(n); } catch (e) { return String(n); } }
+  function day(L) {
+    try { return new Intl.DateTimeFormat(loc(L), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(BURN_AT)); }
+    catch (e) { return "15.03.2027"; }
+  }
+  function left(T) {
+    var ms = BURN_AT - Date.now();                        /* dias completos, igual que la cuenta regresiva de /burn */
+    if (ms <= 0) return esc(T.bdone);
+    var n = Math.max(1, Math.floor(ms / 86400000));
+    return esc(n === 1 ? T.d1 : T.dl.replace("{n}", String(n)));
+  }
 
   var bd, box, lastFocus = null, closed = false, shownLang = "", mo = null;
   function text() {
@@ -169,35 +195,42 @@
     shownLang = L;
     box.setAttribute("lang", L); box.setAttribute("dir", L === "ar" ? "rtl" : "ltr");
     var bar = "";
-    for (var i = 0; i < TOTAL; i++) bar += '<i class="' + (i < DONE ? "ok" : "") + '"></i>';
-    var tech = "";
-    for (var j = 0; j < TECH.length; j++) tech += "<div><b>" + TECH[j][0] + "</b><em>" + TECH[j][1] + "</em><span>" + esc(T.k[j]) + "</span></div>";
+    for (var i = 0; i < SEG; i++) bar += "<i" + (i >= SEG / 2 ? ' class="b"' : "") + "></i>";
+    var pq = T.pq.split(" · "), pqh = "";
+    for (var j = 0; j < pq.length; j++) pqh += (j ? "<i></i>" : "") + "<span>" + esc(pq[j]) + "</span>";
     box.innerHTML =
-      '<button type="button" class="ssp-x" aria-label="' + esc(T.close) + '">' + XICO + "</button>" +
-      '<div class="ssp-hero"><div class="ssp-img" role="img" aria-label="Sectora Shield. Don\'t trust. Verify."></div><div class="ssp-pq">' + SHIELD + esc(PQ_LINE) + "</div></div>" +
-      '<div class="ssp-in">' +
-        '<div class="ssp-l">' +
-          '<p class="ssp-eb"><i></i>' + esc(T.eb) + "</p>" +
-          '<h2 id="sspT">' + title(T.t) + "</h2>" +
-          '<p class="ssp-p">' + esc(T.p) + "</p>" +
-          '<div class="ssp-prog"><div class="ssp-ph"><span>' + esc(T.pl) + "</span><span>" + DONE + " / " + TOTAL + '</span></div><div class="ssp-bar">' + bar + '</div><p class="ssp-ln"><i></i>' + esc(T.ln) + "</p></div>" +
+      '<button type="button" class="scp-x" aria-label="' + esc(T.close) + '">' + XICO + "</button>" +
+      '<div class="scp-hero"><div class="scp-img" role="img" aria-label="Sectora 2027 · Global marketing campaign"></div><div class="scp-pq">' + pqh + "</div></div>" +
+      '<div class="scp-in">' +
+        '<div class="scp-l">' +
+          '<p class="scp-eb"><i></i>' + esc(T.eb) + "</p>" +
+          '<h2 id="scpT">' + title(T.t) + "</h2>" +
+          '<p class="scp-p">' + esc(T.p) + "</p>" +
+          '<div class="scp-burn"><div class="scp-bh"><span>' + esc(T.bl) + "</span><span>" + esc(day(L)) + "</span></div>" +
+            '<div class="scp-num"><s>' + num(L, 50000000) + "</s><span>→</span><b>" + num(L, 25000000) + "</b><em>SECT</em></div>" +
+            '<div class="scp-bar">' + bar + "</div>" +
+            '<p class="scp-ln"><i></i><span>' + left(T) + " <em>· " + esc(T.bs) + "</em></span></p></div>" +
         "</div>" +
-        '<div class="ssp-r">' +
-          '<p class="ssp-lbl">' + esc(T.tl) + '</p><div class="ssp-tech">' + tech + "</div>" +
-          '<div class="ssp-mig"><p class="ssp-lbl">' + esc(T.ml) + '</p><p class="ssp-m">' + esc(T.m1) + " <span>" + esc(T.m2) + "</span></p></div>" +
+        '<div class="scp-r">' +
+          '<p class="scp-lbl">' + esc(T.nl) + "</p>" +
+          '<div class="scp-it"><em>01</em><div><div class="scp-ith"><b>' + esc(T.c1) + '</b><span class="scp-tag">' + esc(T.c1s) + "</span></div></div></div>" +
+          '<div class="scp-it"><em>02</em><div><div class="scp-ith"><b>' + esc(T.c2) + '</b><span class="scp-tag">' + esc(T.c2s) + "</span></div>" +
+            "<p>" + esc(T.c2p) + "</p>" +
+            '<div class="scp-pc"><div>' + SHIELD + '<span class="scp-pt"><b>Sectora Shield</b><span>' + esc(T.sh) + "</span></span></div>" +
+              "<div>" + LABS + '<span class="scp-pt"><b>Sectora Labs</b><span>' + esc(T.lb) + "</span></span></div></div>" +
+          "</div></div>" +
         "</div>" +
-        '<div class="ssp-f">' +
-          '<div class="ssp-cta"><a class="ssp-go" href="' + URL_SHIELD + '" target="_blank" rel="noopener">' + esc(T.go) + '</a><button type="button" class="ssp-later">' + esc(T.later) + "</button></div>" +
-          '<a class="ssp-gd" href="' + URL_SCAN + '" target="_blank" rel="noopener">' + esc(T.gd) + " →</a>" +
+        '<div class="scp-f">' +
+          '<div class="scp-cta"><a class="scp-go" href="' + URL_BUY + '" target="_blank" rel="noopener">' + esc(T.go) + '</a><button type="button" class="scp-later">' + esc(T.later) + "</button></div>" +
+          '<a class="scp-gd" href="' + URL_BURN + '" target="_blank" rel="noopener">' + esc(T.gd) + " →</a>" +
         "</div>" +
       "</div>";
-    box.querySelector(".ssp-x").addEventListener("click", close);
-    box.querySelector(".ssp-later").addEventListener("click", close);
-    var path = location.pathname;
-    if (/^\/security(\/|\/index\.html)?$/.test(path)) here(".ssp-go");
-    if (/^\/(explorer(\.html)?|sectorascan(\/|\/index\.html)?)$/.test(path)) here(".ssp-gd");
+    box.querySelector(".scp-x").addEventListener("click", close);
+    box.querySelector(".scp-later").addEventListener("click", close);
+    if (/^\/burn(\/|\/index\.html)?$/.test(location.pathname)) {
+      box.querySelector(".scp-gd").addEventListener("click", function (e) { e.preventDefault(); close(); });
+    }
   }
-  function here(sel) { var a = box.querySelector(sel); if (a) a.addEventListener("click", function (e) { e.preventDefault(); close(); }); }
   function keys(e) {
     if (e.key === "Escape") { e.preventDefault(); close(); return; }
     if (e.key !== "Tab") return;
@@ -206,11 +239,9 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
   function relang() { if (box) { shownLang = ""; text(); fit(); } }
-  /* el diseno es siempre el mismo; si la pantalla es baja (portatiles con barras del navegador, moviles
-     pequenos), se reduce entero con zoom para que quepa en la pantalla sin cortarse ni desplazarse.
-     En el movil se reduce como mucho al 75 %; si aun asi no cabe, se desplaza por dentro. */
+  /* mismo ajuste que el aviso de Shield: si la pantalla es baja se reduce entero para que quepa */
   var DESK = "(min-width:900px) and (min-height:480px)", fitRaf = 0;
-  var CAN_ZOOM = !!(window.CSS && window.CSS.supports && window.CSS.supports("zoom", "0.9")); /* window.CSS: aqui CSS es el texto de estilos */
+  var CAN_ZOOM = !!(window.CSS && window.CSS.supports && window.CSS.supports("zoom", "0.9"));
   function fit() {
     if (!box || closed) return;
     box.style.zoom = ""; box.style.maxHeight = "";
@@ -222,14 +253,14 @@
     if (h <= avail) { box.style.maxHeight = ""; return; }
     var z = Math.floor(Math.max(desk ? 0.6 : 0.75, avail / h) * 1000) / 1000;
     box.style.zoom = String(z);
-    if (h * z > avail) box.style.maxHeight = Math.floor(avail / z) + "px";   /* pantalla muy baja: se desplaza */
+    if (h * z > avail) box.style.maxHeight = Math.floor(avail / z) + "px";
   }
   function refit() { if (window.cancelAnimationFrame) cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fit); }
   function open() {
     try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
-    var st = document.createElement("style"); st.id = "sspCss"; st.textContent = CSS; document.head.appendChild(st);
-    bd = document.createElement("div"); bd.className = "ssp-bd";
-    bd.innerHTML = '<div class="ssp" role="dialog" aria-modal="true" aria-labelledby="sspT" tabindex="-1"></div>';
+    var st = document.createElement("style"); st.id = "scpCss"; st.textContent = CSS; document.head.appendChild(st);
+    bd = document.createElement("div"); bd.className = "scp-bd";
+    bd.innerHTML = '<div class="scp" role="dialog" aria-modal="true" aria-labelledby="scpT" tabindex="-1"></div>';
     box = bd.firstChild;
     document.body.appendChild(bd);
     text();
@@ -238,8 +269,8 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
     bd.addEventListener("click", function (e) { if (e.target === bd) close(); });
     document.addEventListener("keydown", keys);
-    window.addEventListener("sectora:lang", relang);                     /* /staking */
-    if (window.MutationObserver) {                                       /* pagina principal */
+    window.addEventListener("sectora:lang", relang);
+    if (window.MutationObserver) {
       mo = new MutationObserver(function () { if (lang() !== shownLang) relang(); });
       mo.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     }
@@ -252,7 +283,7 @@
     document.removeEventListener("keydown", keys); window.removeEventListener("sectora:lang", relang); window.removeEventListener("resize", refit);
     if (mo) mo.disconnect();
     bd.classList.remove("on"); document.documentElement.style.overflow = "";
-    setTimeout(function () { if (bd.parentNode) bd.parentNode.removeChild(bd); var s = document.getElementById("sspCss"); if (s) s.remove(); }, 350);
+    setTimeout(function () { if (bd.parentNode) bd.parentNode.removeChild(bd); var s = document.getElementById("scpCss"); if (s) s.remove(); }, 350);
     if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
   }
   var INTROS = ["intro", "hni", "aint", "scanIntro", "shIntro"];
@@ -266,16 +297,16 @@
     }
     return false;
   }
-  /* espera a que termine la intro de la pagina (#intro, #hni, #aint, #scanIntro, #shIntro); en /staking, ademas,
-     a que se cierre el aviso de Sectora Labs (.slp-bd), para que nunca salgan dos a la vez */
+  /* nunca dos avisos a la vez: espera a que se cierren el de Sectora Labs (.slp-bd) y el de Shield (.ssp-bd) */
+  function otherOpen() { return !!document.querySelector(".slp-bd,.ssp-bd"); }
   function start() {
     var waited = 0;
     (function wait() {
       var busy = introBusy();
       if (busy && waited < 12000) { waited += 250; setTimeout(wait, 250); return; }
-      setTimeout(function labs() {
-        if (document.querySelector(".slp-bd")) { setTimeout(labs, 400); return; }
-        setTimeout(function () { if (!document.querySelector(".slp-bd")) open(); else labs(); }, 700);
+      setTimeout(function others() {
+        if (otherOpen()) { setTimeout(others, 400); return; }
+        setTimeout(function () { if (!otherOpen()) open(); else others(); }, 700);
       }, 1500);
     })();
   }
