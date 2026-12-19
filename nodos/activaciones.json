@@ -26676,6 +26676,13 @@
       "c": "Kolkata, IN",
       "la": 22.5,
       "lo": 88.4
+    },
+    "0x8af03909570ac19777daa947e92478a34edcc461": {
+      "t": 1797674669000,
+      "n": "Sectora Node Pontianak",
+      "c": "Pontianak, ID",
+      "la": 0,
+      "lo": 109.3
     }
   }
 }
