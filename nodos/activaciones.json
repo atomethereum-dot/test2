@@ -26704,6 +26704,13 @@
       "c": "Jakarta, ID",
       "la": -6.2,
       "lo": 106.8
+    },
+    "0x196bb678a4b7a4984d193bac5c3a3c904e51d3a7": {
+      "t": 1797706898000,
+      "n": "Sectora Node Paris",
+      "c": "Paris, FR",
+      "la": 48.9,
+      "lo": 2.3
     }
   }
 }
