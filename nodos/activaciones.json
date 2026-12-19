@@ -26669,6 +26669,13 @@
       "c": "Jakarta, ID",
       "la": -6.2,
       "lo": 106.8
+    },
+    "0x9b25e5b6e14b6143ce39af7d37994e27f0d9ed88": {
+      "t": 1797668245000,
+      "n": "Sectora Node Chennai",
+      "c": "Kolkata, IN",
+      "la": 22.5,
+      "lo": 88.4
     }
   }
 }
