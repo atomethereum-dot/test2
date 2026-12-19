@@ -26690,6 +26690,13 @@
       "c": "Jakarta, ID",
       "la": -6.2,
       "lo": 106.8
+    },
+    "0x51d86ef42eb7c61a3dea2eeea67a4c4926ab1d34": {
+      "t": 1797689267000,
+      "n": "Sectora Node Manila",
+      "c": "Manila, PH",
+      "la": 14.6,
+      "lo": 121
     }
   }
 }
