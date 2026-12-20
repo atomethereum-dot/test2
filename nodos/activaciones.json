@@ -26767,6 +26767,13 @@
       "c": "Bangkok, TH",
       "la": 13.8,
       "lo": 100.5
+    },
+    "0xd0d90ae1c726f8592301a473383a83d3a0f0ce35": {
+      "t": 1797790182000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "Sao Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
     }
   }
 }
