@@ -26739,6 +26739,13 @@
       "c": "Jakarta, ID",
       "la": -6.2,
       "lo": 106.8
+    },
+    "0xd8da6bf26964af9d7eed9e03e53415d37aa96045": {
+      "t": 1797770399000,
+      "n": "PT32596-ACTIVEWALLET-TEST",
+      "c": "Test, XX",
+      "la": 0,
+      "lo": 0
     }
   }
 }
