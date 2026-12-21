@@ -26781,6 +26781,13 @@
       "c": "Dublin, IE",
       "la": 53.3,
       "lo": -6.2
+    },
+    "0x625ba669317866fb9c78e0ec12ca62c2d8d305e2": {
+      "t": 1797848660000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "São Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
     }
   }
 }
