@@ -910,6 +910,48 @@
     S.busy = false; updateSubmit(); refreshAcct();
   });
 
+  /* ---------- intro al entrar en Perps: particulas que forman el anillo de Sectora ----------
+     Cada punto es un elemento animado con Web Animations (transform y opacity): la tarjeta grafica los mueve aunque la
+     pagina este ocupada cargando el grafico y el libro, asi la intro fluye siempre y se ve nitida en cualquier pantalla.
+     ~1,8 s. Se corta al salir de Perps y respeta "reducir movimiento". */
+  var introCtl = null;
+  function stopIntro() { if (introCtl) { var f = introCtl; introCtl = null; f(); } }
+  function playIntro() {
+    stopIntro();
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!document.body.animate) return;
+    var W = window.innerWidth, Hh = window.innerHeight, small = W < 600, N = small ? 160 : 200, R = small ? 54 : 70, T = 1800;
+    var root = document.createElement("div"); root.className = "sx-intro"; root.setAttribute("aria-hidden", "true");
+    var spin = document.createElement("div"); spin.className = "sx-spin"; root.appendChild(spin);
+    var pct = document.createElement("div"); pct.className = "sx-pct"; pct.textContent = "0%"; root.appendChild(pct);
+    var seed = 91, rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    var A = [], IO = "cubic-bezier(.65,0,.35,1)", IN = "cubic-bezier(.55,0,1,.45)";
+    function tr(x, y) { return "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)"; }
+    for (var i = 0; i < N; i++) {
+      var x0 = rnd() * W - W / 2, y0 = rnd() * Hh - Hh / 2, a = i / N * Math.PI * 2, d = rnd() * 260, sp = .6 + rnd() * .9, isB = rnd() < .3;
+      var ca = Math.cos(a), sa = Math.sin(a), tx = ca * R, ty = sa * R, ox = ca * (R + 260 * sp), oy = sa * (R + 260 * sp);
+      var el = document.createElement("i"); if (isB) el.className = "b"; spin.appendChild(el);
+      A.push(el.animate([
+        { offset: 0, transform: tr(x0, y0), opacity: .35 },
+        { offset: d / T, transform: tr(x0, y0), opacity: .35, easing: IO },
+        { offset: (d + 820) / T, transform: tr(tx, ty), opacity: 1 },
+        { offset: 1250 / T, transform: tr(tx, ty), opacity: 1, easing: IN },
+        { offset: 1700 / T, transform: tr(ox, oy), opacity: 0 },
+        { offset: 1, transform: tr(ox, oy), opacity: 0 }], { duration: T, fill: "forwards" }));
+    }
+    A.push(spin.animate([{ offset: 0, transform: "rotate(0rad)" }, { offset: 900 / T, transform: "rotate(0rad)", easing: IO }, { offset: 1250 / T, transform: "rotate(.6rad)" }, { offset: 1, transform: "rotate(.6rad)" }], { duration: T, fill: "forwards" }));
+    A.push(pct.animate([{ offset: 0, opacity: 1 }, { offset: 1150 / T, opacity: 1 }, { offset: 1350 / T, opacity: 0 }, { offset: 1, opacity: 0 }], { duration: T, fill: "forwards" }));
+    var fade = root.animate([{ offset: 0, opacity: 1 }, { offset: (T - 300) / T, opacity: 1 }, { offset: 1, opacity: 0 }], { duration: T, fill: "forwards" }); A.push(fade);
+    document.body.appendChild(root);
+    var t0 = performance.now(), raf = 0, shown = -1;
+    function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function tick(now) { var k = Math.min(1, (now - t0) / 1150), v = Math.round(eio(k) * 100); if (v !== shown) { shown = v; pct.textContent = v + "%"; } if (k < 1) raf = requestAnimationFrame(tick); }
+    raf = requestAnimationFrame(tick);
+    fade.onfinish = function () { if (introCtl === stop) stopIntro(); };
+    function stop() { cancelAnimationFrame(raf); A.forEach(function (x) { try { x.cancel(); } catch (e) {} }); if (root.parentNode) root.parentNode.removeChild(root); }
+    introCtl = stop;
+  }
+
   /* ---------- textos fijos, idioma, tamano y bucles ---------- */
   function paintStatic() {
     $("hpSearch").placeholder = t("search"); $("hpChartTgl").setAttribute("aria-label", t("chart"));
@@ -919,7 +961,7 @@
     if (!$("hpPicker").hidden) renderPicker();
   }
   new MutationObserver(paintStatic).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  new MutationObserver(function () { perpsOn(); if (!panel.hidden) setTimeout(function () { renderBookFrame(); renderBook(); }, 30); }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+  new MutationObserver(function () { perpsOn(); if (!panel.hidden) { playIntro(); setTimeout(function () { renderBookFrame(); renderBook(); }, 30); } else stopIntro(); }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
   perpsOn();
   var rz = 0;
   window.addEventListener("resize", function () {
