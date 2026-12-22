@@ -34,13 +34,22 @@
 <link rel="preload" href="fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/IBMPlexMono-500.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preconnect" href="https://ethereum-rpc.publicnode.com" crossorigin />
+<link rel="preconnect" href="https://api.coingecko.com" crossorigin />
+<!-- Trade: pide los datos de la pool y del grafico desde el primer instante, en paralelo con la descarga de la pagina -->
+<script>(function(){try{if(location.hash==="#perps")return;var A={b:26683735,t:1797915959000};try{var a=JSON.parse(localStorage.getItem("sx:spot:blk")||"null");if(a&&a.b>A.b)A=a}catch(e){}
+var from=A.b+Math.floor((Date.now()-A.t)/12050)-7300,P="0xa12a11fc202827b7c734cf2019f2c7a6cf061d69",S="0x8c9984b06281f1ca9416e493c2e602aab08513db",U="0xdac17f958d2ee523a2206206994597c13d831ec7",w=function(x){return x.slice(2).padStart(64,"0")};
+var calls=[["eth_blockNumber",[]],["eth_call",[{to:P,data:"0x3850c7bd"},"latest"]],["eth_call",[{to:U,data:"0x70a08231"+w(P)},"latest"]],["eth_call",[{to:S,data:"0x70a08231"+w(P)},"latest"]],["eth_getLogs",[{address:P,fromBlock:"0x"+from.toString(16),toBlock:"latest",topics:["0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"]}]]];
+window.__sxPre={from:from,p:fetch("https://ethereum-rpc.publicnode.com",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(calls.map(function(c,i){return{jsonrpc:"2.0",id:i,method:c[0],params:c[1]}}))}).then(function(r){return r.json()}).catch(function(){return null})};
+var CG="https://api.coingecko.com/api/v3/coins/ethereum/contract/0x8c9984b06281f1ca9416e493c2e602aab08513db/market_chart?vs_currency=usd&days=",j=function(d){return fetch(CG+d).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
+window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
 <meta name="theme-color" content="#05070c" />
 <!-- monitores grandes: el DEX se amplia con la ventana para verse igual que
      en un portatil de 1440 px, en vez de quedarse pequeno en el centro -->
 <script>(function(){var d=document.documentElement;function f(){var z=Math.min(innerWidth/1440,innerHeight/760);z=Math.max(1,Math.min(z,4));d.style.setProperty("--dxz",z.toFixed(4));d.classList.toggle("dx-wide",innerWidth/z>1800);d.classList.toggle("dx-wider",innerWidth/z>2400);}f();addEventListener("resize",f);})();</script>
 <link rel="stylesheet" href="styles.css?v=20260810x" />
 <link rel="stylesheet" href="dex.css?v=20261013p" />
-<link rel="stylesheet" href="dex-perps.css?v=20261222i" />
+<link rel="stylesheet" href="dex-perps.css?v=20261222j" />
 <script src="/analytics.js" defer></script>
 </head>
 <body>
@@ -918,10 +927,10 @@
 <script src="dex-i18n-sect.js?v=20261013c"></script>
 <script src="i18n.js?v=20260808h"></script>
 <script src="dex.js?v=20261222a"></script>
-<script src="dex-ethers-6.13.4.umd.min.js"></script>
 <script src="dex-lwc-4.2.3.min.js"></script>
+<script src="dex-spot.js?v=20261222j"></script>
+<script src="dex-ethers-6.13.4.umd.min.js"></script>
 <script src="dex-perps-core.js?v=20261222b"></script>
-<script src="dex-perps.js?v=20261222i"></script>
-<script src="dex-spot.js?v=20261222h"></script>
+<script src="dex-perps.js?v=20261222j"></script>
 </body>
 </html>

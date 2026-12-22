@@ -310,6 +310,12 @@ html.hx-on .dx-footer .dx-store-badges{display:none}
 @keyframes hsPulse{50%{opacity:.35}}
 .hs-trades .hx-bk-tabs{align-items:center}
 .hs-trades a.hx-lv{color:inherit;text-decoration:none}
+.hs-skel{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:8px;align-items:center;height:20px;padding:0 12px}
+.hs-skel i{display:block;height:8px;border-radius:3px;background:linear-gradient(90deg,#16181c 0,#22252b 50%,#16181c 100%) 0 0/300% 100%;animation:hsSk 1.3s linear infinite}
+.hs-skel i:nth-child(2),.hs-skel i:nth-child(3){justify-self:end}
+.hs-skel i:nth-child(3){width:46%}
+@keyframes hsSk{to{background-position:-300% 0}}
+@media (max-width:900px){.hs-skel{grid-template-columns:1fr 1fr;height:23px;padding:0}}
 .hs-trades .hx-empty{padding:30px 12px}
 .hs-side{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--p2);border-radius:6px;padding:3px}
 .hs-side button{height:34px;border:0;border-radius:4px;background:none;color:var(--t2);font-size:14px;font-weight:600;cursor:pointer;text-align:center}

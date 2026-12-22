@@ -7,9 +7,9 @@
   "use strict";
   var panel = document.getElementById("dexTrade");
   if (!panel) return;
-  var LW = window.LightweightCharts, E = window.ethers;
+  var LW = window.LightweightCharts, E = window.ethers; // ethers puede cargar despues: se toma al usarlo
 
-  var RPCS = ["https://ethereum-rpc.publicnode.com", "https://eth.llamarpc.com"];
+  var RPCS = ["https://ethereum-rpc.publicnode.com", "https://eth.llamarpc.com", "https://eth.drpc.org"];
   var POOL = "0xa12a11fc202827b7c734cf2019f2c7a6cf061d69";
   var SECT = "0x8C9984B06281f1CA9416e493c2E602AaB08513db";
   var USDT = "0xdAC17F958D2ee523a2206206994597C13D831ec7";
@@ -142,53 +142,101 @@
 
   /* ---------- lectura de Ethereum (RPC publico, solo lectura) ---------- */
   var rpcI = 0;
-  async function rpc(calls) {
-    for (var k = 0; k < RPCS.length; k++) {
-      var i = (rpcI + k) % RPCS.length;
-      try {
-        var r = await fetch(RPCS[i], { method: "POST", headers: { "content-type": "application/json" },
-          body: JSON.stringify(calls.map(function (c, n) { return { jsonrpc: "2.0", id: n, method: c[0], params: c[1] }; })) });
-        if (!r.ok) throw new Error(r.status);
-        var j = await r.json(); if (!Array.isArray(j)) throw new Error("rpc");
-        j.sort(function (a, b) { return a.id - b.id; }); rpcI = i;
-        return j.map(function (x) { return x.error ? null : x.result; });
-      } catch (e) {}
-    }
-    throw new Error("rpc");
+  function rpcOnce(url, body, ms) {
+    var ctl = window.AbortController ? new AbortController() : null, tm = ctl ? setTimeout(function () { ctl.abort(); }, ms) : 0;
+    return fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: body, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { clearTimeout(tm); if (!Array.isArray(j)) throw new Error("rpc"); return j; }, function (e) { clearTimeout(tm); throw e; });
+  }
+  // consulta con respaldo: si el nodo principal no responde en 1,2 s se pregunta tambien a otro, y gana la primera respuesta valida
+  function rpc(calls, ok) {
+    var body = JSON.stringify(calls.map(function (c, n) { return { jsonrpc: "2.0", id: n, method: c[0], params: c[1] }; }));
+    var order = [rpcI]; for (var k = 0; k < RPCS.length; k++) if (k !== rpcI) order.push(k);
+    return new Promise(function (res, rej) {
+      var done = false, started = 0, failed = 0;
+      function go() {
+        if (done || started >= order.length) return; var i = order[started++];
+        rpcOnce(RPCS[i], body, 10000).then(function (j) {
+          if (done) return; j.sort(function (x, y) { return x.id - y.id; }); var out = j.map(function (x) { return x.error ? null : x.result; });
+          if (ok && !ok(out)) throw new Error("bad"); done = true; rpcI = i; res(out);
+        }).catch(function () { failed++; if (done) return; if (failed >= order.length) rej(new Error("rpc")); else if (failed >= started) go(); });
+      }
+      go(); setTimeout(function () { if (!done && started < 2) go(); }, 1200);
+    });
   }
   function word(a) { return a.slice(2).toLowerCase().padStart(64, "0"); }
   function balOf(a) { return "0x70a08231" + word(a); }
   function big(hex) { return hex && hex !== "0x" ? BigInt(hex.length > 66 ? hex.slice(0, 66) : hex) : 0n; }
 
-  async function loadPool() {
-    var r = await rpc([["eth_blockNumber", []], ["eth_call", [{ to: POOL, data: "0x3850c7bd" }, "latest"]],
-      ["eth_call", [{ to: USDT, data: balOf(POOL) }, "latest"]], ["eth_call", [{ to: SECT, data: balOf(POOL) }, "latest"]]]);
-    if (r[0]) H.block = parseInt(r[0], 16);
+  // bloque estimado por la hora (12,05 s por bloque) para pedir las operaciones sin esperar otra consulta
+  var ANCHOR = { b: 26683735, t: 1797915959000 };
+  try { var an = JSON.parse(localStorage.getItem("sx:spot:blk") || "null"); if (an && an.b > ANCHOR.b) ANCHOR = an; } catch (e) {}
+  function estBlock() { return ANCHOR.b + Math.floor((Date.now() - ANCHOR.t) / 12050); }
+  function poolCalls() { return [["eth_blockNumber", []], ["eth_call", [{ to: POOL, data: "0x3850c7bd" }, "latest"]],
+    ["eth_call", [{ to: USDT, data: balOf(POOL) }, "latest"]], ["eth_call", [{ to: SECT, data: balOf(POOL) }, "latest"]]]; }
+  function applyPool(r) {
+    if (r[0]) { H.block = parseInt(r[0], 16); ANCHOR = { b: H.block, t: Date.now() }; try { localStorage.setItem("sx:spot:blk", JSON.stringify(ANCHOR)); } catch (e) {} }
     if (r[1]) { var sq = Number(big(r[1])), p = sq * sq / Math.pow(2, 192) * 1e12; if (p > 0) { if (isFinite(H.price) && p !== H.price) H.dir = p > H.price ? 1 : -1; H.price = p; } }
     if (r[2]) H.usdtPool = Number(big(r[2])) / 1e6;
     if (r[3]) H.sectPool = Number(big(r[3])) / 1e18;
     paintHead(); liveCandle();
   }
-  async function loadTrades() {
-    if (!H.block) return;
-    var to = H.block, from = H.lastLog ? H.lastLog + 1 : to - 7200; if (from > to) return;
-    var r = await rpc([["eth_getLogs", [{ address: POOL, fromBlock: "0x" + from.toString(16), toBlock: "0x" + to.toString(16), topics: [SWAP_T] }]]]);
-    if (!r[0]) return;
-    H.lastLog = to;
-    r[0].forEach(function (lg) {
+  function logsCall(from, to) { return ["eth_getLogs", [{ address: POOL, fromBlock: "0x" + from.toString(16), toBlock: to === "latest" ? to : "0x" + to.toString(16), topics: [SWAP_T] }]]; }
+  function addLogs(logs) {
+    logs.forEach(function (lg) {
       var key = lg.transactionHash + ":" + lg.logIndex; if (H.seen[key]) return; H.seen[key] = 1;
       var d = lg.data.slice(2), a0 = Number(BigInt.asIntN(256, BigInt("0x" + d.slice(0, 64)))) / 1e18, a1 = Number(BigInt.asIntN(256, BigInt("0x" + d.slice(64, 128)))) / 1e6;
       if (!a0 || !a1) return;
-      var bn = parseInt(lg.blockNumber, 16), ts = lg.blockTimestamp ? parseInt(lg.blockTimestamp, 16) * 1000 : Date.now() - (H.block - bn) * 12000;
+      var bn = parseInt(lg.blockNumber, 16), ts = lg.blockTimestamp ? parseInt(lg.blockTimestamp, 16) * 1000 : Date.now() - ((H.block || bn) - bn) * 12000;
       H.trades.push({ t: ts, buy: a0 < 0, sect: Math.abs(a0), usd: Math.abs(a1), px: Math.abs(a1) / Math.abs(a0), tx: lg.transactionHash, bn: bn, li: parseInt(lg.logIndex, 16) });
     });
     H.trades.sort(function (a, b) { return b.t - a.t || b.bn - a.bn || b.li - a.li; });
-    var cut = Date.now() - 864e5 * 1.5; H.trades = H.trades.filter(function (x) { return x.t >= cut; });
-    paintTrades(); paintHead(); if (H.tf === "15m" || H.tf === "1h") setChartData(false);
+    var cut = Date.now() - 864e5 * 1.5; H.trades = H.trades.filter(function (x) { return x.t >= cut; }).slice(0, 150);
+    paintTrades(); paintHead(); if (H.tf === "15m" || H.tf === "1h") setChartData(false); saveCache();
   }
+  // primera carga: precio, liquidez y operaciones de 24 h en una sola consulta
+  async function firstLoad() {
+    var est = estBlock(), from = H.lastLog ? Math.max(H.lastLog + 1, est - 7300) : est - 7300, ok = function (o) { return o && o[1] && Array.isArray(o[4]); };
+    var pre = window.__sxPre; window.__sxPre = null;
+    // la consulta ya salio desde la cabecera de la pagina; si tarda, se lanza tambien la normal con respaldo
+    var r = await new Promise(function (res, rej) {
+      var done = false, fails = 0, n = pre ? 2 : 1, went = false, normal = function () { if (done || went) return; went = true; rpc(poolCalls().concat([logsCall(from, "latest")]), ok).then(win, bad); };
+      function win(o) { if (!done) { done = true; res(o); } }
+      function bad() { if (++fails >= n && !done) rej(new Error("rpc")); }
+      if (pre) {
+        pre.p.then(function (j) { if (!Array.isArray(j)) throw new Error("pre"); j.sort(function (x, y) { return x.id - y.id; }); var o = j.map(function (x) { return x.error ? null : x.result; }); if (!ok(o)) throw new Error("pre"); from = Math.min(from, pre.from); win(o); }).catch(function () { bad(); normal(); });
+        setTimeout(normal, 1800);
+      } else normal();
+    });
+    applyPool(r);
+    if (H.block && from > H.block - 7200 && !H.lastLog) {
+      var r2 = await rpc([logsCall(H.block - 7200, from - 1)], function (o) { return Array.isArray(o[0]); }); addLogs(r2[0]);
+    }
+    H.lastLog = Math.max(H.block || 0, H.lastLog); addLogs(r[4]);
+  }
+  async function loadPool() { applyPool(await rpc(poolCalls(), function (o) { return !!o[1]; })); }
+  async function loadTrades() {
+    if (!H.block) return;
+    var to = H.block, from = H.lastLog ? H.lastLog + 1 : to - 7200; if (from > to) return; if (to - from > 7200) from = to - 7200;
+    var r = await rpc([logsCall(from, to)], function (o) { return Array.isArray(o[0]); });
+    H.lastLog = to; addLogs(r[0]);
+  }
+  /* ultimos datos guardados en el telefono: la pantalla aparece al instante y luego se actualiza */
+  var saveT = 0;
+  function saveCache() { clearTimeout(saveT); saveT = setTimeout(function () { try { localStorage.setItem("sx:spot:c", JSON.stringify({ v: 1, at: Date.now(), price: H.price, usdtPool: H.usdtPool, sectPool: H.sectPool, block: H.block, lastLog: H.lastLog, trades: H.trades.slice(0, 150), pts: H.pts, pts5: H.pts5 })); } catch (e) {} }, 400); }
+  (function readCache() {
+    try {
+      var c = JSON.parse(localStorage.getItem("sx:spot:c") || "null"); if (!c || c.v !== 1) return; var age = Date.now() - c.at;
+      if (age < 864e5) { H.price = c.price; H.usdtPool = c.usdtPool; H.sectPool = c.sectPool; }
+      if (age < 864e5 && Array.isArray(c.trades)) { H.trades = c.trades; H.trades.forEach(function (x) { H.seen[x.tx + ":0x" + x.li.toString(16)] = 1; }); H.lastLog = age < 36e5 ? c.lastLog || 0 : 0; H.cached = true; }
+      if (age < 3 * 864e5) { if (Array.isArray(c.pts)) H.pts = c.pts; if (Array.isArray(c.pts5) && age < 36e5) H.pts5 = c.pts5; }
+    } catch (e) {}
+  })();
 
   /* ---------- historial (CoinGecko, con respaldo del repo) ---------- */
   async function cg(days) {
+    var pre = window.__sxCG && window.__sxCG[days];
+    if (pre) { window.__sxCG[days] = null; try { var pj = await pre; if (pj && Array.isArray(pj.prices) && pj.prices.length > 1) return pj.prices; } catch (e) {} }
     if (Date.now() < H.cgPause) return null;
     for (var i = 0; i < CG.length; i++) {
       try { var r = await fetch(CG[i] + "?vs_currency=usd&days=" + days);
@@ -199,13 +247,14 @@
   }
   function clean(a) { return (a || []).filter(function (p) { return Array.isArray(p) && isFinite(p[0]) && p[1] > 0; }).map(function (p) { return [+p[0], +p[1]]; }).sort(function (a, b) { return a[0] - b[0]; }); }
   async function loadHistory(first) {
+    if (first && H.pts.length) { paintHead(); setChartData(true); }
     if (first || !H.pts.length) {
       var p30 = await cg(30);
       if (!p30) { try { var f = await (await fetch("sect-price-30d.json?t=" + Math.floor(Date.now() / 300000), { cache: "no-store" })).json(); p30 = f && f.prices; } catch (e) {} }
       if (p30) H.pts = clean(p30);
     }
     var p1 = await cg(1); if (p1) H.pts5 = clean(p1);
-    paintHead(); setChartData(first);
+    paintHead(); setChartData(first); saveCache();
   }
   // todos los precios conocidos: horas de 30 dias, 5 minutos de 24 h, operaciones reales y el precio vivo de la pool
   function series() {
@@ -312,7 +361,7 @@
     $("hsTrTabs").innerHTML = '<button type="button" class="is-on">' + t("trades") + '</button><span class="hs-live"><i></i>' + t("onchain") + "</span>";
     $("hsTrCols").innerHTML = narrow ? "<span>" + t("price") + "<br><small>(USDT)</small></span><span>" + t("amount") + "<br><small>(SECT)</small></span>"
       : "<span>" + t("price") + " (USDT)</span><span>" + t("amount") + " (SECT)</span><span>" + t("time") + "</span>";
-    if (!H.lastLog) { $("hsTrades").innerHTML = '<div class="hx-bk-load"></div>'; $("hsRatio").innerHTML = ""; return; }
+    if (!H.lastLog && !H.trades.length) { var sk = ""; for (var q = 0; q < (narrow ? 14 : 24); q++) sk += '<div class="hs-skel"><i style="width:' + (52 + (q * 37) % 30) + '%"></i><i style="width:' + (34 + (q * 53) % 40) + '%"></i>' + (narrow ? "" : "<i></i>") + "</div>"; $("hsTrades").innerHTML = sk; $("hsRatio").innerHTML = ""; return; }
     var body = $("hsTrades"), rowH = narrow ? 23 : 20, fit = body && body.clientHeight ? Math.floor(body.clientHeight / rowH) : (narrow ? 14 : 26);
     var list = H.trades.slice(0, Math.max(5, Math.min(60, fit)));
     $("hsTrades").innerHTML = list.length ? '<div class="hx-trd">' + list.map(function (x) {
@@ -408,8 +457,13 @@
      Se ejecuta con el router oficial SwapRouter02 de Uniswap V3 en Ethereum (exactInputSingle dentro de multicall con
      plazo de 20 min). La wallet aprueba solo el monto exacto. Antes de enviar se cotiza de nuevo, se fija el minimo a
      recibir (0.5 %) y se simula la operacion contra la red; si fallaria, no se envia. */
-  var IR = E ? new E.Interface(["function multicall(uint256 deadline, bytes[] data) payable returns (bytes[])",
-    "function exactInputSingle((address tokenIn,address tokenOut,uint24 fee,address recipient,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)"]) : null;
+  var IR = null;
+  function getIR() {
+    E = E || window.ethers; if (!E) return null;
+    if (!IR) IR = new E.Interface(["function multicall(uint256 deadline, bytes[] data) payable returns (bytes[])",
+      "function exactInputSingle((address tokenIn,address tokenOut,uint24 fee,address recipient,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)"]);
+    return IR;
+  }
   function T(k, tok) { return t(k).replace("{t}", tok); }
   function paintGo(label) {
     var b = $("hsGo"); if (!b) return; var buy = H.side === "buy";
@@ -457,7 +511,7 @@
     if (H.busy) return;
     var W = window.SectoraWallet;
     if (!H.user || !W || !W.provider) { if (W) W.connect(); return; }
-    if (!E || !IR) return;
+    if (!getIR()) return;
     var user = H.user, buy = H.side === "buy", tin = buy ? USDT : SECT, tout = buy ? SECT : USDT, din = buy ? 6 : 18, dout = buy ? 18 : 6, sin = inTok(), sout = outTok();
     var amt; try { amt = E.parseUnits(trimDec($("hsAmt").value, din), din); } catch (e) { amt = 0n; }
     if (!(amt > 0n)) { $("hsAmt").focus(); return; }
@@ -584,7 +638,11 @@
   var narrow0 = isNarrow(), rz = 0;
   window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { var n = isNarrow(); paintTrades(); if (n !== narrow0) { narrow0 = n; if (chart) chart.priceScale("right").applyOptions({ scaleMargins: { top: n ? 0.2 : 0.12, bottom: 0.08 } }); } }, 150); });
   function vis() { return !panel.hidden && document.visibilityState === "visible"; }
-  async function tick() { try { await loadPool(); await loadTrades(); } catch (e) {} }
+  var tries = 0;
+  async function tick() {
+    try { if (!H.block) await firstLoad(); else { await loadPool(); await loadTrades(); } tries = 0; }
+    catch (e) { if (!H.block && tries < 6) { tries++; setTimeout(tick, Math.min(8000, 1500 * tries)); } }
+  }
   setInterval(function () { if (vis()) tick(); }, 12000);
   setInterval(function () { if (vis()) quoteSoon(0); }, 20000);
   setInterval(function () { if (vis()) loadHistory(false); }, 300000);
