@@ -546,6 +546,42 @@
   term.style.cursor = "pointer";
   term.addEventListener("click", function () { if (alive) enter("perps"); });
 
+  /* ---- 06 · prensa: carrusel con flechas, contador, barra de posicion, arrastre con el raton y avance solo cada 4,5 s
+     cuando la seccion esta a la vista (se detiene al pasar el raton, al tocar o al usar las flechas) ---- */
+  function news() {
+    var tr = $(".sxn-tr"); if (!tr) return;
+    var cards = tr.querySelectorAll(".sxn-c"), n = cards.length, ci = root.querySelector('#sxNews [data-n="i"]'), bar = $(".sxn-bar i"), btns = root.querySelectorAll(".sxn-b");
+    if (!n) return;
+    function step() { return n > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function upd() {
+      var sw = tr.scrollWidth || 1, max = sw - tr.clientWidth, i = tr.scrollLeft >= max - 4 ? n - Math.max(1, Math.round(tr.clientWidth / step())) : Math.round(tr.scrollLeft / step());
+      i = Math.max(0, Math.min(n - 1, i)); if (ci) ci.textContent = (i < 9 ? "0" : "") + (i + 1);
+      if (bar) { bar.style.left = (tr.scrollLeft / sw * 100).toFixed(2) + "%"; bar.style.width = (tr.clientWidth / sw * 100).toFixed(2) + "%"; }
+    }
+    function go(d) {
+      var max = tr.scrollWidth - tr.clientWidth, x = Math.round(tr.scrollLeft / step() + d) * step();
+      if (d > 0 && tr.scrollLeft >= max - 4) x = 0; else if (d < 0 && tr.scrollLeft <= 4) x = max;
+      tr.scrollTo({ left: Math.max(0, Math.min(max, x)), behavior: still ? "auto" : "smooth" });
+    }
+    var vis = false, hov = false, last = Date.now();
+    function hold() { last = Date.now(); }
+    btns.forEach(function (b) { b.addEventListener("click", function () { go(+b.getAttribute("data-n")); hold(); }); });
+    tr.addEventListener("scroll", function () { requestAnimationFrame(upd); }, { passive: true });
+    tr.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hov = true; });
+    tr.addEventListener("pointerleave", function () { hov = false; hold(); });
+    tr.addEventListener("touchstart", hold, { passive: true }); tr.addEventListener("wheel", hold, { passive: true });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; hold(); }, { root: root, threshold: .35 }).observe(tr);
+    if (!still) timers.push(setInterval(function () { if (!alive || !vis || hov || document.hidden || Date.now() - last < 4500) return; go(1); hold(); }, 500));
+    // arrastre con el raton (en telefono el deslizamiento es el nativo); si se arrastro, el clic no abre el enlace
+    var drag = false, x0 = 0, s0 = 0, moved = 0;
+    tr.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.button !== 0) return; drag = true; moved = 0; x0 = e.clientX; s0 = tr.scrollLeft; });
+    addEventListener("pointermove", function (e) { if (!drag) return; var d = e.clientX - x0; moved = Math.max(moved, Math.abs(d)); if (moved > 5) { tr.classList.add("drag"); tr.scrollLeft = s0 - d; } });
+    addEventListener("pointerup", function () { if (!drag) return; drag = false; if (tr.classList.contains("drag")) { tr.classList.remove("drag"); go(0); hold(); } });
+    tr.addEventListener("click", function (e) { if (moved > 5) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+    tr.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    upd(); addEventListener("resize", upd);
+  }
+
   /* ---- arranque ---- */
   // si este script llega antes que su hoja de estilos (conexion lenta), se vuelve a medir cuando ya esta aplicada
   var cssL = document.querySelector('link[href*="dex-hero.css"]');
@@ -556,7 +592,7 @@
   var rz = 0; addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (alive) { fit(); liveSize(); } }, 120); });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { if (!alive) return; fit(); chart(); });
   fit();
-  candles(); snapBook(); stream(); countdown(); clock(); films(); mkInit(); setTimeout(markets, 1500);
+  candles(); snapBook(); stream(); countdown(); clock(); films(); mkInit(); news(); setTimeout(markets, 1500);
   if (cg) { if (still) { cellsFit(); for (var q = 0; q < 40; q++) { var j = ((Math.random() * C2) | 0) + ((Math.random() * R2) | 0) * C2; if (heat) heat[j] = .25 + Math.random() * .35; } cellsDraw(); } else requestAnimationFrame(cellsLoop); }
   setTimeout(function () { if (alive && Date.now() - lastCtx > 4000) snapCtx(); }, 4000);
   timers.push(setInterval(tick, still ? 3000 : 1000), setInterval(backup, 5000));
