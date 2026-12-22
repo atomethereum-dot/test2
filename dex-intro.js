@@ -1,7 +1,7 @@
-/* Intro de carga del DEX (modelo 14 "codigo que se descifra").
-   Pantalla negra: una fila de codigo hexadecimal se descifra letra a letra en SECTORA·DEX·PERPS sobre la barra neon cian
-   de sectoraorg.com, y aparece "Sectora DEX / Perpetuals" con la frase. ~3,1 s la primera vez en la sesion y ~1,9 s
-   las siguientes. Un toque, clic o tecla la salta. Respeta "reducir movimiento".
+/* Intro de carga del DEX (modelo 14 "codigo que se descifra", version sobria y rapida).
+   Pantalla negra: SECTORA·DEX·PERPS se descifra letra a letra (solo una ventana corta de letras cambia delante de la
+   palabra, sin lluvia de caracteres) sobre una barra fina en el azul de la pagina (#1569ff), y aparece
+   "Sectora DEX / Perpetuals" con la frase. ~2,1 s la primera vez en la sesion y ~1,5 s las siguientes. Un toque, clic o tecla la salta. Respeta "reducir movimiento".
    Se carga sin defer justo al abrir <body>, asi tapa la pagina desde el primer cuadro. Si algo fallara, el CSS
    la retira solo a los 7 s y la pagina queda usable. */
 (function () {
@@ -10,7 +10,7 @@
   try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
   if (!d.body || !window.requestAnimationFrame) return;
   var F = 1;
-  try { if (sessionStorage.getItem('sx:intro') === '1') F = .6; sessionStorage.setItem('sx:intro', '1'); } catch (e) {}
+  try { if (sessionStorage.getItem('sx:intro') === '1') F = .72; sessionStorage.setItem('sx:intro', '1'); } catch (e) {}
 
   var css = d.createElement('style');
   css.textContent =
@@ -33,10 +33,10 @@
   var dpr = Math.min(2.5, window.devicePixelRatio || 1), W = window.innerWidth, H = window.innerHeight;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   var c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  var small = W < 640, YB = Math.round(H * .53), CY = '52,231,255';
+  var small = W < 640, YB = Math.round(H * .53), BL = '21,105,255', NB = '31,143,255';
   var MONO = '500 ' + (small ? 9.5 : 10.5) + 'px "SxH Mono","IBM Plex Mono",monospace';
-  var FIN = 'SECTORA·DEX·PERPS', N = FIN.length, FS = small ? 15 : 20, CW = FS * .6 + (small ? 4 : 6), TW = CW * N, X0 = W / 2 - TW / 2, YT = YB - 14, HX = '0123456789ABCDEF';
-  var P0 = 120 * F, P1 = 1480 * F, E0 = 1500 * F, E1 = 1760 * F, K0 = 1560 * F, K1 = 2150 * F, S0 = 1800 * F, S1 = 2350 * F, DUR = 3150 * F, FO = 420 * F;
+  var FIN = 'SECTORA·DEX·PERPS', N = FIN.length, FS = small ? 15 : 20, CW = FS * .6 + (small ? 4 : 6), TW = CW * N, X0 = W / 2 - TW / 2, YT = YB - 14, AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', WIN = 2.4;
+  var P0 = 60 * F, P1 = 800 * F, E0 = 820 * F, E1 = 1000 * F, K0 = 860 * F, K1 = 1320 * F, S0 = 1000 * F, S1 = 1450 * F, DUR = 2100 * F, FO = 330 * F;
 
   function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function seg(t, a, b) { return cl((t - a) / (b - a)); }
@@ -46,38 +46,38 @@
   function pct(p) { var n = Math.round(p * 100); return (n < 10 ? '0' + n : '' + n) + '%'; }
   function ls(v) { if ('letterSpacing' in c) c.letterSpacing = v + 'px'; }
   function mono(txt, x, y, align, col, sp) { c.font = MONO; c.textAlign = align; c.textBaseline = 'middle'; ls(sp == null ? 2 : sp); c.fillStyle = col; c.fillText(txt, x, y); ls(0); }
-  function led(x, y, t, on) {
-    c.save(); c.shadowColor = 'rgba(' + CY + ',.95)'; c.shadowBlur = 9; c.fillStyle = 'rgba(' + CY + ',' + (on ? 1 : (Math.floor(t / 420) % 2 ? .25 : 1)) + ')';
-    c.beginPath(); c.arc(x, y, 2.5, 0, Math.PI * 2); c.fill(); c.restore();
+  function led(x, y) {
+    c.save(); c.shadowColor = 'rgba(' + NB + ',.9)'; c.shadowBlur = 8; c.fillStyle = 'rgb(' + NB + ')';
+    c.beginPath(); c.arc(x, y, 2.4, 0, Math.PI * 2); c.fill(); c.restore();
   }
-  // barra neon de la pagina principal: filete de 1 px y relleno cian de 3 px que brilla
-  function neonBar(x0, x1, y, p) {
-    c.fillStyle = 'rgba(255,255,255,.16)'; c.fillRect(x0, y, x1 - x0, 1);
+  // barra fina en el azul de la pagina: filete de 1 px y relleno de 2 px con un brillo suave en la punta
+  function bar(x0, x1, y, p) {
+    c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(x0, y, x1 - x0, 1);
     var fx = x0 + (x1 - x0) * p; if (fx - x0 < .5) return;
-    c.save(); c.shadowColor = 'rgba(' + CY + ',.9)'; c.shadowBlur = 10; c.fillStyle = 'rgb(' + CY + ')'; c.fillRect(x0, y - 1, fx - x0, 3); c.restore();
-    var g = c.createRadialGradient(fx, y + .5, 0, fx, y + .5, 14); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(.25, 'rgba(' + CY + ',.45)'); g.addColorStop(1, 'rgba(' + CY + ',0)');
-    c.fillStyle = g; c.fillRect(fx - 14, y - 13, 28, 28);
+    c.save(); c.shadowColor = 'rgba(' + BL + ',.75)'; c.shadowBlur = 8; c.fillStyle = 'rgb(' + BL + ')'; c.fillRect(x0, y - .5, fx - x0, 2); c.restore();
+    var g = c.createRadialGradient(fx, y + .5, 0, fx, y + .5, 12); g.addColorStop(0, 'rgba(160,195,255,.8)'); g.addColorStop(.3, 'rgba(' + NB + ',.35)'); g.addColorStop(1, 'rgba(' + NB + ',0)');
+    c.fillStyle = g; c.fillRect(fx - 12, y - 11.5, 24, 24);
   }
 
   function draw(t) {
     c.clearRect(0, 0, W, H);
     var p = eio(seg(t, P0, P1)), e = seg(t, E0, E1);
     if (e < 1) {
-      c.globalAlpha = Math.min(1, t / 140) * (1 - e);
-      var res = p * N, fr = Math.floor(t / 55);
+      c.globalAlpha = Math.min(1, t / 110) * (1 - e);
+      // descifrado sobrio: las letras ya resueltas en blanco, la que se asienta sube 4 px y aparece, y solo una ventana
+      // corta por delante cambia de letra (A-Z, tenue); lo que queda mas alla todavia no se dibuja
+      var res = p * (N + WIN), fr = Math.floor(t / 40);
       c.font = '500 ' + FS + 'px "SxH Mono","IBM Plex Mono",monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; ls(0);
       for (var i = 0; i < N; i++) {
-        var k = res - i, ch, col, x = X0 + CW * (i + .5);
-        if (k >= 1) { ch = FIN[i]; col = '#fff'; }
-        else if (k > 0) { ch = FIN[i]; col = 'rgb(' + CY + ')'; }
-        else { ch = HX[Math.floor(hs(i * 13.1 + fr * 7.7) * 16)]; col = 'rgba(' + CY + ',' + (.18 + .22 * hs(i + fr)).toFixed(3) + ')'; }
-        if (k > 0 && k < 1) { c.save(); c.shadowColor = 'rgba(' + CY + ',1)'; c.shadowBlur = 12; c.fillStyle = col; c.fillText(ch, x, YT); c.restore(); }
-        else { c.fillStyle = col; c.fillText(ch, x, YT); }
+        var k = res - WIN - i, x = X0 + CW * (i + .5), ch = FIN[i];
+        if (k >= 1) { c.fillStyle = '#fff'; c.fillText(ch, x, YT); }
+        else if (k > 0) { c.fillStyle = 'rgba(255,255,255,' + (.45 + .55 * k).toFixed(3) + ')'; c.fillText(ch, x, YT + (1 - eout(k)) * 4); }
+        else if (k > -WIN) { if (ch !== '·') { c.fillStyle = 'rgba(255,255,255,' + (.16 + .2 * (1 + k / WIN)).toFixed(3) + ')'; c.fillText(AZ[Math.floor(hs(i * 13.1 + fr * 7.7) * 26)], x, YT); } }
       }
-      neonBar(X0, X0 + TW, YT + 28, p);
-      led(X0 + 2.5, YT + 48, t, p >= 1);
-      mono(p < 1 ? 'INITIALIZING' : 'LOCK CONFIRMED', X0 + 13, YT + 48, 'left', p < 1 ? 'rgba(255,255,255,.72)' : 'rgba(' + CY + ',.95)');
-      mono(pct(p), X0 + TW, YT + 48, 'right', '#fff', 1);
+      bar(X0, X0 + TW, YT + 28, p);
+      led(X0 + 2.4, YT + 47);
+      mono(p < 1 ? 'INITIALIZING' : 'READY', X0 + 12, YT + 47, 'left', p < 1 ? 'rgba(255,255,255,.6)' : 'rgb(' + NB + ')');
+      mono(pct(p), X0 + TW, YT + 47, 'right', 'rgba(255,255,255,.9)', 1);
       c.globalAlpha = 1;
     }
     var gl = eout(seg(t, K0 - 10 * F, K1 + 150 * F));
