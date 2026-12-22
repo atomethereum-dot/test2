@@ -233,14 +233,10 @@ html.sxh-on .sxh{display:block}
 .sxh h1 .b{font-weight:400}
 .sxh-rule{width:calc(var(--k) * 120px);height:1px;background:var(--hair);margin:calc(var(--k) * clamp(14px,2.6vh,26px)) auto 0}
 .sxh-lead{margin-top:calc(var(--k) * clamp(12px,2.2vh,22px));line-height:1.7;color:var(--ink2);font-size:calc(var(--k) * clamp(15px,min(1.2vw,2.2vh),17px))}
-/* terminal y tarjetas con filo recto */
-.sxh-crop{border-radius:4px 4px 0 0}
-.sxh-win{border-radius:3px 3px 0 0}
-.sxh-term:before,.sxh-term:after{top:-7px;width:14px;height:14px;border:0;background:linear-gradient(var(--blue),var(--blue)) 6px 0/1px 14px no-repeat,linear-gradient(var(--blue),var(--blue)) 0 6px/14px 1px no-repeat}
-.sxh-term:before{left:-7px}.sxh-term:after{right:-7px}
-.sxh-fl{border-radius:2px}
-.sxh-fl>div{font-family:"SxH Mono","IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
-.sxh-fl b{font-family:"SxH Plex","IBM Plex Sans",sans-serif;letter-spacing:-.01em;text-transform:none}
+/* terminal como estaba (bordes redondeados, marcas y tarjetas originales); el fondo ya no se transparenta:
+   se desvanece a negro, asi la rejilla de celdas nunca se ve por detras del grafico */
+.sxh-crop{-webkit-mask:none;mask:none}
+.sxh-crop:after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(rgba(3,4,5,0),#030405 92%);z-index:4;pointer-events:none}
 /* ficha de la empresa al pie: sobria, como los datos del token en la pagina principal */
 .sxh-co{position:relative;background:#030405;border-top:1px solid rgba(255,255,255,.1);padding:calc(var(--k) * clamp(12px,1.9vh,16px)) var(--px);align-items:center}
 .sxh-co:before{content:"";position:absolute;left:var(--px);top:-1px;width:56px;height:1px;background:var(--blue)}
@@ -255,12 +251,16 @@ html.sxh-on .sxh{display:block}
   .sxh h1{font-size:calc(var(--k) * clamp(28px,min((100vw - 36px) / 9.4,6.6vh),48px))}
   .sxh-eb{font-size:calc(var(--k) * 9.5px);letter-spacing:.12em;gap:10px}.sxh-eb i{width:18px}
   .sxh-cta .sxh-b{height:calc(var(--k) * clamp(44px,6.4vh,50px))}
-  .sxh-co{padding:calc(var(--k) * 10px) 16px}
+  .sxh-co{padding:calc(var(--k) * 8px) 16px}
   .sxh-co:before{left:16px}
-  .sxh-cr{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--k) * 8px) 14px;width:100%}
-  .sxh-cr>div{padding:0;border-left:0;gap:2px}
-  .sxh-cr dt{font-size:calc(var(--k) * 8.5px);letter-spacing:.14em}
+  .sxh-cr{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--k) * 5px) 14px;width:100%}
+  .sxh-cr>div{padding:0;border-left:0;gap:1px}
+  .sxh-cr dt{font-size:calc(var(--k) * 8px);letter-spacing:.14em}
   .sxh-cr dd{font-size:calc(var(--k) * 12px)}
+  .sxh-rule{display:none}
+  .sxh h1{margin-top:calc(var(--k) * 12px)}
+  .sxh-lead{margin-top:calc(var(--k) * 10px)}
+  .sxh-crop:after{height:60px}
   .sxh-ebx{display:none}
 }
 @media (prefers-reduced-motion:reduce){.sxh-b:before{transition:none}}
