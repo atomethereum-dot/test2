@@ -918,6 +918,7 @@
   function stopIntro() { if (introCtl) { var f = introCtl; introCtl = null; f(); } }
   function playIntro() {
     stopIntro();
+    if (document.getElementById("sxIn")) return; // la intro de carga de la pagina ya esta en pantalla
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!document.body.animate) return;
     var W = window.innerWidth, Hh = window.innerHeight, small = W < 600, N = small ? 160 : 200, R = small ? 54 : 70, T = 1800;
