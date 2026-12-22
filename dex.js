@@ -1304,6 +1304,8 @@
   }
 
   function setSymbol(id) {
+    // la pestana Trade solo muestra el mercado real SECT/USDT (lo demas era simulado)
+    if (id !== SECT_ID) return;
     if ((!BY_ID[id] && id !== SECT_ID) || id === activeSymbol) return;
     activeSymbol = id;
     applySectMode();
@@ -1320,9 +1322,7 @@
     drawChart();
   }
 
-  document.getElementById("dexSymbolBtn").addEventListener("click", (e) => {
-    openPicker(e.currentTarget, setSymbol, { sect: true });
-  });
+  // mercado fijo en SECT/USDT: el selector de simbolos ya no abre la lista simulada
 
   // ---------------------------------------------------------------------
   // SECT/USDT: cabecera, ficha del mercado, compra en Uniswap y grafica
@@ -2430,8 +2430,8 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
   [
-    document.getElementById("dexConnectBtn"), submitBtn, document.getElementById("dexSwapBtn"),
-    document.getElementById("dexPerpSubmitBtn"), document.getElementById("dexFutSubmitBtn"),
+    // el boton de conectar y la pestana Perps son reales ahora (dex-perps.js)
+    submitBtn, document.getElementById("dexSwapBtn"), document.getElementById("dexFutSubmitBtn"),
   ].forEach((btn) => {
     if (btn) btn.addEventListener("click", openModal);
   });

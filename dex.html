@@ -4,19 +4,19 @@
 <meta charset="UTF-8" />
 <script>if(location.protocol==="http:"&&/(^|\.)sectoraorg\.com$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title data-i18n="dex.meta.title">DEX Preview | Sectora</title>
-<meta name="description" content="Sectora DEX preview: live-quoted trading, P2P marketplace and cross-chain swap across 100+ cryptocurrencies, precious metals and NY indices." data-i18n-attr="content:dex.meta.description" />
+<title>Sectora DEX · Perps on Hyperliquid</title>
+<meta name="description" content="Sectora DEX: trade 200+ perpetual markets with up to 40x leverage on Hyperliquid from your own wallet, and buy SECT on Uniswap." data-x-attr="content:dex.meta.description" />
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sectoraorg.com/dex">
-<meta property="og:title" content="DEX Preview | Sectora">
-<meta property="og:description" content="Sectora DEX preview: live-quoted trading, P2P marketplace and cross-chain swap across 100+ cryptocurrencies, precious metals and NY indices.">
+<meta property="og:title" content="Sectora DEX · Perps on Hyperliquid">
+<meta property="og:description" content="Trade 200+ perpetual markets on Hyperliquid from your own wallet. Non-custodial.">
 <meta property="og:image" content="https://sectoraorg.com/og-image-dex.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="800">
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DEX Preview | Sectora">
-<meta name="twitter:description" content="Sectora DEX preview: live-quoted trading, P2P marketplace and cross-chain swap across 100+ cryptocurrencies, precious metals and NY indices.">
+<meta name="twitter:title" content="Sectora DEX · Perps on Hyperliquid">
+<meta name="twitter:description" content="Trade 200+ perpetual markets on Hyperliquid from your own wallet. Non-custodial.">
 <meta name="twitter:image" content="https://sectoraorg.com/og-image-dex.jpg">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/v2/icon-192.png">
 <link rel="icon" type="image/png" sizes="144x144" href="/icons/v2/favicon-144x144.png">
@@ -40,6 +40,7 @@
 <script>(function(){var d=document.documentElement;function f(){var z=Math.min(innerWidth/1440,innerHeight/760);z=Math.max(1,Math.min(z,4));d.style.setProperty("--dxz",z.toFixed(4));d.classList.toggle("dx-wide",innerWidth/z>1800);d.classList.toggle("dx-wider",innerWidth/z>2400);}f();addEventListener("resize",f);})();</script>
 <link rel="stylesheet" href="styles.css?v=20260810x" />
 <link rel="stylesheet" href="dex.css?v=20261013p" />
+<link rel="stylesheet" href="dex-perps.css?v=20261222a" />
 <script src="/analytics.js" defer></script>
 </head>
 <body>
@@ -49,7 +50,7 @@
 
   <div class="dx-banner">
     <span class="dx-banner-dot" aria-hidden="true"></span>
-    <span data-i18n="dex.banner">DEVELOPMENT PREVIEW &middot; Not live. All activity simulated. Not a registered vendor. Not an offer or solicitation.</span>
+    <span class="hp-banner">Perps are live on Hyperliquid &middot; Non-custodial: you trade from your own wallet &middot; Leverage trading carries a high risk of loss</span>
   </div>
 
   <header class="dx-topbar">
@@ -67,11 +68,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
           <span data-i18n="dex.tabs.trade">Trade</span>
         </button>
-        <button class="dx-tab" type="button" data-tab="p2p" aria-selected="false">
+        <button class="dx-tab" type="button" data-tab="p2p" aria-selected="false" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <span data-i18n="dex.tabs.p2p">P2P</span>
         </button>
-        <button class="dx-tab" type="button" data-tab="swap" aria-selected="false">
+        <button class="dx-tab" type="button" data-tab="swap" aria-selected="false" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
           <span data-i18n="dex.tabs.swap">Swap</span>
         </button>
@@ -79,11 +80,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
           <span data-i18n="dex.tabs.perps">Perps</span>
         </button>
-        <button class="dx-tab" type="button" data-tab="futures" aria-selected="false">
+        <button class="dx-tab" type="button" data-tab="futures" aria-selected="false" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
           <span data-i18n="dex.tabs.futures">Futures</span>
         </button>
-        <button class="dx-tab" type="button" data-tab="bot" aria-selected="false">
+        <button class="dx-tab" type="button" data-tab="bot" aria-selected="false" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="2"/><circle cx="9" cy="14.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="14.5" r="1.2" fill="currentColor" stroke="none"/><path d="M12 9V5"/><circle cx="12" cy="3.5" r="1.5"/><path d="M2 13h2"/><path d="M20 13h2"/></svg>
           <span data-i18n="dex.tabs.bot">Bot AI</span>
         </button>
@@ -835,7 +836,7 @@
   </main>
 
   <footer class="dx-footer">
-    <span data-i18n="dashboard.footer.copyright">&copy; 2026 Sectora Foundation IL &middot; Testnet preview</span>
+    <span>&copy; 2026 Sectora Foundation IL</span>
     <div class="dx-store-badges dx-store-badges--compact">
       <span class="dx-store-label" data-i18n="dex.storeBadges.comingSoon">Coming Soon</span>
       <div class="dx-store-list">
@@ -916,6 +917,9 @@
 <script src="translations.js?v=20260821a"></script>
 <script src="dex-i18n-sect.js?v=20261013c"></script>
 <script src="i18n.js?v=20260808h"></script>
-<script src="dex.js?v=20261013h"></script>
+<script src="dex.js?v=20261222a"></script>
+<script src="dex-ethers-6.13.4.umd.min.js"></script>
+<script src="dex-perps-core.js?v=20261222a"></script>
+<script src="dex-perps.js?v=20261222a"></script>
 </body>
 </html>
