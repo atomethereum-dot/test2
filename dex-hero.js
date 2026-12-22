@@ -388,6 +388,11 @@
   });
 
   /* ---- arranque ---- */
+  // si este script llega antes que su hoja de estilos (conexion lenta), se vuelve a medir cuando ya esta aplicada
+  var cssL = document.querySelector('link[href*="dex-hero.css"]');
+  var cssOk = function () { try { return !!(cssL && cssL.sheet && cssL.sheet.cssRules.length); } catch (e) { return true; } };
+  if (cssL && !cssOk()) cssL.addEventListener("load", function () { if (alive) { fit(); chart(); } });
+  addEventListener("load", function () { if (alive) { fit(); chart(); } });
   var rz = 0; addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (alive) fit(); }, 120); });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { if (!alive) return; fit(); chart(); });
   fit();
