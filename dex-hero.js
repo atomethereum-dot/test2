@@ -1,14 +1,15 @@
-/* Portada del DEX (opcion 6): libro de ordenes de BTC-USDC en vivo (WebSocket) dibujado a la resolucion
-   nativa de la pantalla y animado con transiciones suaves y destellos cuando cambia un nivel.
-   fit() reduce --k hasta que toda la portada cabe en la pantalla, sin scroll, en cualquier tamano. */
+/* Portada del DEX (opcion 23 mejorada): foco de luz sobre la terminal de perpetuos de BTC-USDC con datos reales
+   (velas de 15 min, libro de ordenes, mark, funding, volumen e interes abierto) por WebSocket, con consulta de respaldo.
+   Casi sin animacion: los datos se refrescan una vez por segundo y el grafico se dibuja a la resolucion nativa.
+   fit() reduce --k y ajusta la terminal para que toda la portada quepa en la pantalla, sin scroll, en cualquier tamano. */
 (function () {
   var root = document.getElementById("sxHero"), html = document.documentElement;
   if (!root) return;
-  var KEY = "sx:hero", raf = 0, poll = 0, ws = null, alive = true;
+  var KEY = "sx:hero", ws = null, alive = true, timers = [];
 
   function enter(tab) {
     try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
-    alive = false; root.classList.add("is-out"); cancelAnimationFrame(raf); clearInterval(poll); try { ws && ws.close(); } catch (e) {}
+    alive = false; root.classList.add("is-out"); timers.forEach(clearInterval); try { ws && ws.close(); } catch (e) {}
     setTimeout(function () { html.classList.remove("sxh-on"); root.setAttribute("aria-hidden", "true"); }, 460);
     if (tab) { var b = document.querySelector('#dexTabs [data-tab="' + tab + '"]'); if (b) setTimeout(function () { b.click(); }, 80); }
   }
@@ -16,75 +17,198 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && html.classList.contains("sxh-on")) enter(null); });
   if (!html.classList.contains("sxh-on")) return;
 
-  var inn = root.querySelector(".sxh-in"), nav = root.querySelector(".sxh-nav"), tx = root.querySelector(".sxh-tx"), co = root.querySelector(".sxh-co"), lab = root.querySelector(".sxh-ob"), cv = root.querySelector(".sxh-cv"), g = cv.getContext("2d");
+  function $(s) { return root.querySelector(s); }
+  var main = $(".sxh-main"), nav = $(".sxh-nav"), tx = $(".sxh-tx"), co = $(".sxh-co"), term = $(".sxh-term"), win = $(".sxh-win");
+  var cv = $(".sxh-cv"), g = cv.getContext("2d"), bkb = $(".sxh-bkb"), bkh = $(".sxh-bkh"), sp = $('[data-k="spark"]');
   var still = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var MOB = function () { return innerWidth < 700; };
+  function MOB() { return innerWidth < 700; }
+  var UP = "#0ecb81", DN = "#f6465d";
+
+  /* ---- formatos (como en el DEX) ---- */
+  function fp(p) { return p >= 1000 ? p.toLocaleString("en-US", { maximumFractionDigits: 0 }) : p.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function big(v) { return v >= 1e9 ? (v / 1e9).toFixed(2) + "B" : v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v.toLocaleString("en-US", { maximumFractionDigits: 0 }); }
+  function pc(v) { return (v >= 0 ? "+" : "") + v.toFixed(2) + "%"; }
+  function put(k, v, cls) { root.querySelectorAll('[data-k="' + k + '"]').forEach(function (el) { el.textContent = v; if (cls !== undefined) el.className = cls; }); }
 
   /* ---- que todo quepa en la pantalla ---- */
-  // G: zonas del libro (relativas a la portada). Las ventas (rojo) van del menu hasta encima del texto y las
-  // compras (verde) de debajo del texto hasta la etiqueta del libro: nunca pasan por detras de ningun texto.
-  var G = null, eb = root.querySelector(".sxh-eb"), nt = root.querySelector(".sxh-note");
+  function setK(k) { root.style.setProperty("--k", k.toFixed(2)); }
   function fit() {
-    var k = 1; root.style.setProperty("--k", "1");
-    for (var i = 0; i < 14; i++) {
-      // el texto va centrado entre el menu y la franja de empresa: debajo tiene que caber la etiqueta del libro
-      var need = nav.offsetHeight + tx.offsetHeight + co.offsetHeight + 2 * ((lab.offsetHeight || 24) + 10), wide = tx.scrollWidth > inn.clientWidth - 8;
-      if (need <= root.clientHeight && !wide) break; k = Math.max(.55, k - .05); root.style.setProperty("--k", k.toFixed(2));
+    var mob = MOB(), minT = mob ? 140 : 200, ok = false, H = root.clientHeight;
+    root.classList.remove("nt");
+    for (var pass = 0; pass < 2 && !ok; pass++) {
+      var k = 1; setK(k);
+      for (var i = 0; i < 12; i++) {
+        var cs = getComputedStyle(main), mw = main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        var t = pass ? 24 : minT + parseFloat(getComputedStyle(term).marginTop);
+        if (nav.offsetHeight + tx.offsetHeight + co.offsetHeight + t <= H && tx.offsetWidth <= mw + 1) { ok = true; break; }
+        k = Math.max(.6, k - .04); setK(k);
+      }
+      if (!ok && !pass) root.classList.add("nt");
     }
-    var r0 = inn.getBoundingClientRect(), rn = nav.getBoundingClientRect(), re = eb.getBoundingClientRect(), rl = nt.getBoundingClientRect(), rc = co.getBoundingClientRect();
-    var lh = lab.offsetHeight || 24, gap = 10;
-    lab.style.bottom = Math.round(r0.bottom - rc.top + gap) + "px"; lab.style.visibility = "visible";
-    G = { W: r0.width, H: r0.height, aTop: rn.bottom - r0.top + 8, aBot: re.top - r0.top - 8, bTop: rl.bottom - r0.top + 10, bBot: rc.top - r0.top - lh - gap * 2 };
-    size(); if (lastLv) apply(lastLv); draw(0);
+    if (!root.classList.contains("nt")) {
+      var th = term.clientHeight, tr = term.getBoundingClientRect();
+      win.style.height = Math.max(mob ? 330 : 470, th + 30) + "px";
+      root.classList.toggle("nofl", th < 230 || innerWidth < 900);
+      root.style.setProperty("--gy", Math.round(tr.top - 150) + "px");
+      book(); chart(); spark();
+    }
   }
-  var dpr = 1;
-  function size() { dpr = Math.min(window.devicePixelRatio || 1, 3); var w = Math.round(G.W * dpr), h = Math.round(G.H * dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } }
 
-  /* ---- libro de ordenes ---- */
-  // lineas finas como en la opcion 6: un nivel real del libro por fila (hasta 20 por lado), grosor ~ media fila
-  var A = [], B = [], mid = 0, lastLv = null, UP = "14,203,129", DN = "246,70,93";
-  function rowsFor(h, avail) { h = Math.max(0, h); var n = Math.max(0, Math.min(avail, Math.floor(h / 7))); return { n: n, pitch: n ? Math.min(13, h / n) : 7 }; }
-  function apply(levels) {
-    if (!levels || !levels[0] || !levels[1]) return; lastLv = levels; if (!G) return;
-    var bids = levels[0], asks = levels[1]; if (!bids.length || !asks.length) return;
-    mid = (+bids[0].px + +asks[0].px) / 2; var m = lab.querySelector("[data-mid]"); if (m) m.textContent = mid.toLocaleString("en-US", { maximumFractionDigits: 0 });
-    var half = G.W * (MOB() ? .46 : .47), ra = G.ra = rowsFor(G.aBot - G.aTop, asks.length), rb = G.rb = rowsFor(G.bBot - G.bTop, bids.length);
-    function upd(arr, lv, n) { var mx = 0; for (var i = 0; i < Math.min(n, lv.length); i++) mx = Math.max(mx, +lv[i].sz);
-      for (var j = 0; j < n; j++) { var l = lv[j], tw = half * (.15 + .85 * Math.pow(+l.sz / (mx || 1), .6)) * (1 - j / n * .3);
-        var r = arr[j] || (arr[j] = { w: still ? tw : 0, tw: tw, f: 0 }); if (Math.abs(tw - r.tw) > half * .04) r.f = 1; r.tw = tw; if (still) r.w = tw; }
-      arr.length = n; }
-    upd(A, asks, ra.n); upd(B, bids, rb.n);
-    if (still) draw(0);
+  /* ---- datos ---- */
+  var C = [], X = null, L = null, last = 0, pend = {}, lastBk = 0, lastCtx = 0, lastCd = 0;
+  var API = "https://api.hyperliquid.xyz/info";
+  function post(b) { return fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) }).then(function (r) { return r.json(); }); }
+  function candles() {
+    var now = Date.now();
+    return post({ type: "candleSnapshot", req: { coin: "BTC", interval: "15m", startTime: now - 220 * 9e5, endTime: now } }).then(function (a) {
+      if (!alive || !Array.isArray(a) || !a.length) return;
+      C = a.map(function (k) { return { t: k.t, o: +k.o, h: +k.h, l: +k.l, c: +k.c, v: +k.v }; }); lastCd = now; stats(); chart(); spark();
+    }).catch(function () {});
   }
-  function draw(dt) {
-    if (!G) return; var W = G.W, ra = G.ra || rowsFor(0, 0), rb = G.rb || rowsFor(0, 0), k = dt ? 1 - Math.exp(-dt * 7) : 1, fd = dt ? Math.exp(-dt * 2.6) : 0;
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, G.H);
-    // fila j = 0 es el mejor precio (pegado al texto); se apaga hacia fuera. Coordenadas a pixel fisico: lineas nitidas
-    function px(v) { return Math.round(v * dpr) / dpr; }
-    function side(arr, n, pitch, y0, dir, col) { var bh = Math.max(2, Math.round(pitch * .5 * dpr) / dpr);
-      for (var j = 0; j < arr.length; j++) { var r = arr[j]; if (dt) { r.w += (r.tw - r.w) * k; r.f *= fd; }
-        var y = px(dir < 0 ? y0 - (j + 1) * pitch + (pitch - bh) : y0 + j * pitch), a = .1 + .36 * (1 - j / n) + .32 * r.f, x = px(W / 2 - r.w), w = px(r.w * 2);
-        g.fillStyle = "rgba(" + col + "," + Math.min(1, a).toFixed(3) + ")"; g.fillRect(x, y, w, bh);
-        if (r.f > .05) { g.fillStyle = "rgba(255,255,255," + (.22 * r.f).toFixed(3) + ")"; g.fillRect(x, y, w, 1 / dpr); } } }
-    side(A, ra.n, ra.pitch, G.aBot, -1, DN); side(B, rb.n, rb.pitch, G.bTop, 1, UP);
+  function snapBook() { return post({ type: "l2Book", coin: "BTC" }).then(function (b) { if (alive && b && b.levels) { L = b.levels; lastBk = Date.now(); book(); } }).catch(function () {}); }
+  function snapCtx() {
+    return post({ type: "metaAndAssetCtxs" }).then(function (r) {
+      if (!alive || !r || !r[0]) return; var u = r[0].universe || [], i = -1;
+      for (var j = 0; j < u.length; j++) if (u[j].name === "BTC") { i = j; break; }
+      if (i >= 0 && r[1] && r[1][i]) { X = r[1][i]; lastCtx = Date.now(); stats(); }
+    }).catch(function () {});
   }
-  var lastT = 0;
-  function loop(t) { if (!alive) return; raf = requestAnimationFrame(loop); if (document.hidden) { lastT = 0; return; } var dt = lastT ? Math.min(.1, (t - lastT) / 1000) : 0; lastT = t; draw(dt || .016); }
-
-  /* ---- datos: una foto al instante y luego WebSocket (con sondeo de respaldo) ---- */
-  function snap() { return fetch("https://api.hyperliquid.xyz/info", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type: "l2Book", coin: "BTC" }) }).then(function (r) { return r.json(); }).then(function (b) { if (alive && b && b.levels) apply(b.levels); }).catch(function () {}); }
-  var lastMsg = 0;
   function stream() {
     try { ws = new WebSocket("wss://api.hyperliquid.xyz/ws"); } catch (e) { ws = null; }
     if (!ws) return;
-    ws.onopen = function () { ws.send(JSON.stringify({ method: "subscribe", subscription: { type: "l2Book", coin: "BTC" } })); };
-    ws.onmessage = function (e) { var now = Date.now(); if (now - lastMsg < (still ? 3000 : 350)) return; try { var m = JSON.parse(e.data); if (m.channel === "l2Book" && m.data && m.data.levels) { lastMsg = now; apply(m.data.levels); } } catch (x) {} };
+    ws.onopen = function () {
+      ws.send(JSON.stringify({ method: "subscribe", subscription: { type: "l2Book", coin: "BTC" } }));
+      ws.send(JSON.stringify({ method: "subscribe", subscription: { type: "activeAssetCtx", coin: "BTC" } }));
+      ws.send(JSON.stringify({ method: "subscribe", subscription: { type: "candle", coin: "BTC", interval: "15m" } }));
+    };
+    ws.onmessage = function (e) {
+      var m; try { m = JSON.parse(e.data); } catch (x) { return; }
+      if (m.channel === "l2Book" && m.data && m.data.levels) { pend.bk = m.data.levels; lastBk = Date.now(); }
+      else if (m.channel === "activeAssetCtx" && m.data && m.data.ctx) { pend.ctx = m.data.ctx; lastCtx = Date.now(); }
+      else if (m.channel === "candle" && m.data && m.data.t) { pend.cd = m.data; lastCd = Date.now(); }
+    };
     ws.onclose = function () { ws = null; };
   }
-  /* respaldo: si el WebSocket no llega, foto cada 3 s */
-  poll = setInterval(function () { if (alive && !document.hidden && Date.now() - lastMsg > 4000) snap(); }, 3000);
+  // una vez por segundo (cada 3 s con movimiento reducido): se aplica lo ultimo que llego
+  function tick() {
+    if (!alive || document.hidden) return;
+    if (pend.bk) { L = pend.bk; pend.bk = null; book(); }
+    if (pend.ctx) { X = pend.ctx; pend.ctx = null; stats(); }
+    if (pend.cd && C.length) {
+      var d = pend.cd, k = { t: d.t, o: +d.o, h: +d.h, l: +d.l, c: +d.c, v: +d.v }; pend.cd = null;
+      if (C[C.length - 1].t === k.t) C[C.length - 1] = k; else if (k.t > C[C.length - 1].t) { C.push(k); if (C.length > 400) C.shift(); }
+      stats(); chart(); spark();
+    }
+    var n = Date.now(), s = Math.floor((36e5 - n % 36e5) / 1000);
+    put("cd", ("0" + Math.floor(s / 3600)).slice(-2) + ":" + ("0" + Math.floor(s / 60) % 60).slice(-2) + ":" + ("0" + s % 60).slice(-2));
+  }
+  // respaldo si el WebSocket no llega
+  function backup() {
+    if (!alive || document.hidden) return; var n = Date.now();
+    if (n - lastBk > 6000) snapBook();
+    if (n - lastCtx > 30000) snapCtx();
+    if (n - lastCd > 60000) candles();
+  }
 
+  /* ---- cabecera del par y tarjetas ---- */
+  function stats() {
+    if (!C.length) return;
+    var px = C[C.length - 1].c, day = C.slice(-96), hi = -Infinity, lo = Infinity;
+    day.forEach(function (k) { hi = Math.max(hi, k.h); lo = Math.min(lo, k.l); });
+    var prev = X && +X.prevDayPx ? +X.prevDayPx : day[0].o, ch = (px / prev - 1) * 100, cls = ch >= 0 ? "up" : "dn";
+    put("px", fp(px), px >= (last || px) ? "up" : "dn"); last = px; put("px3", fp(px));
+    put("chg2", (px >= prev ? "+" : "-") + fp(Math.abs(px - prev)) + " " + pc(ch), cls); put("chg", pc(ch), cls);
+    put("hi", fp(hi)); put("lo", fp(lo));
+    var lc = C[C.length - 1], oc = lc.c >= lc.o ? "up" : "dn", o = $('[data-k="ohlc"]');
+    if (o) o.innerHTML = "BTC-USDC · 15m &nbsp;O <b class=" + oc + ">" + fp(lc.o) + "</b>H <b class=" + oc + ">" + fp(lc.h) + "</b>L <b class=" + oc + ">" + fp(lc.l) + "</b>C <b class=" + oc + ">" + fp(lc.c) + "</b>";
+    if (X) {
+      var mk = +X.markPx || px, f = +X.funding * 100;
+      put("mark", fp(mk)); put("mark2", fp(mk));
+      put("fund", f.toFixed(4) + "%", f >= 0 ? "up" : "dn"); put("fund2", f.toFixed(4) + "%", f >= 0 ? "up" : "dn");
+      put("vol", big(+X.dayNtlVlm)); put("oi", "$" + big(+X.openInterest * mk)); put("oi2", big(+X.openInterest * mk));
+    } else { put("mark", fp(px)); }
+  }
+
+  /* ---- libro de ordenes ---- */
+  function book() {
+    if (!L || !L[0] || !L[1] || root.classList.contains("nt")) return;
+    var mob = MOB(), H = win.clientHeight, bids = L[0], asks = L[1], h = "";
+    function cum(a, n) { var s = 0; return a.slice(0, n).map(function (q) { s += +q.sz; return { px: +q.px, sz: +q.sz, t: s }; }); }
+    if (mob) {
+      var n = Math.max(3, Math.min(20, Math.floor((H - 94 - 170 - 36 - 28) / 20)));
+      var b = cum(bids, n), a = cum(asks, n), mx = Math.max(b.length ? b[b.length - 1].t : 0, a.length ? a[a.length - 1].t : 0) || 1;
+      bkh.className = "sxh-bkh m"; bkh.innerHTML = "<span>Size</span><span>Bid</span><span>Ask</span><span>Size</span>";
+      for (var i = 0; i < n; i++) { var x = b[i], y = a[i]; if (!x || !y) break;
+        h += '<div class="sxh-r m"><i class="bi" style="width:' + (x.t / mx * 50).toFixed(1) + '%"></i><i class="ai" style="width:' + (y.t / mx * 50).toFixed(1) + '%"></i><span>' + x.sz.toFixed(4) + "</span><span>" + fp(x.px) + "</span><span>" + fp(y.px) + "</span><span>" + y.sz.toFixed(4) + "</span></div>"; }
+    } else {
+      var m = Math.max(4, Math.min(20, Math.floor((H - 102 - 36 - 28 - 36) / 2 / 20)));
+      var A = cum(asks, m), B = cum(bids, m), mx2 = Math.max(A.length ? A[A.length - 1].t : 0, B.length ? B[B.length - 1].t : 0) || 1;
+      bkh.className = "sxh-bkh"; bkh.innerHTML = "<span>Price (USDC)</span><span>Size (BTC)</span><span>Total (BTC)</span>";
+      function row(q, c) { return '<div class="sxh-r ' + c + '"><i style="width:' + (q.t / mx2 * 100).toFixed(1) + '%"></i><span>' + fp(q.px) + "</span><span>" + q.sz.toFixed(5) + "</span><span>" + q.t.toFixed(5) + "</span></div>"; }
+      for (var j = A.length - 1; j >= 0; j--) h += row(A[j], "a");
+      var px = C.length ? C[C.length - 1].c : (+bids[0].px + +asks[0].px) / 2, mk = X && +X.markPx ? +X.markPx : px, dir = C.length > 1 && px < C[C.length - 2].c ? "dn" : "up";
+      h += '<div class="sxh-md"><span class="' + dir + '">' + fp(px) + " " + (dir === "up" ? "↑" : "↓") + "</span><small>Mark " + fp(mk) + "</small></div>";
+      B.forEach(function (q) { h += row(q, "b"); });
+    }
+    bkb.innerHTML = h;
+  }
+
+  /* ---- grafico de velas (canvas a resolucion nativa: lineas de 1 px nitidas) ---- */
+  var dpr = 1;
+  function canvasFit(c, w, h) { dpr = Math.min(window.devicePixelRatio || 1, 3); var W = Math.round(w * dpr), Hh = Math.round(h * dpr); if (c.width !== W || c.height !== Hh) { c.width = W; c.height = Hh; } return c.getContext("2d"); }
+  function ma(n, i) { if (i < n - 1) return null; var s = 0; for (var j = i - n + 1; j <= i; j++) s += C[j].c; return s / n; }
+  function chart() {
+    var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h || !C.length || root.classList.contains("nt")) return;
+    canvasFit(cv, w, h); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    var mob = MOB(), ax = mob ? 48 : 60, bw = mob ? 6 : 7, pw = w - ax, foot = 18, vh = Math.round((h - foot) * .16), ph = h - foot - vh - 8, top = 10;
+    var n = Math.min(C.length, Math.floor(pw / bw)), s0 = C.length - n, vis = C.slice(s0), mx = -Infinity, mn = Infinity, vmx = 0;
+    vis.forEach(function (k) { mx = Math.max(mx, k.h); mn = Math.min(mn, k.l); vmx = Math.max(vmx, k.v); });
+    var pad = (mx - mn) * .08 || 1; mx += pad; mn -= pad;
+    function Y(p) { return top + (mx - p) / (mx - mn) * ph; }
+    function px(v) { return Math.round(v * dpr) / dpr; }
+    var hl = 1 / dpr;
+    // cuadricula y precios del eje
+    g.font = '400 10.5px "SxH Plex", system-ui, sans-serif'; g.textBaseline = "middle"; g.textAlign = "left";
+    var step = (mx - mn) / 5, lyy = Y(C[C.length - 1].c);
+    for (var i = 1; i < 5; i++) { var p = mn + step * i, y = px(Y(p)); g.fillStyle = "#101318"; g.fillRect(0, y, pw, hl); if (Math.abs(y - lyy) > 15) { g.fillStyle = "#5e6673"; g.fillText(fp(p), pw + 8, y); } }
+    var ts = Math.max(1, Math.ceil(110 / bw)); g.textAlign = "center";
+    for (var j = 0; j < n; j++) { var k = vis[j], d = new Date(k.t); if ((s0 + j) % ts) continue; var x0 = px(j * bw + bw / 2); g.fillStyle = "#0d1014"; g.fillRect(x0, top, hl, ph + vh); g.fillStyle = "#5e6673"; g.fillText(("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2), x0, h - foot / 2); }
+    // volumen
+    vis.forEach(function (k, q) { var x = px(q * bw + 1), vv = Math.max(hl, k.v / (vmx || 1) * vh); g.fillStyle = k.c >= k.o ? "rgba(14,203,129,.28)" : "rgba(246,70,93,.28)"; g.fillRect(x, px(h - foot - vv), px(bw - 2) || hl, px(vv)); });
+    // velas
+    vis.forEach(function (k, q) {
+      var col = k.c >= k.o ? UP : DN, cx = px(q * bw + bw / 2), bwid = Math.max(hl, px(bw - 2)), y1 = px(Y(Math.max(k.o, k.c))), y2 = px(Y(Math.min(k.o, k.c)));
+      g.fillStyle = col; g.fillRect(cx, px(Y(k.h)), hl * Math.max(1, Math.round(dpr * .75)), Math.max(hl, px(Y(k.l)) - px(Y(k.h))));
+      g.fillRect(px(cx - bwid / 2 + hl / 2), y1, bwid, Math.max(hl, y2 - y1));
+    });
+    // medias moviles (7 y 25)
+    [[7, "rgba(240,185,11,.85)"], [25, "rgba(200,107,255,.8)"]].forEach(function (m) {
+      g.beginPath(); var on = false;
+      for (var q = 0; q < n; q++) { var v = ma(m[0], s0 + q); if (v == null) continue; var x = q * bw + bw / 2, y = Y(v); if (on) g.lineTo(x, y); else { g.moveTo(x, y); on = true; } }
+      g.strokeStyle = m[1]; g.lineWidth = 1; g.stroke();
+    });
+    // ultimo precio
+    var lc = C[C.length - 1], ly = px(Y(lc.c)), lcol = lc.c >= lc.o ? UP : DN;
+    g.setLineDash([3, 3]); g.strokeStyle = lcol; g.globalAlpha = .7; g.lineWidth = hl; g.beginPath(); g.moveTo(0, ly + hl / 2); g.lineTo(pw, ly + hl / 2); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+    g.fillStyle = lcol; g.fillRect(pw + 2, ly - 9, ax - 4, 18); g.fillStyle = "#fff"; g.textAlign = "left"; g.font = '500 10.5px "SxH Plex", system-ui, sans-serif'; g.fillText(fp(lc.c), pw + 7, ly);
+  }
+  function spark() {
+    if (!sp || !C.length || root.classList.contains("nofl") || root.classList.contains("nt")) return;
+    var w = 96, h = 34, s = canvasFit(sp, w, h), a = C.slice(-48), mx = -Infinity, mn = Infinity;
+    a.forEach(function (k) { mx = Math.max(mx, k.c); mn = Math.min(mn, k.c); });
+    var col = a[a.length - 1].c >= a[0].c ? "14,203,129" : "246,70,93";
+    s.setTransform(dpr, 0, 0, dpr, 0, 0); s.clearRect(0, 0, w, h); s.beginPath();
+    a.forEach(function (k, i) { var x = i / (a.length - 1) * w, y = 3 + (mx - k.c) / ((mx - mn) || 1) * (h - 6); if (i) s.lineTo(x, y); else s.moveTo(x, y); });
+    s.strokeStyle = "rgb(" + col + ")"; s.lineWidth = 1.5; s.lineJoin = "round"; s.stroke();
+    s.lineTo(w, h); s.lineTo(0, h); s.closePath(); var gr = s.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "rgba(" + col + ",.28)"); gr.addColorStop(1, "rgba(" + col + ",0)"); s.fillStyle = gr; s.fill();
+  }
+
+  /* ---- arranque ---- */
   var rz = 0; addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (alive) fit(); }, 120); });
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { fit(); snap(); stream(); if (!still) raf = requestAnimationFrame(loop); });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { if (!alive) return; fit(); chart(); });
   fit();
+  candles(); snapBook(); stream();
+  setTimeout(function () { if (alive && Date.now() - lastCtx > 4000) snapCtx(); }, 4000);
+  timers.push(setInterval(tick, still ? 3000 : 1000), setInterval(backup, 5000));
+  tick();
 })();
