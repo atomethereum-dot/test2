@@ -310,9 +310,11 @@
   function paintTrades() {
     var narrow = isNarrow();
     $("hsTrTabs").innerHTML = '<button type="button" class="is-on">' + t("trades") + '</button><span class="hs-live"><i></i>' + t("onchain") + "</span>";
-    $("hsTrCols").innerHTML = "<span>" + t("price") + " (USDT)</span><span>" + t("amount") + " (SECT)</span>" + (narrow ? "" : "<span>" + t("time") + "</span>");
+    $("hsTrCols").innerHTML = narrow ? "<span>" + t("price") + "<br><small>(USDT)</small></span><span>" + t("amount") + "<br><small>(SECT)</small></span>"
+      : "<span>" + t("price") + " (USDT)</span><span>" + t("amount") + " (SECT)</span><span>" + t("time") + "</span>";
     if (!H.lastLog) { $("hsTrades").innerHTML = '<div class="hx-bk-load"></div>'; $("hsRatio").innerHTML = ""; return; }
-    var list = H.trades.slice(0, 60);
+    var body = $("hsTrades"), rowH = narrow ? 23 : 20, fit = body && body.clientHeight ? Math.floor(body.clientHeight / rowH) : (narrow ? 14 : 26);
+    var list = H.trades.slice(0, Math.max(5, Math.min(60, fit)));
     $("hsTrades").innerHTML = list.length ? '<div class="hx-trd">' + list.map(function (x) {
       return '<a class="hx-lv ' + (x.buy ? "b" : "a") + '" href="https://etherscan.io/tx/' + x.tx + '" target="_blank" rel="noopener" title="' + esc((x.buy ? t("buy") : t("sell")) + " · " + fUsd(x.usd) + " · " + new Date(x.t).toLocaleString()) + '"><span>' + fPx(x.px) + "</span><span>" + fAmt(x.sect) + "</span>" + (narrow ? "" : "<span>" + hms(x.t) + "</span>") + "</a>";
     }).join("") + "</div>" : '<p class="hx-empty">' + t("noTrades") + "</p>";
@@ -320,6 +322,9 @@
     $("hsRatio").innerHTML = '<span class="up">' + t("buys") + " " + s.nb + '</span><div><i style="width:' + pb.toFixed(1) + '%"></i></div><span class="dn">' + s.ns + " " + t("sells") + "</span>";
     $("hsRatio").title = t("total") + ": " + t("buys") + " " + fUsd(s.vb) + " · " + t("sells") + " " + fUsd(s.vs);
   }
+
+  // la lista muestra solo filas completas: se vuelve a pintar cuando cambia su alto
+  if (window.ResizeObserver) { var trH = 0, trR = 0; new ResizeObserver(function (en) { var h = Math.round(en[0].contentRect.height); if (h && h !== trH) { trH = h; cancelAnimationFrame(trR); trR = requestAnimationFrame(function () { if (H.lastLog) paintTrades(); }); } }).observe($("hsTrades")); }
 
   /* ---------- formulario: cotizacion real de Uniswap y salida a Uniswap ---------- */
   function inTok() { return H.side === "buy" ? "USDT" : "SECT"; }
@@ -338,8 +343,9 @@
         '<div class="hs-box-r"><b id="hsOut">—</b><span class="hs-tok">' + (buy ? LOGO : USDT_I) + outTok() + "</span></div></div>" +
       '<div class="hs-rows" id="hsRows"></div>' +
       '<button type="button" class="hs-go ' + (buy ? "buy" : "sell") + '" id="hsGo"></button>' +
-      '<p class="hs-note">' + t("goNote") + ' <a id="hsAlt" target="_blank" rel="noopener">' + t("altUni") + " ↗</a></p>";
+      '<p class="hs-note"><span class="hs-note-t">' + t("goNote") + ' </span><a id="hsAlt" target="_blank" rel="noopener">' + t("altUni") + " ↗</a></p>";
     paintQuick(); paintQuote(); quoteSoon(0);
+    if (H.lastLog) setTimeout(paintTrades, 0);
   }
   function paintQuick() {
     var el = $("hsQuick"); if (!el) return;
@@ -347,7 +353,7 @@
     el.innerHTML = have ? [25, 50, 75, 100].map(function (v) { return '<button type="button" data-pct="' + v + '">' + (v === 100 ? "Max" : v + "%") + "</button>"; }).join("")
       : (H.side === "buy" ? [50, 100, 500, 1000] : [1000, 5000, 10000, 50000]).map(function (v) { return '<button type="button" data-q="' + v + '">' + v.toLocaleString("en-US") + "</button>"; }).join("");
     var b = H.side === "buy" ? H.bal.usdt : H.bal.sect;
-    $("hsAvbl").innerHTML = H.user ? (isFinite(b) ? fAmt(b) : "…") + " " + inTok() : '<button type="button" class="hs-link" data-connect="1">' + t("connect") + "</button>";
+    $("hsAvbl").textContent = (H.user ? (isFinite(b) ? fAmt(b) : "…") : "—") + " " + inTok();
   }
   function uniUrl() {
     var buy = H.side === "buy", a = num(($("hsAmt") || {}).value);
@@ -365,9 +371,9 @@
       rows.push([t("impact"), '<span class="' + (imp >= 3 ? "dn" : imp >= 1 ? "hs-warn" : "") + '">' + (imp < 0.01 ? "<0.01%" : imp.toFixed(2) + "%") + "</span>"]);
       rows.push([t("minRecv"), fAmt(q.out * (1 - SLIP)) + " " + outTok()]);
     }
-    rows.push([t("slip"), (SLIP * 100).toFixed(1) + "%"]); rows.push([t("poolFee"), "0.01%"]); rows.push([t("route"), "Uniswap V3 · Ethereum"]);
+    rows.push([t("slip"), (SLIP * 100).toFixed(1) + "%", "x"]); rows.push([t("poolFee"), "0.01%", "x"]); rows.push([t("route"), "Uniswap V3 · Ethereum", "x"]);
     if (H.qerr && a > 0) rows.unshift(["", '<span class="dn">' + t("noLiq") + "</span>"]);
-    $("hsRows").innerHTML = rows.map(function (r) { return "<div><span>" + r[0] + "</span><b>" + r[1] + "</b></div>"; }).join("");
+    $("hsRows").innerHTML = rows.map(function (r) { return "<div" + (r[2] ? ' class="' + r[2] + '"' : "") + "><span>" + r[0] + "</span><b>" + r[1] + "</b></div>"; }).join("");
   }
   var qT = 0, qSeq = 0;
   function quoteSoon(ms) { clearTimeout(qT); qT = setTimeout(quote, ms == null ? 300 : ms); }
@@ -576,7 +582,7 @@
   new MutationObserver(function () { spotOn(); if (!panel.hidden) paintHead(); }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
   spotOn();
   var narrow0 = isNarrow(), rz = 0;
-  window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { var n = isNarrow(); if (n !== narrow0) { narrow0 = n; paintTrades(); if (chart) chart.priceScale("right").applyOptions({ scaleMargins: { top: n ? 0.2 : 0.12, bottom: 0.08 } }); } }, 150); });
+  window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { var n = isNarrow(); paintTrades(); if (n !== narrow0) { narrow0 = n; if (chart) chart.priceScale("right").applyOptions({ scaleMargins: { top: n ? 0.2 : 0.12, bottom: 0.08 } }); } }, 150); });
   function vis() { return !panel.hidden && document.visibilityState === "visible"; }
   async function tick() { try { await loadPool(); await loadTrades(); } catch (e) {} }
   setInterval(function () { if (vis()) tick(); }, 12000);
