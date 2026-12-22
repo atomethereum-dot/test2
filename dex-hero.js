@@ -30,6 +30,22 @@
   function pc(v) { return (v >= 0 ? "+" : "") + v.toFixed(2) + "%"; }
   function put(k, v, cls) { root.querySelectorAll('[data-k="' + k + '"]').forEach(function (el) { el.textContent = v; if (cls !== undefined) el.className = cls; }); }
 
+  /* ---- neon: una linea de luz azul que recorre el borde de cada boton gris (contorno a la medida del boton) ---- */
+  function neon() {
+    var SV = "http://www.w3.org/2000/svg";
+    root.querySelectorAll(".sxh-neon").forEach(function (b, i) {
+      var w = b.offsetWidth, h = b.offsetHeight; if (!w || !h) return;
+      var s = b.querySelector(".sxh-nv");
+      if (!s) { s = document.createElementNS(SV, "svg"); s.setAttribute("class", "sxh-nv"); s.setAttribute("aria-hidden", "true");
+        ["n1", "n2", "n3"].forEach(function (c) { var p = document.createElementNS(SV, "path"); p.setAttribute("class", c); p.setAttribute("pathLength", "100"); s.appendChild(p); });
+        s.style.setProperty("--d", (-i * .73).toFixed(2) + "s"); b.appendChild(s); }
+      var r = (h - 1) / 2, x0 = .5, y0 = .5, x1 = w - .5, y1 = h - .5;
+      var d = "M" + (x0 + r) + "," + y0 + "H" + (x1 - r) + "A" + r + "," + r + " 0 0 1 " + (x1 - r) + "," + y1 + "H" + (x0 + r) + "A" + r + "," + r + " 0 0 1 " + (x0 + r) + "," + y0 + "Z";
+      s.setAttribute("viewBox", "0 0 " + w + " " + h); s.style.width = w + "px"; s.style.height = h + "px";
+      s.querySelectorAll("path").forEach(function (p) { p.setAttribute("d", d); });
+    });
+  }
+
   /* ---- que todo quepa en la pantalla ---- */
   function setK(k) { root.style.setProperty("--k", k.toFixed(2)); }
   function fit() {
@@ -45,6 +61,7 @@
       }
       if (!ok && !pass) root.classList.add("nt");
     }
+    neon();
     if (!root.classList.contains("nt")) {
       var th = term.clientHeight, tr = term.getBoundingClientRect();
       win.style.height = Math.max(mob ? 330 : 470, th + 30) + "px";

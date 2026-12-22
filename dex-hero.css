@@ -28,10 +28,10 @@ html.sxh-on .sxh{display:block}
 .sxh-lg{display:flex;align-items:center;gap:10px;font-weight:600;font-size:calc(var(--k) * 18px);letter-spacing:-.01em}
 .sxh-lg svg{width:calc(var(--k) * 28px);height:calc(var(--k) * 28px);flex:none}
 .sxh-lg em{font-style:normal;font-size:calc(var(--k) * 11px);font-weight:500;color:#848e9c;border:1px solid #2a2e35;border-radius:4px;padding:1px 6px}
-.sxh-nl{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.085);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.sxh-nl a,.sxh-nl button{padding:calc(var(--k) * 8px) 17px;border-radius:999px;border:0;background:none;font-size:calc(var(--k) * 14px);font-weight:500;color:#b4bac4;line-height:1.2}
-.sxh-nl .on{background:rgba(255,255,255,.08);color:#fff}
-.sxh-nl a:hover,.sxh-nl button:hover{color:#fff}
+.sxh-nl{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+/* botones grises del menu: mismo estilo que "Legal documents" */
+.sxh-nl a,.sxh-nl button{position:relative;display:inline-flex;align-items:center;height:calc(var(--k) * 40px);padding:0 calc(var(--k) * 18px);border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.045);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:calc(var(--k) * 14px);font-weight:500;color:#fff;line-height:1}
+.sxh-nl a:hover,.sxh-nl button:hover{border-color:rgba(255,255,255,.3)}
 .sxh-nav>.sxh-b{margin-left:auto}
 
 /* ---- botones ---- */
@@ -43,6 +43,17 @@ html.sxh-on .sxh{display:block}
 .sxh-b1 .ar svg{width:calc(var(--k) * 15px);height:calc(var(--k) * 15px)}
 .sxh-b2{color:#fff;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .sxh-b2:hover{border-color:rgba(255,255,255,.3)}
+.sxh-b2{position:relative}
+/* luz de neon azul que recorre el borde de los botones grises (dex-hero.js dibuja el contorno de cada boton):
+   una linea corta con cola que se apaga, no el borde entero */
+.sxh-nv{position:absolute;left:-1px;top:-1px;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 2px rgba(61,139,255,.95)) drop-shadow(0 0 7px rgba(61,139,255,.6))}
+.sxh-nv path{fill:none;stroke-linecap:round;animation:sxhR1 3.6s linear infinite;animation-delay:var(--d,0s)}
+.sxh-nv .n1{stroke:rgba(61,139,255,.45);stroke-width:1.5;stroke-dasharray:24 76}
+.sxh-nv .n2{stroke:#3d8bff;stroke-width:1.6;stroke-dasharray:14 86;animation-name:sxhR2}
+.sxh-nv .n3{stroke:#cfe0ff;stroke-width:2;stroke-dasharray:5 95;animation-name:sxhR3}
+@keyframes sxhR1{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes sxhR2{from{stroke-dashoffset:-10}to{stroke-dashoffset:-110}}
+@keyframes sxhR3{from{stroke-dashoffset:-19}to{stroke-dashoffset:-119}}
 .sxh-bs{height:calc(var(--k) * 40px);padding:0 calc(var(--k) * 18px);font-size:calc(var(--k) * 14px)}
 
 /* ---- texto ---- */
@@ -166,7 +177,7 @@ html.sxh-on .sxh{display:block}
   .sxh-cr{gap:6px 16px;font-size:calc(var(--k) * 11.5px)}.sxh-cr svg{width:13px;height:13px}
   .sxh-nc{display:none}
 }
-@media (prefers-reduced-motion:reduce){.sxh{transition:none}.sxh-chip i{animation:none}}
+@media (prefers-reduced-motion:reduce){.sxh{transition:none}.sxh-chip i{animation:none}.sxh-nv path{animation:none;stroke-dashoffset:0}}
 /* libro en movil: compras a la izquierda y ventas a la derecha */
 .sxh-r.m{grid-template-columns:1fr 1fr 1fr 1fr}
 .sxh-r.m span:nth-child(3){text-align:right;color:#0ecb81;padding-right:8px}
