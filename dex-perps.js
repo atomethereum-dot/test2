@@ -961,7 +961,7 @@
     if (!$("hpPicker").hidden) renderPicker();
   }
   new MutationObserver(paintStatic).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  new MutationObserver(function () { perpsOn(); if (!panel.hidden) { playIntro(); setTimeout(function () { renderBookFrame(); renderBook(); }, 30); } else stopIntro(); }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+  new MutationObserver(function () { perpsOn(); if (!panel.hidden) { startPerps(); playIntro(); setTimeout(function () { renderBookFrame(); renderBook(); }, 30); } else stopIntro(); }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
   perpsOn();
   var rz = 0;
   window.addEventListener("resize", function () {
@@ -971,11 +971,11 @@
     }, 120);
   });
   function visible() { return !panel.hidden && document.visibilityState === "visible"; }
-  setInterval(function () { if (document.visibilityState === "visible") loadMarkets().catch(function () {}); }, 10000);
+  setInterval(function () { if (started && visible()) loadMarkets().catch(function () {}); }, 10000);
   setInterval(function () { if (visible() && (!S.wsOk || Date.now() - S.lastBookAt > 6000)) loadBook(); }, 2000);
   setInterval(function () { if (visible() && !S.wsOk) loadCandles(false); }, 15000);
   setInterval(function () { if (visible()) load24h(); }, 120000);
-  setInterval(function () { if (S.user && document.visibilityState === "visible") refreshAcct(); }, 5000);
+  setInterval(function () { if (S.user && visible()) refreshAcct(); }, 5000);
   setInterval(function () { if (S.user && tableTab === "hist" && visible()) loadFills(); }, 15000);
   setInterval(function () { var c = R.querySelector(".hx-cd"); if (c) c.textContent = countdown(); }, 1000);
   if (location.hash === "#perps") { var pb = document.querySelector('#dexTabs [data-tab="perps"]'); if (pb) setTimeout(function () { pb.click(); }, 50); }
@@ -986,10 +986,18 @@
       var was = S.builderActive; S.builderActive = num(r.marginSummary.accountValue) >= 100;
       if (was !== S.builderActive) { calc(); if (S.user) refreshAcct(); } } catch (e) {}
   }
-  checkBuilder(); setInterval(checkBuilder, 60000);
+  setInterval(function () { if (started) checkBuilder(); }, 60000);
 
-  initChart(); paintStatic(); wsOpen(); subCoin();
-  loadMarkets().then(function () { renderBookFrame(); loadCandles(true); loadBook(); load24h(); }).catch(function () {});
+  /* los datos de Perps (mercados, tiempo real, velas) solo se descargan al entrar en Perps: en Trade no compiten por la conexion
+     ni gastan datos del telefono. La intro de entrada cubre esa primera carga. */
+  var started = false;
+  function startPerps() {
+    if (started) return; started = true;
+    wsOpen(); subCoin(); checkBuilder();
+    loadMarkets().then(function () { renderBookFrame(); loadCandles(true); loadBook(); load24h(); }).catch(function () {});
+  }
+  initChart(); paintStatic();
+  if (!panel.hidden) startPerps();
   try {
     if (localStorage.getItem("sx:hl:last") && window.ethereum) window.ethereum.request({ method: "eth_accounts" }).then(function (a) { if (a && a[0]) connect(window.ethereum); });
   } catch (e) {}
