@@ -2,6 +2,47 @@
    (velas de 15 min, libro de ordenes, mark, funding, volumen e interes abierto) por WebSocket, con consulta de respaldo.
    Casi sin animacion: los datos se refrescan una vez por segundo y el grafico se dibuja a la resolucion nativa.
    fit() reduce --k y ajusta la terminal para que toda la portada quepa en la pantalla, sin scroll, en cualquier tamano. */
+/* Aviso de cookies del DEX: el mismo de sectoraorg.com (en blanco). La eleccion se guarda en localStorage
+   ('sectora:consent'), compartida con todo el sitio: si ya se eligio en la pagina principal no se vuelve a preguntar.
+   "Accept all" avisa a analytics.js con el evento 'sectora:consent'. No tapa los botones de la portada: si no cabe
+   debajo de ellos, espera a que salgan de la vista. */
+(function () {
+  var el = document.getElementById("sxCk"); if (!el) return;
+  var CLAVE = "sectora:consent", si = document.getElementById("sxCkYes"), no = document.getElementById("sxCkNo");
+  function leer() { try { return JSON.parse(localStorage.getItem(CLAVE) || "null"); } catch (e) { return null; } }
+  function anunciar(estado) { window.SECTORA_CONSENT = estado; try { dispatchEvent(new CustomEvent("sectora:consent", { detail: { analytics: estado === "all" } })); } catch (e) {} }
+  function cerrar(estado) {
+    try { localStorage.setItem(CLAVE, JSON.stringify({ estado: estado, ts: Date.now(), v: 1 })); } catch (e) {}
+    anunciar(estado); el.classList.remove("on"); setTimeout(function () { el.hidden = true; }, 700);
+  }
+  function abrir() { el.hidden = false; requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("on"); }); }); }
+  function tapa() {
+    var cta = document.querySelector("#sxHero .sxh-cta"); if (!cta || !document.documentElement.classList.contains("sxh-on")) return false;
+    var c = cta.getBoundingClientRect(), k = el.getBoundingClientRect(); if (!c.height) return false;
+    return k.top < c.bottom + 8 && k.bottom > c.top && k.left < c.right && k.right > c.left;
+  }
+  function cuandoDespejado(fn) {
+    el.hidden = false; el.style.visibility = "hidden";
+    var choca = tapa(); el.style.visibility = ""; el.hidden = true;
+    var cta = document.querySelector("#sxHero .sxh-cta");
+    if (!choca || !cta || !("IntersectionObserver" in window)) { fn(); return; }
+    var ob = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) return; ob.disconnect(); fn(); });
+    ob.observe(cta);
+    // al entrar al DEX la portada se va: el aviso sale entonces
+    var mo = new MutationObserver(function () { if (!document.documentElement.classList.contains("sxh-on")) { mo.disconnect(); ob.disconnect(); fn(); } });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  }
+  var g = leer();
+  if (g && g.estado) { window.SECTORA_CONSENT = g.estado; }
+  else {
+    var listo = false, una = function () { if (!listo) { listo = true; abrir(); } };
+    setTimeout(function () { cuandoDespejado(una); }, 1200);
+  }
+  si.addEventListener("click", function () { cerrar("all"); });
+  no.addEventListener("click", function () { cerrar("essential"); });
+  window.SECTORA_openCookiePrefs = abrir;
+})();
+
 (function () {
   var root = document.getElementById("sxHero"), html = document.documentElement;
   if (!root) return;

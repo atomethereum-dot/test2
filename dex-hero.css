@@ -436,3 +436,36 @@ html.sxh-on .sxh{display:block}
   .sxf-sub{font-size:13.5px}
 }
 @media (prefers-reduced-motion:reduce){.sxf-rail i,.sxf-word:after{animation:none}}
+
+/* ================= aviso de cookies: el mismo de sectoraorg.com, en blanco (mas institucional) ================= */
+.sxck{position:fixed;left:clamp(16px,3vw,44px);bottom:clamp(18px,3vh,32px);z-index:10002;width:min(430px,calc(100vw - 32px));padding:clamp(22px,2.4vw,28px);box-sizing:border-box;
+  background:#fff;color:#07080a;border:1px solid rgba(7,8,10,.1);box-shadow:0 24px 70px rgba(0,0,0,.55),0 2px 0 rgba(21,105,255,.9) inset;
+  font-family:"SxH Plex","IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  opacity:0;transform:translateY(22px);pointer-events:none;visibility:hidden;transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1),visibility .6s}
+.sxck.on{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.sxck *{box-sizing:border-box}
+.sxck-marks i{position:absolute;width:7px;height:7px;pointer-events:none;border:0 solid rgba(7,8,10,.28)}
+.sxck-marks i:nth-child(1){top:8px;left:8px;border-top-width:1px;border-left-width:1px}
+.sxck-marks i:nth-child(2){top:8px;right:8px;border-top-width:1px;border-right-width:1px}
+.sxck-marks i:nth-child(3){bottom:8px;left:8px;border-bottom-width:1px;border-left-width:1px}
+.sxck-marks i:nth-child(4){bottom:8px;right:8px;border-bottom-width:1px;border-right-width:1px}
+.sxck-k{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-family:"SxH Mono","IBM Plex Mono",monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6b7280}
+.sxck-k i{display:block;width:26px;height:1px;background:#1569ff;flex:none}
+.sxck h2{margin:0 0 10px;font-size:17px;font-weight:400;letter-spacing:-.01em;color:#07080a}
+.sxck p{margin:0;font-size:13.5px;line-height:1.65;color:#4a5164}
+.sxck .sxck-k{color:#6b7280}
+.sxck-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sxck-btn{position:relative;overflow:hidden;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border:1px solid transparent;border-radius:0;cursor:pointer;font-family:inherit;font-size:13px;letter-spacing:.01em;transition:border-color .3s,color .3s}
+.sxck-btn span{position:relative;z-index:1}
+.sxck-btn:before{content:"";position:absolute;inset:0;transform:translateY(101%);transition:transform .42s cubic-bezier(.22,.72,.24,1)}
+.sxck-btn:hover:before,.sxck-btn:focus-visible:before{transform:translateY(0)}
+.sxck-yes{background:#1569ff;color:#fff}.sxck-yes:before{background:#0d4fd8}
+.sxck-no{background:transparent;color:#07080a;border-color:rgba(7,8,10,.16)}.sxck-no:before{background:rgba(7,8,10,.05)}
+.sxck-no:hover,.sxck-no:focus-visible{border-color:rgba(7,8,10,.4)}
+@media (max-width:560px){
+  .sxck{left:12px;right:12px;bottom:12px;width:auto;padding:20px}
+  .sxck p{font-size:13px;line-height:1.6}
+  .sxck-row{gap:8px;margin-top:16px;flex-wrap:nowrap}
+  .sxck-btn{flex:1 1 0;padding:12px 8px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){.sxck{transition:opacity .2s linear,visibility .2s linear;transform:none}.sxck-btn:before{transition:none}}
