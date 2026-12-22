@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <script>if(location.protocol==="http:"&&/(^|\.)sectoraorg\.com$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>
+<!-- portada: solo al entrar sin #hash y una vez por sesion -->
+<script>(function(){var d=document.documentElement;try{if(!location.hash&&!sessionStorage.getItem("sx:hero"))d.classList.add("sxh-on")}catch(e){if(!location.hash)d.classList.add("sxh-on")}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Sectora DEX · Perpetuals</title>
 <meta name="description" content="Sectora DEX: trade 200+ perpetual markets with up to 40x leverage from your own wallet, and buy SECT on Uniswap." data-x-attr="content:dex.meta.description" />
@@ -50,9 +52,32 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
 <link rel="stylesheet" href="styles.css?v=20260810x" />
 <link rel="stylesheet" href="dex.css?v=20261013p" />
 <link rel="stylesheet" href="dex-perps.css?v=20261222j" />
+<link rel="stylesheet" href="dex-hero.css?v=20261222a" />
 <script src="/analytics.js" defer></script>
 </head>
 <body>
+
+<!-- Portada del DEX: velas reales BTC-USDC 15m con bloom (dex-hero.js). El boton de operar la cierra y muestra el DEX. -->
+<div class="sxh" id="sxHero" role="dialog" aria-label="Sectora DEX">
+  <div class="sxh-in">
+    <canvas class="sxh-cv" aria-hidden="true"></canvas><div class="sxh-sh"></div><div class="sxh-grain"></div>
+    <nav class="sxh-nav">
+      <a class="sxh-lg" href="https://sectoraorg.com/" aria-label="Sectora"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="12" fill="#1a66ff"/><circle cx="50" cy="50" r="27" fill="none" stroke="#fff" stroke-width="7"/></svg>SECTORA</a>
+      <div class="sxh-nl"><button type="button" data-sxh="trade">TRADE</button><button type="button" data-sxh="perps">PERPETUALS</button><a href="https://sectoraorg.com/docs">WHITEPAPER</a></div>
+      <div class="sxh-nr"><a class="sxh-q sxh-q2 sxh-qs" href="https://sectoraorg.com/docs#s02">LEGAL DOCUMENTS</a><button class="sxh-q sxh-qw sxh-qs" type="button" data-sxh="trade">LAUNCH DEX</button></div>
+    </nav>
+    <div class="sxh-tick" hidden><i></i><span><b>BTC-USDC</b> · PERP</span><b data-px></b><span data-ch></span><span>Up to <b>40x</b></span></div>
+    <div class="sxh-main"><div class="sxh-tx">
+      <div class="sxh-eb">Sectora // DEX · BTC-USDC</div>
+      <h1>Read every<br><span class="gb">candle.</span></h1>
+      <p class="sxh-lead">Pro charts, live order books and instant execution on 170+ markets. Every order signed by your wallet.</p>
+      <div class="sxh-cta"><button class="sxh-q sxh-q1" type="button" data-sxh="trade"><span>Go to DEX and trade</span><span>→</span></button><a class="sxh-q sxh-q2" href="https://sectoraorg.com/docs#s02"><span>Legal documents</span><span>↗</span></a></div>
+      <div class="sxh-note">Leverage trading carries a high risk of loss.</div>
+    </div></div>
+    <div class="sxh-co"><div class="it"><span><b>Sectora Foundation IL</b></span><span>Illinois Reg. No. <b>18523639</b></span><span>EIN <b>32-0868576</b></span><span><b>Chicago, Illinois, US</b></span></div><span class="lv">Live on mainnet</span></div>
+  </div>
+</div>
+<script src="dex-hero.js?v=20261222a" async></script>
 
 <div class="dx">
   <div class="dx-glow" aria-hidden="true"></div>
