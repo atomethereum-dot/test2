@@ -25,9 +25,10 @@ html.sxh-on .sxh{display:block}
 
 /* ---- menu ---- */
 .sxh-nav{position:relative;z-index:5;flex:none;display:flex;align-items:center;height:calc(var(--k) * clamp(56px,9vh,76px));padding:0 var(--px)}
-.sxh-lg{display:flex;align-items:center;gap:10px;font-weight:600;font-size:calc(var(--k) * 18px);letter-spacing:-.01em}
-.sxh-lg svg{width:calc(var(--k) * 28px);height:calc(var(--k) * 28px);flex:none}
-.sxh-lg em{font-style:normal;font-size:calc(var(--k) * 11px);font-weight:500;color:#848e9c;border:1px solid #2a2e35;border-radius:4px;padding:1px 6px}
+.sxh-lg{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:-.01em}
+.sxh-lg svg{width:28px;height:28px;flex:none}
+/* etiqueta DEX: mismo recuadro, texto centrado y nitido (tamanos enteros; dex-hero.js la deja en pixel exacto) */
+.sxh-lg em{display:inline-flex;align-items:center;justify-content:center;height:20px;padding:0 7px;font-style:normal;font-size:11px;line-height:18px;font-weight:600;letter-spacing:.06em;color:#e2e6eb;border:1px solid rgba(255,255,255,.26);border-radius:5px;background:rgba(1,2,3,.5)}
 .sxh-nl{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:10px}
 /* botones grises del menu: mismo estilo que "Legal documents" */
 .sxh-nl a,.sxh-nl button{position:relative;display:inline-flex;align-items:center;height:calc(var(--k) * 40px);padding:0 calc(var(--k) * 18px);border-radius:999px;border:1px solid rgba(70,130,255,.32);background:transparent;font-size:calc(var(--k) * 14px);font-weight:500;color:#fff;line-height:1}
@@ -77,7 +78,7 @@ html.sxh-on .sxh{display:block}
 .sxh-wt{display:flex;align-items:center;gap:22px;height:46px;padding:0 16px;border-bottom:1px solid #15171b}
 .sxh-wt .lg{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
 .sxh-wt .lg svg{width:20px;height:20px}
-.sxh-wt .lg em{font-style:normal;font-size:9px;color:#848e9c;border:1px solid #2a2e35;border-radius:3px;padding:0 4px;font-weight:500}
+.sxh-wt .lg em{display:inline-flex;align-items:center;justify-content:center;height:16px;padding:0 5px;font-style:normal;font-size:9.5px;line-height:14px;font-weight:600;letter-spacing:.05em;color:#c9ced6;border:1px solid rgba(255,255,255,.2);border-radius:4px}
 .sxh-wt .tb{display:flex;gap:18px;height:100%;font-size:13px;font-weight:500;color:#848e9c}
 .sxh-wt .tb span{display:flex;align-items:center;position:relative}
 .sxh-wt .tb .on{color:#eaecef}.sxh-wt .tb .on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#eaecef;border-radius:2px}
@@ -152,7 +153,7 @@ html.sxh-on .sxh{display:block}
 @media (max-width:1180px){.sxh-of{display:none}.sxh-flL{left:-12px}.sxh-flR{right:-12px}}
 @media (max-width:900px){.sxh-nl{display:none}.sxh-bk{width:250px}.sxh-fl{display:none}}
 @media (max-width:699px){
-  .sxh-lg{font-size:calc(var(--k) * 16px)}.sxh-lg svg{width:calc(var(--k) * 25px);height:calc(var(--k) * 25px)}
+  .sxh-lg{font-size:16px}.sxh-lg svg{width:26px;height:26px}
   .sxh-chip{font-size:calc(var(--k) * 12px);gap:8px}
   .sxh h1{font-size:calc(var(--k) * clamp(26px,min((100vw - 36px) / 10.9,6.2vh),46px))}
   .sxh-lead{font-size:calc(var(--k) * clamp(13.5px,2.2vh,16px))}

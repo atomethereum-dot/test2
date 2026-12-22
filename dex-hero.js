@@ -47,10 +47,20 @@
     });
   }
 
+  /* ---- nitidez del menu: altura par y margenes enteros; la etiqueta DEX cae en un pixel exacto de la pantalla ---- */
+  var lgEm = $(".sxh-lg em");
+  function sharp() {
+    nav.style.height = ""; nav.style.height = Math.floor(nav.getBoundingClientRect().height / 2) * 2 + "px";
+    if (!lgEm) return; var d = window.devicePixelRatio || 1;
+    lgEm.style.marginLeft = ""; lgEm.style.width = ""; lgEm.style.width = Math.ceil(lgEm.getBoundingClientRect().width) + "px";
+    var l = lgEm.getBoundingClientRect().left; lgEm.style.marginLeft = (Math.ceil(l * d) / d - l).toFixed(3) + "px";
+  }
+
   /* ---- que todo quepa en la pantalla ---- */
   function setK(k) { root.style.setProperty("--k", k.toFixed(2)); }
   function fit() {
     var mob = MOB(), minT = mob ? 140 : 200, ok = false, H = root.clientHeight;
+    root.style.setProperty("--px", Math.round(Math.min(44, Math.max(16, innerWidth * .03))) + "px"); nav.style.height = "";
     root.classList.remove("nt");
     for (var pass = 0; pass < 2 && !ok; pass++) {
       var k = 1; setK(k);
@@ -62,7 +72,7 @@
       }
       if (!ok && !pass) root.classList.add("nt");
     }
-    neon();
+    sharp(); neon();
     if (!root.classList.contains("nt")) {
       var th = term.clientHeight, tr = term.getBoundingClientRect();
       win.style.height = Math.max(mob ? 330 : 470, th + 30) + "px";
