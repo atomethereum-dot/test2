@@ -119,3 +119,15 @@
 .hp-seg button,.hp-pcts button,.hp-tfs button,.hp-tabs button{text-align:center;justify-content:center}
 .hp-submit{text-align:center}
 .hp-acct:empty{display:none}
+.hp-acct-btns button{text-align:center;background:none;border:1px solid var(--dx-border-strong);color:#fff;padding:8px 0;font-size:12.5px;cursor:pointer;border-radius:2px}
+.hp-acct-btns button:hover{border-color:var(--dx-blue)}
+.hp-acct-btns button[data-acct="dep"]{background:var(--dx-blue);border-color:var(--dx-blue)}
+.hp-modal-box .hp-mnote{font-size:12.5px;color:var(--dx-text-faint);margin:0 0 12px}
+.hp-modal-box .hp-mnote a{color:var(--dx-blue-soft,#4d8dff)}
+.hp-modal-box .hp-mwarn{font-size:12.5px;color:#f5b64a;margin:10px 0 0}
+.hp-mrow{display:flex;justify-content:space-between;font-size:13px;color:var(--dx-text-dim);margin:0 0 12px}
+.hp-mrow b{color:#fff;font-family:"IBM Plex Mono",monospace;font-weight:500}
+.hp-mbtns{display:grid;grid-template-columns:80px 1fr;gap:8px;margin-top:12px}
+.hp-ghost{background:none;border:1px solid var(--dx-border-strong);color:#fff;cursor:pointer;border-radius:3px;font-size:13px}
+.hp-risk span{color:var(--dx-text-faint);opacity:.8}
+.hp-ghost{text-align:center}

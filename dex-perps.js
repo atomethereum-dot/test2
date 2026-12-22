@@ -8,66 +8,70 @@
 
   /* ---------- textos ---------- */
   var TXT = {
-    en: { banner: "Perps are live on Hyperliquid · Non-custodial: you trade from your own wallet · Leverage trading carries a high risk of loss",
+    en: { banner: "Perpetuals are live · Non-custodial: you trade from your own wallet · Leverage trading carries a high risk of loss",
       markets: "Markets", search: "Search market", mark: "Mark", oracle: "Oracle", chg: "24h change", vol: "24h volume", funding: "Funding / 1h", oi: "Open interest",
       book: "Order book", price: "Price", size: "Size", total: "Total", long: "Long", short: "Short", market: "Market", limit: "Limit",
       cross: "Cross", isolated: "Isolated", leverage: "Leverage", amount: "Size (USD)", limitPx: "Limit price", reduce: "Reduce only",
       posSize: "Position size", margin: "Margin required", liq: "Est. liquidation price", fees: "Fees", feeTxt: "Hyperliquid 0.045% + Sectora 0.05%",
-      connect: "Connect wallet", enable: "Enable trading", deposit: "Deposit USDC on Hyperliquid", openLong: "Open long", openShort: "Open short",
+      connect: "Connect wallet", enable: "Enable trading", deposit: "Deposit USDC", openLong: "Open long", openShort: "Open short",
       account: "Account", equity: "Account value", avail: "Available", used: "Margin used", depositBtn: "Deposit", withdrawBtn: "Withdraw",
       positions: "Positions", orders: "Open orders", noPos: "No open positions.", noOrd: "No open orders.",
       coin: "Market", side: "Side", value: "Value", entry: "Entry", pnl: "PnL (ROE)", close: "Close", cancel: "Cancel",
       chooseWallet: "Choose your wallet", noWallet: "No wallet detected in this browser. Open sectoraorg.com/dex inside your wallet app:",
       enableInfo: "One-time setup: your wallet signs two messages. 1) A trading key for this browser (it can only trade, never withdraw). 2) Sectora's 0.05% fee. No gas, no funds move.",
-      depositInfo: "Your Hyperliquid account has no USDC yet. Deposit at least 5 USDC on Hyperliquid with this same wallet; your balance appears here automatically.",
-      risk: "Trading perpetuals with leverage can lose all your margin. Orders go directly to Hyperliquid from your wallet; Sectora never holds your funds.",
+      depositInfo: "Your trading account has no USDC yet. Deposit at least 5 USDC from Arbitrum to start trading.",
+      risk: "Trading perpetuals with leverage can lose all your margin. Sectora never holds your funds.",
       min10: "Minimum order value is $10.", filled: "Filled", resting: "Order placed", sent: "Order sent", disconnect: "Disconnect",
-      signing: "Confirm in your wallet…", working: "Sending…", done: "Trading enabled", err: "Error", closing: "Closing position…", lev: "lev." },
-    es: { banner: "Perps en vivo sobre Hyperliquid · Sin custodia: operas desde tu propia wallet · Operar con apalancamiento tiene alto riesgo de pérdida",
+      signing: "Confirm in your wallet…", working: "Sending…", done: "Trading enabled", err: "Error", closing: "Closing position…", lev: "lev.",
+      depTitle: "Deposit USDC", depNet: "Network: Arbitrum · native USDC only · minimum 5 USDC · arrives in about 1 minute", yourBal: "Your USDC on Arbitrum", amountUsdc: "Amount (USDC)", max: "Max", depGo: "Deposit", switching: "Switching your wallet to Arbitrum…", needGas: "You need a little ETH on Arbitrum to pay the network fee.", noArbUsdc: "No USDC on Arbitrum? Move it from any network with the Sectora wallet:", depSent: "Deposit sent. Your balance updates in about 1 minute.", min5: "Minimum deposit is 5 USDC.", waitTx: "Waiting for confirmation…", wdTitle: "Withdraw USDC", wdInfo: "Sent to this same wallet on Arbitrum within a few minutes. Network fee: 1 USDC.", wdGo: "Withdraw", wdSent: "Withdrawal sent. It arrives in your wallet on Arbitrum within a few minutes.", wdMin: "Enter more than 1 USDC and no more than your available balance.", venue: "Liquidity & execution: Hyperliquid", tradeFee: "Trading fee" },
+    es: { banner: "Perpetuos en vivo · Sin custodia: operas desde tu propia wallet · Operar con apalancamiento tiene alto riesgo de pérdida",
       markets: "Mercados", search: "Buscar mercado", mark: "Marca", oracle: "Oráculo", chg: "Cambio 24h", vol: "Volumen 24h", funding: "Funding / 1h", oi: "Interés abierto",
       book: "Libro de órdenes", price: "Precio", size: "Tamaño", total: "Total", long: "Long", short: "Short", market: "Mercado", limit: "Límite",
       cross: "Cruzado", isolated: "Aislado", leverage: "Apalancamiento", amount: "Tamaño (USD)", limitPx: "Precio límite", reduce: "Solo reducir",
       posSize: "Tamaño de la posición", margin: "Margen necesario", liq: "Precio de liquidación aprox.", fees: "Comisiones", feeTxt: "Hyperliquid 0,045 % + Sectora 0,05 %",
-      connect: "Conectar wallet", enable: "Activar trading", deposit: "Depositar USDC en Hyperliquid", openLong: "Abrir long", openShort: "Abrir short",
+      connect: "Conectar wallet", enable: "Activar trading", deposit: "Depositar USDC", openLong: "Abrir long", openShort: "Abrir short",
       account: "Cuenta", equity: "Valor de la cuenta", avail: "Disponible", used: "Margen usado", depositBtn: "Depositar", withdrawBtn: "Retirar",
       positions: "Posiciones", orders: "Órdenes abiertas", noPos: "Sin posiciones abiertas.", noOrd: "Sin órdenes abiertas.",
       coin: "Mercado", side: "Lado", value: "Valor", entry: "Entrada", pnl: "PnL (ROE)", close: "Cerrar", cancel: "Cancelar",
       chooseWallet: "Elige tu wallet", noWallet: "No hay wallet en este navegador. Abre sectoraorg.com/dex dentro de la app de tu wallet:",
       enableInfo: "Configuración única: tu wallet firma dos mensajes. 1) Una clave de trading para este navegador (solo puede operar, nunca retirar). 2) La comisión de Sectora del 0,05 %. Sin gas, no se mueve dinero.",
-      depositInfo: "Tu cuenta de Hyperliquid todavía no tiene USDC. Deposita al menos 5 USDC en Hyperliquid con esta misma wallet; tu saldo aparece aquí solo.",
-      risk: "Operar perpetuos con apalancamiento puede hacerte perder todo el margen. Las órdenes van directo a Hyperliquid desde tu wallet; Sectora nunca custodia tus fondos.",
+      depositInfo: "Tu cuenta de trading todavía no tiene USDC. Deposita al menos 5 USDC desde Arbitrum para empezar a operar.",
+      risk: "Operar perpetuos con apalancamiento puede hacerte perder todo el margen. Sectora nunca custodia tus fondos.",
       min10: "El valor mínimo de una orden es de $10.", filled: "Ejecutada", resting: "Orden colocada", sent: "Orden enviada", disconnect: "Desconectar",
-      signing: "Confirma en tu wallet…", working: "Enviando…", done: "Trading activado", err: "Error", closing: "Cerrando posición…", lev: "apal." },
-    pt: { banner: "Perps ao vivo na Hyperliquid · Sem custódia: você opera da sua própria carteira · Operar com alavancagem tem alto risco de perda",
+      signing: "Confirma en tu wallet…", working: "Enviando…", done: "Trading activado", err: "Error", closing: "Cerrando posición…", lev: "apal.",
+      depTitle: "Depositar USDC", depNet: "Red: Arbitrum · solo USDC nativo · mínimo 5 USDC · llega en ~1 minuto", yourBal: "Tus USDC en Arbitrum", amountUsdc: "Monto (USDC)", max: "Máx.", depGo: "Depositar", switching: "Cambiando tu wallet a Arbitrum…", needGas: "Necesitas un poco de ETH en Arbitrum para pagar la comisión de red.", noArbUsdc: "¿No tienes USDC en Arbitrum? Pásalos desde cualquier red con la wallet de Sectora:", depSent: "Depósito enviado. Tu saldo se actualiza en ~1 minuto.", min5: "El depósito mínimo es de 5 USDC.", waitTx: "Esperando confirmación…", wdTitle: "Retirar USDC", wdInfo: "Llega a esta misma wallet en Arbitrum en pocos minutos. Comisión de red: 1 USDC.", wdGo: "Retirar", wdSent: "Retiro enviado. Llega a tu wallet en Arbitrum en pocos minutos.", wdMin: "Pon más de 1 USDC y no más que tu saldo disponible.", venue: "Liquidez y ejecución: Hyperliquid", tradeFee: "Comisión de trading" },
+    pt: { banner: "Perpétuos ao vivo · Sem custódia: você opera da sua própria carteira · Operar com alavancagem tem alto risco de perda",
       markets: "Mercados", search: "Buscar mercado", mark: "Marca", oracle: "Oráculo", chg: "Variação 24h", vol: "Volume 24h", funding: "Funding / 1h", oi: "Interesse aberto",
       book: "Livro de ofertas", price: "Preço", size: "Tamanho", total: "Total", long: "Long", short: "Short", market: "Mercado", limit: "Limite",
       cross: "Cruzada", isolated: "Isolada", leverage: "Alavancagem", amount: "Tamanho (USD)", limitPx: "Preço limite", reduce: "Só reduzir",
       posSize: "Tamanho da posição", margin: "Margem necessária", liq: "Preço de liquidação aprox.", fees: "Taxas", feeTxt: "Hyperliquid 0,045 % + Sectora 0,05 %",
-      connect: "Conectar carteira", enable: "Ativar trading", deposit: "Depositar USDC na Hyperliquid", openLong: "Abrir long", openShort: "Abrir short",
+      connect: "Conectar carteira", enable: "Ativar trading", deposit: "Depositar USDC", openLong: "Abrir long", openShort: "Abrir short",
       account: "Conta", equity: "Valor da conta", avail: "Disponível", used: "Margem usada", depositBtn: "Depositar", withdrawBtn: "Sacar",
       positions: "Posições", orders: "Ordens abertas", noPos: "Sem posições abertas.", noOrd: "Sem ordens abertas.",
       coin: "Mercado", side: "Lado", value: "Valor", entry: "Entrada", pnl: "PnL (ROE)", close: "Fechar", cancel: "Cancelar",
       chooseWallet: "Escolha sua carteira", noWallet: "Nenhuma carteira neste navegador. Abra sectoraorg.com/dex dentro do app da sua carteira:",
       enableInfo: "Configuração única: sua carteira assina duas mensagens. 1) Uma chave de trading para este navegador (só opera, nunca saca). 2) A taxa da Sectora de 0,05 %. Sem gas, nenhum valor se move.",
-      depositInfo: "Sua conta na Hyperliquid ainda não tem USDC. Deposite pelo menos 5 USDC na Hyperliquid com esta mesma carteira; o saldo aparece aqui sozinho.",
-      risk: "Operar perpétuos com alavancagem pode fazer você perder toda a margem. As ordens vão direto da sua carteira para a Hyperliquid; a Sectora nunca guarda seus fundos.",
+      depositInfo: "Sua conta de trading ainda não tem USDC. Deposite pelo menos 5 USDC a partir da Arbitrum para começar.",
+      risk: "Operar perpétuos com alavancagem pode fazer você perder toda a margem. A Sectora nunca guarda seus fundos.",
       min10: "O valor mínimo de uma ordem é $10.", filled: "Executada", resting: "Ordem colocada", sent: "Ordem enviada", disconnect: "Desconectar",
-      signing: "Confirme na sua carteira…", working: "Enviando…", done: "Trading ativado", err: "Erro", closing: "Fechando posição…", lev: "alav." },
-    zh: { banner: "永续合约已在 Hyperliquid 上线 · 非托管：用你自己的钱包交易 · 杠杆交易有很高的亏损风险",
+      signing: "Confirme na sua carteira…", working: "Enviando…", done: "Trading ativado", err: "Erro", closing: "Fechando posição…", lev: "alav.",
+      depTitle: "Depositar USDC", depNet: "Rede: Arbitrum · só USDC nativo · mínimo 5 USDC · chega em ~1 minuto", yourBal: "Seus USDC na Arbitrum", amountUsdc: "Valor (USDC)", max: "Máx.", depGo: "Depositar", switching: "Mudando sua carteira para Arbitrum…", needGas: "Você precisa de um pouco de ETH na Arbitrum para a taxa de rede.", noArbUsdc: "Sem USDC na Arbitrum? Traga de qualquer rede com a carteira Sectora:", depSent: "Depósito enviado. Seu saldo atualiza em ~1 minuto.", min5: "O depósito mínimo é 5 USDC.", waitTx: "Aguardando confirmação…", wdTitle: "Sacar USDC", wdInfo: "Chega nesta mesma carteira na Arbitrum em poucos minutos. Taxa de rede: 1 USDC.", wdGo: "Sacar", wdSent: "Saque enviado. Chega na sua carteira na Arbitrum em poucos minutos.", wdMin: "Informe mais de 1 USDC e no máximo seu saldo disponível.", venue: "Liquidez e execução: Hyperliquid", tradeFee: "Taxa de trading" },
+    zh: { banner: "永续合约已上线 · 非托管：用你自己的钱包交易 · 杠杆交易有很高的亏损风险",
       markets: "市场", search: "搜索市场", mark: "标记价", oracle: "预言机价", chg: "24小时涨跌", vol: "24小时成交额", funding: "资金费率 / 1小时", oi: "未平仓量",
       book: "订单簿", price: "价格", size: "数量", total: "累计", long: "做多", short: "做空", market: "市价", limit: "限价",
       cross: "全仓", isolated: "逐仓", leverage: "杠杆", amount: "仓位 (USD)", limitPx: "限价", reduce: "只减仓",
       posSize: "仓位大小", margin: "所需保证金", liq: "预估强平价", fees: "手续费", feeTxt: "Hyperliquid 0.045% + Sectora 0.05%",
-      connect: "连接钱包", enable: "启用交易", deposit: "在 Hyperliquid 充值 USDC", openLong: "开多", openShort: "开空",
+      connect: "连接钱包", enable: "启用交易", deposit: "充值 USDC", openLong: "开多", openShort: "开空",
       account: "账户", equity: "账户价值", avail: "可用", used: "已用保证金", depositBtn: "充值", withdrawBtn: "提现",
       positions: "持仓", orders: "当前委托", noPos: "暂无持仓。", noOrd: "暂无委托。",
       coin: "市场", side: "方向", value: "价值", entry: "开仓价", pnl: "盈亏 (ROE)", close: "平仓", cancel: "撤单",
       chooseWallet: "选择钱包", noWallet: "此浏览器没有钱包。请在钱包 App 内打开 sectoraorg.com/dex：",
       enableInfo: "一次性设置：钱包签两条消息。1) 本浏览器的交易密钥（只能交易，不能提现）。2) Sectora 0.05% 手续费。无 Gas，不动用资金。",
-      depositInfo: "你的 Hyperliquid 账户还没有 USDC。请用同一个钱包在 Hyperliquid 充值至少 5 USDC，余额会自动显示在这里。",
-      risk: "杠杆永续交易可能损失全部保证金。订单从你的钱包直接发送到 Hyperliquid，Sectora 从不托管你的资金。",
+      depositInfo: "你的交易账户还没有 USDC。请从 Arbitrum 充值至少 5 USDC 开始交易。",
+      risk: "杠杆永续交易可能损失全部保证金。Sectora 从不托管你的资金。",
       min10: "最小下单金额为 $10。", filled: "已成交", resting: "已挂单", sent: "已发送", disconnect: "断开",
-      signing: "请在钱包中确认…", working: "发送中…", done: "交易已启用", err: "错误", closing: "正在平仓…", lev: "倍" }
+      signing: "请在钱包中确认…", working: "发送中…", done: "交易已启用", err: "错误", closing: "正在平仓…", lev: "倍",
+      depTitle: "充值 USDC", depNet: "网络：Arbitrum · 仅限原生 USDC · 最少 5 USDC · 约 1 分钟到账", yourBal: "你在 Arbitrum 的 USDC", amountUsdc: "金额 (USDC)", max: "最大", depGo: "充值", switching: "正在把钱包切换到 Arbitrum…", needGas: "你需要少量 Arbitrum 上的 ETH 支付网络费。", noArbUsdc: "Arbitrum 上没有 USDC？用 Sectora 钱包从任意网络转入：", depSent: "充值已发送，余额约 1 分钟后更新。", min5: "最低充值 5 USDC。", waitTx: "等待确认…", wdTitle: "提现 USDC", wdInfo: "几分钟内到账至同一钱包（Arbitrum）。网络费：1 USDC。", wdGo: "提现", wdSent: "提现已发送，几分钟内到账（Arbitrum）。", wdMin: "请输入大于 1 USDC 且不超过可用余额的金额。", venue: "流动性与执行：Hyperliquid", tradeFee: "交易手续费" }
   };
   function L() { var l = (document.documentElement.getAttribute("lang") || "en").slice(0, 2); return TXT[l] ? l : "en"; }
   function t(k) { return (TXT[L()][k] != null ? TXT[L()][k] : TXT.en[k]) || k; }
@@ -266,7 +270,7 @@
       "<div><span>" + t("posSize") + "</span><b>" + (sz > 0 ? sz + " " + esc(m.coin) + " · " + fmtUsd(sz * px) : "—") + "</b></div>" +
       "<div><span>" + t("margin") + "</span><b>" + (sz > 0 ? fmtUsd(sz * px / lev) : "—") + "</b></div>" +
       "<div><span>" + t("liq") + "</span><b>" + (sz > 0 && !$("hpReduce").checked ? fmtPx(liq) : "—") + "</b></div>" +
-      "<div><span>" + t("fees") + "</span><b>" + (S.builderActive ? t("feeTxt") : "Hyperliquid 0.045%") + "</b></div>";
+      "<div><span>" + t("tradeFee") + "</span><b>" + (S.builderActive ? "0.095%" : "0.045%") + "</b></div>";
   }
 
   /* ---------- wallet ---------- */
@@ -340,7 +344,7 @@
       "<div><span>" + t("equity") + "</span><b>" + (ms ? fmtUsd(ms.accountValue) : "—") + "</b></div>" +
       "<div><span>" + t("avail") + "</span><b>" + (a ? fmtUsd(a.withdrawable) : "—") + "</b></div>" +
       "<div><span>" + t("used") + "</span><b>" + (ms ? fmtUsd(ms.totalMarginUsed) : "—") + "</b></div>" +
-      '<div class="hp-acct-btns"><a href="https://app.hyperliquid.xyz/portfolio" target="_blank" rel="noopener">' + t("depositBtn") + ' ↗</a><a href="https://app.hyperliquid.xyz/portfolio" target="_blank" rel="noopener">' + t("withdrawBtn") + " ↗</a></div>";
+      '<div class="hp-acct-btns"><button type="button" data-acct="dep">' + t("depositBtn") + '</button><button type="button" data-acct="wd">' + t("withdrawBtn") + "</button></div>";
   }
   function updateSubmit() {
     var b = $("hpSubmit"); if (!b) return;
@@ -378,7 +382,7 @@
   async function submit() {
     if (S.busy) return;
     if (!S.user) return pickWallet();
-    if (S.acct && equity() <= 0 && !(S.acct.assetPositions || []).length) { modal("<h3>" + t("deposit") + "</h3><p>" + t("depositInfo") + '</p><a class="hp-submit" href="https://app.hyperliquid.xyz/portfolio" target="_blank" rel="noopener">' + t("depositBtn") + " ↗</a>"); return; }
+    if (S.acct && equity() <= 0 && !(S.acct.assetPositions || []).length) return openDeposit(t("depositInfo"));
     if (!S.agent || !S.agentOk || !S.builderOk) return enableTrading();
     var m = cur(), usd = num($("hpAmt").value), isBuy = S.side === "long", reduce = $("hpReduce").checked;
     var px = S.type === "market" ? HL.marketPx(m.mid || m.mark, isBuy, m.szDecimals) : orderPx();
@@ -401,6 +405,89 @@
     }
     S.busy = false; updateSubmit(); refreshAcct();
   }
+
+
+  /* ---------- depositar y retirar dentro del DEX ----------
+     Deposito: USDC nativo de Arbitrum enviado al puente oficial de Hyperliquid (Bridge2); se acredita a la misma
+     direccion en ~1 minuto. Minimo 5 USDC (menos se pierde), por eso se bloquea en la pantalla.
+     Retiro: accion firmada por la wallet (withdraw3); llega a la misma wallet en Arbitrum, comision de red 1 USDC. */
+  var ARB = "0xa4b1", USDC_ARB = "0xaf88d065e77c8cC2239327C5EDb3A432268e5831", BRIDGE = "0x2Df1c51E09aECF9cacB7bc98cB1742757f163dF7";
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  async function toArbitrum() {
+    var c = String(await S.provider.request({ method: "eth_chainId" })).toLowerCase();
+    if (c === ARB) { S.chainId = ARB; return; }
+    try { await S.provider.request({ method: "wallet_switchEthereumChain", params: [{ chainId: ARB }] }); }
+    catch (e) {
+      if (e && (e.code === 4902 || /unrecognized|not been added|unknown chain/i.test(e.message || ""))) {
+        await S.provider.request({ method: "wallet_addEthereumChain", params: [{ chainId: ARB, chainName: "Arbitrum One", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+          rpcUrls: ["https://arb1.arbitrum.io/rpc"], blockExplorerUrls: ["https://arbiscan.io"] }] });
+      } else throw e;
+    }
+    var c2 = String(await S.provider.request({ method: "eth_chainId" })).toLowerCase();
+    if (c2 !== ARB) throw new Error("Arbitrum");
+    S.chainId = ARB;
+  }
+  async function arbUsdc() {
+    var r = await S.provider.request({ method: "eth_call", params: [{ to: USDC_ARB, data: "0x70a08231" + S.user.slice(2).toLowerCase().padStart(64, "0") }, "latest"] });
+    return Number(BigInt(r && r !== "0x" ? r : "0x0")) / 1e6;
+  }
+  async function arbEth() { var r = await S.provider.request({ method: "eth_getBalance", params: [S.user, "latest"] }); return Number(BigInt(r || "0x0")) / 1e18; }
+  function transferData(amount) {
+    var units = BigInt(Math.floor(amount * 1e6 + 1e-6));
+    return "0xa9059cbb" + BRIDGE.slice(2).toLowerCase().padStart(64, "0") + units.toString(16).padStart(64, "0");
+  }
+  async function openDeposit(note) {
+    if (!S.user) return pickWallet();
+    modal("<h3>" + t("depTitle") + "</h3>" + (note ? "<p>" + esc(note) + "</p>" : "") + '<p class="hp-mnote">' + t("depNet") + '</p><p id="hpDepState">' + t("switching") + "</p>");
+    try {
+      await toArbitrum();
+      var bal = await arbUsdc(), eth = await arbEth().catch(function () { return 1; });
+      if ($("hpModal").hidden) return;
+      $("hpModalBody").innerHTML = "<h3>" + t("depTitle") + "</h3>" + (note ? "<p>" + esc(note) + "</p>" : "") + '<p class="hp-mnote">' + t("depNet") + "</p>" +
+        '<div class="hp-mrow"><span>' + t("yourBal") + "</span><b>" + bal.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " USDC</b></div>" +
+        '<label class="hp-field"><span>' + t("amountUsdc") + '</span><input id="hpDepAmt" inputmode="decimal" autocomplete="off" placeholder="5.00"><i>USDC</i></label>' +
+        '<div class="hp-mbtns"><button type="button" class="hp-ghost" id="hpDepMax">' + t("max") + '</button><button type="button" class="hp-submit" id="hpDepGo">' + t("depGo") + "</button></div>" +
+        (eth < 0.000005 ? '<p class="hp-mwarn">' + t("needGas") + "</p>" : "") +
+        (bal < 5 ? '<p class="hp-mnote">' + t("noArbUsdc") + ' <a href="https://getsectora.app" target="_blank" rel="noopener">getsectora.app</a></p>' : "");
+      $("hpDepMax").onclick = function () { $("hpDepAmt").value = (Math.floor(bal * 100) / 100).toFixed(2); };
+      $("hpDepGo").onclick = async function () {
+        var a = num($("hpDepAmt").value);
+        if (!(a >= 5)) return toast(t("min5"), true);
+        if (a > bal + 1e-9) return toast(t("yourBal") + ": " + bal.toFixed(2) + " USDC", true);
+        var go = $("hpDepGo"); go.disabled = true; go.textContent = t("signing");
+        try {
+          await toArbitrum();
+          var hash = await S.provider.request({ method: "eth_sendTransaction", params: [{ from: S.user, to: USDC_ARB, data: transferData(a) }] });
+          go.textContent = t("waitTx");
+          var rc = null;
+          for (var i = 0; i < 80 && !rc; i++) { await sleep(3000); rc = await S.provider.request({ method: "eth_getTransactionReceipt", params: [hash] }).catch(function () { return null; }); }
+          if (rc && rc.status && rc.status !== "0x1") throw new Error("tx " + hash);
+          modal(""); toast(t("depSent"));
+          for (var k = 0; k < 24; k++) { await sleep(5000); await refreshAcct(); if (equity() > 0) break; }
+        } catch (e) { toast(t("err") + ": " + niceErr(e), true); go.disabled = false; go.textContent = t("depGo"); }
+      };
+    } catch (e) { modal(""); toast(t("err") + ": " + niceErr(e), true); }
+  }
+  function openWithdraw() {
+    if (!S.user) return pickWallet();
+    var av = S.acct ? num(S.acct.withdrawable) : 0;
+    modal("<h3>" + t("wdTitle") + '</h3><p class="hp-mnote">' + t("wdInfo") + "</p>" +
+      '<div class="hp-mrow"><span>' + t("avail") + "</span><b>" + fmtUsd(av) + "</b></div>" +
+      '<label class="hp-field"><span>' + t("amountUsdc") + '</span><input id="hpWdAmt" inputmode="decimal" autocomplete="off" placeholder="0.00"><i>USDC</i></label>' +
+      '<div class="hp-mbtns"><button type="button" class="hp-ghost" id="hpWdMax">' + t("max") + '</button><button type="button" class="hp-submit" id="hpWdGo">' + t("wdGo") + "</button></div>");
+    $("hpWdMax").onclick = function () { $("hpWdAmt").value = (Math.floor(av * 100) / 100).toFixed(2); };
+    $("hpWdGo").onclick = async function () {
+      var a = Math.floor(num($("hpWdAmt").value) * 100) / 100;
+      if (!(a > 1) || a > av + 1e-9) return toast(t("wdMin"), true);
+      var go = $("hpWdGo"); go.disabled = true; go.textContent = t("signing");
+      try {
+        S.chainId = await S.provider.request({ method: "eth_chainId" });
+        await HL.withdraw(S.provider, S.user, S.chainId, a);
+        modal(""); toast(t("wdSent")); refreshAcct();
+      } catch (e) { toast(t("err") + ": " + niceErr(e), true); go.disabled = false; go.textContent = t("wdGo"); }
+    };
+  }
+  $("hpAcct").addEventListener("click", function (e) { var b = e.target.closest("[data-acct]"); if (!b) return; if (b.dataset.acct === "dep") openDeposit(); else openWithdraw(); });
 
   /* ---------- posiciones y ordenes ---------- */
   var tableTab = "pos";
@@ -448,7 +535,7 @@
 
   /* ---------- textos fijos, idioma y bucles ---------- */
   function paintStatic() {
-    $("hpSearch").placeholder = t("search"); $("hpRisk").textContent = t("risk");
+    $("hpSearch").placeholder = t("search"); $("hpRisk").innerHTML = esc(t("risk")) + "<br><span>" + esc(t("venue")) + "</span>";
     var bn = document.querySelector(".dx-banner [data-i18n='dex.banner'], .dx-banner .hp-banner"); if (bn) { bn.removeAttribute("data-i18n"); bn.className = "hp-banner"; bn.textContent = t("banner"); }
     renderHead(); renderBook(); renderForm(true); renderAcct(); renderTable(); paintConnect();
   }
