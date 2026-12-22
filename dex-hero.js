@@ -37,7 +37,7 @@
       var w = b.offsetWidth, h = b.offsetHeight; if (!w || !h) return;
       var s = b.querySelector(".sxh-nv");
       if (!s) { s = document.createElementNS(SV, "svg"); s.setAttribute("class", "sxh-nv"); s.setAttribute("aria-hidden", "true");
-        ["n1", "n2", "n3"].forEach(function (c) { var p = document.createElementNS(SV, "path"); p.setAttribute("class", c); p.setAttribute("pathLength", "100"); s.appendChild(p); });
+        var p = document.createElementNS(SV, "path"); p.setAttribute("pathLength", "100"); s.appendChild(p);
         s.style.setProperty("--d", (-i * .73).toFixed(2) + "s"); b.appendChild(s); }
       var r = (h - 1) / 2, x0 = .5, y0 = .5, x1 = w - .5, y1 = h - .5;
       var d = "M" + (x0 + r) + "," + y0 + "H" + (x1 - r) + "A" + r + "," + r + " 0 0 1 " + (x1 - r) + "," + y1 + "H" + (x0 + r) + "A" + r + "," + r + " 0 0 1 " + (x0 + r) + "," + y0 + "Z";
