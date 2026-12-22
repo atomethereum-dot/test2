@@ -1,4 +1,4 @@
-/* Portada del DEX (opcion 110): grafico de velas de neon con datos reales.
+/* Portada del DEX (opcion 106): centro de control con velas y libro de ordenes en vivo.
    Solo se muestra al entrar a dex.html sin #hash, una vez por sesion. */
 @font-face{font-family:"SxH Sora";src:url(fonts/SoraLight.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"SxH Grotesk";src:url(fonts/SpaceGrotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
@@ -46,11 +46,13 @@ html.sxh-on .sxh{display:flex}
 .sxh-note{margin-top:18px;font:500 10.5px "SxH Mono",monospace;letter-spacing:.14em;color:rgba(255,255,255,.4)}
 @media (max-width:700px){
   .sxh-nav{padding:0 18px;height:66px}.sxh-nl,.sxh-nr .sxh-q2{display:none}.sxh-lg svg{width:30px;height:30px}.sxh-lg{font-size:11px}
-  .sxh-main{flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:330px 18px 26px}
-  .sxh h1{font-size:50px}.sxh-lead{font-size:16px}.sxh-eb{font-size:10px;letter-spacing:.2em}
+  .sxh-main{flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:var(--sxh-mtop,440px) 18px 26px}
+  .sxh-tx{display:flex;flex-direction:column}.sxh-eb{order:1;align-self:flex-start;margin-bottom:18px}.sxh h1{order:2}.sxh-cta{order:3;margin-top:26px}.sxh-lead{order:4;margin-top:22px}.sxh-note{order:5}
+  .sxh h1{font-size:44px}.sxh-lead{font-size:16px}.sxh-eb{font-size:10px;letter-spacing:.2em}
   .sxh-cta{flex-direction:column;width:100%}.sxh-cta .sxh-q{width:100%}
   .sxh-co{margin:0 18px 18px;flex-direction:column;align-items:flex-start;font-size:9.5px;letter-spacing:.12em;line-height:1.7}.sxh-co .it{gap:4px 14px}
-  .sxh-sh{background:linear-gradient(0deg,rgba(0,0,0,.96) 0%,rgba(0,0,0,.75) 48%,rgba(0,0,0,0) 70%)}
+  .sxh-sh{background:none}
   .sxh-tick{top:74px;right:18px;left:18px;justify-content:space-between;font-size:10px;padding:9px 12px}
 }
+@media (max-width:700px) and (max-height:640px){.sxh-nav{height:56px}.sxh h1{font-size:38px}.sxh-eb{margin-bottom:12px}.sxh-cta{margin-top:16px}.sxh-tick{top:62px}}
 @media (prefers-reduced-motion:reduce){.sxh{transition:none}}
