@@ -10,7 +10,7 @@
   function enter(tab) {
     try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
     alive = false; root.classList.add("is-out"); timers.forEach(clearInterval); try { ws && ws.close(); } catch (e) {}
-    root.querySelectorAll("video").forEach(function (v) { try { v.pause(); } catch (e) {} });
+    (FILMS || []).forEach(function (f) { try { f.para(false); } catch (e) {} }); root.querySelectorAll("video").forEach(function (v) { try { v.pause(); v.muted = true; } catch (e) {} });
     setTimeout(function () { html.classList.remove("sxh-on"); root.setAttribute("aria-hidden", "true"); }, 460);
     if (tab) { var b = document.querySelector('#dexTabs [data-tab="' + tab + '"]'); if (b) setTimeout(function () { b.click(); }, 80); }
   }
@@ -249,6 +249,82 @@
     }).catch(function () {});
   }
 
+  /* ---- videos de las secciones: el mismo comportamiento que los films de sectoraorg.com ----
+     La portada (img.sxv-cv) es el fotograma de 3 s y el video arranca ahi, sin salto. Solo se pide cuando su seccion
+     esta cerca; arranca solo cuando la seccion ocupa el centro de la pantalla (mudo si aun no se ha tocado la pagina) y
+     el sonido entra con el primer toque; "Sound" lo quita o lo pone. Al salir de la seccion se para y vuelve a la portada.
+     Si el navegador no deja arrancar ni mudo, se queda en la portada y arranca al tocarla. Solo suena uno a la vez. */
+  var FILMS = [], START = 3;
+  function films() {
+    var activo = function () { return !!(navigator.userActivation && navigator.userActivation.hasBeenActive); };
+    var callaOtros = function (yo) { FILMS.forEach(function (f) { if (f !== yo) { f.v.muted = true; f.marca(); } }); };
+    root.querySelectorAll(".sxv").forEach(function (fig) {
+      var v = fig.querySelector("video"), cv = fig.querySelector(".sxv-cv"), pp = fig.querySelector(".sxv-pp"), b = fig.querySelector(".sxv-snd"), sec = fig.closest("section") || fig;
+      if (!v || !cv || !pp || !b) return;
+      var f = { v: v, quiere: true, enSec: false, seVe: false, va: false, propia: false, parado: false };
+      var marcaPP = function () { var on = !v.paused && !v.ended; pp.classList.toggle("on", on); pp.setAttribute("aria-label", on ? "Pause" : "Play"); };
+      ["play", "playing", "pause", "ended"].forEach(function (t) { v.addEventListener(t, marcaPP); });
+      f.marca = function () { var on = !v.muted; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); };
+      FILMS.push(f);
+      var carga = function () { if (!v.src) { v.preload = "metadata"; v.src = v.getAttribute("data-src"); } };
+      var portada = function (on) { cv.classList.toggle("off", !on); };
+      var inicio = function () { try { if (v.readyState) v.currentTime = START; else v.addEventListener("loadedmetadata", function () { try { if (v.currentTime < START) v.currentTime = START; } catch (e) {} }, { once: true }); } catch (e) {} };
+      v.addEventListener("playing", function () { portada(false); });
+      v.addEventListener("ended", function () { f.va = false; portada(true); try { v.currentTime = START; } catch (e) {} });
+      var juega = function (gesto) {
+        if (!alive) return; carga(); v.preload = "auto";
+        if (v.ended || v.currentTime < START) inicio();
+        v.muted = !(f.quiere && (gesto || activo()));
+        if (!v.muted) callaOtros(f);
+        f.marca(); f.va = true;
+        var pr = v.play();
+        if (pr && pr.catch) pr.catch(function (e) {
+          if (!e || e.name !== "NotAllowedError") return;
+          if (!v.muted) { v.muted = true; f.marca(); var q = v.play(); if (q && q.catch) q.catch(function () { portada(true); }); }
+          else portada(true);
+        });
+      };
+      var para = function (rebobina) {
+        f.va = false;
+        if (!v.paused) { f.propia = true; v.pause(); }
+        v.preload = "metadata";
+        if (rebobina) { if (v.readyState) { try { v.currentTime = START; } catch (e) {} } portada(true); }
+      };
+      f.para = para;
+      var decide = function () {
+        if (!alive) return;
+        if (document.hidden) { if (f.va) para(false); return; }
+        if (!f.enSec) { f.parado = false; if (f.va || !v.paused || !v.ended) para(true); return; }
+        if (f.seVe && !f.va && !v.ended && !f.parado) juega(false);
+      };
+      v.addEventListener("pause", function () {
+        if (!f.propia && f.va && !v.ended && !document.hidden && alive) { v.muted = true; f.marca(); var q = v.play(); if (q && q.catch) q.catch(function () { portada(true); }); }
+        f.propia = false;
+      });
+      var tocar = function () { f.quiere = true; f.parado = false; juega(true); };
+      cv.addEventListener("click", tocar);
+      pp.addEventListener("click", function () { if (v.paused || v.ended) tocar(); else { f.parado = true; para(false); } });
+      b.addEventListener("click", function () {
+        f.quiere = v.muted;
+        if (f.quiere) { if (v.paused) juega(true); else { v.muted = false; callaOtros(f); } }
+        else v.muted = true;
+        f.marca();
+      });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) carga(); }, { rootMargin: "50% 0px" }).observe(v);
+        new IntersectionObserver(function (es) { f.enSec = es[es.length - 1].isIntersecting; decide(); }, { rootMargin: "-40% 0px -40% 0px" }).observe(sec);
+        new IntersectionObserver(function (es) { f.seVe = es[es.length - 1].isIntersecting; decide(); }, { threshold: .35 }).observe(v);
+      }
+      document.addEventListener("visibilitychange", decide);
+    });
+    // primer toque en la portada del DEX: el video que suena mudo enciende el sonido
+    var gesto = function (e) {
+      if (!alive || (e.target.closest && e.target.closest(".sxv-snd, .sxv-cv, .sxv-pp, [data-sxh]"))) return;
+      FILMS.forEach(function (f) { if (f.quiere && f.va && f.v.muted && !f.v.paused) { f.v.muted = false; callaOtros(f); f.marca(); } });
+    };
+    ["click", "touchend", "keydown"].forEach(function (t) { root.addEventListener(t, gesto, { capture: true, passive: true }); });
+  }
+
   /* ---- footer: hora de Chicago, copiar correos, saltos a las secciones y volver arriba ---- */
   var ctEl = $('[data-k="ct"]');
   function clock() { if (!ctEl) return; try { ctEl.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "America/Chicago", hour12: false }); } catch (e) {} }
@@ -265,7 +341,7 @@
   var rz = 0; addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (alive) fit(); }, 120); });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { if (!alive) return; fit(); chart(); });
   fit();
-  candles(); snapBook(); stream(); countdown(); clock(); setTimeout(markets, 1500);
+  candles(); snapBook(); stream(); countdown(); clock(); films(); setTimeout(markets, 1500);
   setTimeout(function () { if (alive && Date.now() - lastCtx > 4000) snapCtx(); }, 4000);
   timers.push(setInterval(tick, still ? 3000 : 1000), setInterval(backup, 5000));
   tick();

@@ -194,12 +194,27 @@ html.sxh-on .sxh{display:block}
 .sxs-k{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#5b8cff}
 .sxs-glass{position:relative;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.45)}
 .sxs-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;margin-top:clamp(36px,5vw,60px);align-items:stretch}
-/* video */
-.sxs-vf{position:relative;border-radius:18px;padding:1px;background:linear-gradient(180deg,rgba(140,180,255,.7),rgba(61,139,255,.16) 40%,rgba(255,255,255,.06));box-shadow:0 0 0 1px rgba(0,0,0,.4),0 30px 90px rgba(21,105,255,.18)}
-.sxs-vf:before{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);z-index:2}
-.sxs-vf video{display:block;width:100%;aspect-ratio:16/9;border-radius:17px;background:#05070c;object-fit:cover}
-.sxs-vc{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12.5px;color:#646b78}
-.sxs-vc i{width:6px;height:6px;border-radius:50%;background:#1f8fff;box-shadow:0 0 8px #1f8fff}
+/* video: la misma plantilla que los films de sectoraorg.com (marco fino, cruces azules, banda, portada, play y sonido) */
+.sxv{position:relative;margin:0;padding:clamp(14px,1.4vw,20px);border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.015);align-self:start}
+.sxv-c{position:absolute;width:14px;height:14px;pointer-events:none}
+.sxv-c:before,.sxv-c:after{content:"";position:absolute;background:#1569ff}
+.sxv-c:before{left:6px;top:0;width:1px;height:14px}.sxv-c:after{top:6px;left:0;height:1px;width:14px}
+.sxv-c.c1{left:-7px;top:-7px}.sxv-c.c2{right:-7px;top:-7px}.sxv-c.c3{left:-7px;bottom:-7px}.sxv-c.c4{right:-7px;bottom:-7px}
+.sxv-band{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;font-family:"SxH Mono","IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+.sxv-band span{color:#8a93a3}
+.sxv-band b{color:#1569ff;font-weight:500}
+.sxv-media{position:relative;aspect-ratio:16/9;background:#05070b;overflow:hidden}
+.sxv-media video,.sxv-cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sxv-cv{z-index:1;cursor:pointer;transition:opacity .4s ease}
+.sxv-cv.off{opacity:0;pointer-events:none}
+.sxv-pp{position:absolute;left:12px;bottom:12px;z-index:3;width:30px;height:30px;display:grid;place-items:center;padding:0;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);transition:border-color .3s,background-color .3s}
+.sxv-pp:hover{border-color:#fff;background:rgba(0,0,0,.75)}
+.sxv-pp i{display:block;width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff;margin-left:2px}
+.sxv-pp.on i{width:8px;height:10px;border:0;margin:0;background:linear-gradient(90deg,#fff 0 3px,transparent 3px 5px,#fff 5px 8px)}
+.sxv-snd{position:absolute;right:12px;bottom:12px;z-index:3;display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.25);color:#fff;font:500 10px/1 "SxH Mono","IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
+.sxv-snd:hover{border-color:#fff}
+.sxv-snd i{width:6px;height:6px;border-radius:50%;background:#4a5164}
+.sxv-snd.on i{background:#1569ff}
 /* comisiones */
 .sxs-fees{padding:24px 24px 18px;display:flex;flex-direction:column}
 .sxs-fees h3,.sxs-card h3,.sxs-tl h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em;color:#fff}
@@ -257,7 +272,6 @@ html.sxh-on .sxh{display:block}
   .sxs{padding:56px 16px}
   .sxs-why,.sxs-ft6,.sxs-sp{grid-template-columns:1fr}
   .sxs-fees,.sxs-split,.sxs-card,.sxs-cd,.sxs-ev{padding:20px}
-  .sxs-vf,.sxs-vf video{border-radius:14px}
   .sxs-cta{flex-direction:column}.sxs-cta .sxh-b{width:100%}
   .sxs-st div{padding:18px 10px}
   }
