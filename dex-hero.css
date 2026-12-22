@@ -43,7 +43,7 @@ html.sxh-on .sxh{display:block}
 .sxh-b1 .ar svg{width:calc(var(--k) * 15px);height:calc(var(--k) * 15px)}
 .sxh-b2{color:#fff;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .sxh-b2:hover{border-color:rgba(255,255,255,.3)}
-.sxh-b2{position:relative}
+.sxh-neon{position:relative}
 /* luz de neon azul que recorre el borde de los botones grises (dex-hero.js dibuja el contorno de cada boton):
    una linea corta con cola que se apaga, no el borde entero */
 .sxh-nv{position:absolute;left:-1px;top:-1px;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 2px rgba(61,139,255,.95)) drop-shadow(0 0 7px rgba(61,139,255,.6))}

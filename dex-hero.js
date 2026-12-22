@@ -41,6 +41,7 @@
         s.style.setProperty("--d", (-i * .73).toFixed(2) + "s"); b.appendChild(s); }
       var r = (h - 1) / 2, x0 = .5, y0 = .5, x1 = w - .5, y1 = h - .5;
       var d = "M" + (x0 + r) + "," + y0 + "H" + (x1 - r) + "A" + r + "," + r + " 0 0 1 " + (x1 - r) + "," + y1 + "H" + (x0 + r) + "A" + r + "," + r + " 0 0 1 " + (x0 + r) + "," + y0 + "Z";
+      var cs = getComputedStyle(b); s.style.left = -parseFloat(cs.borderLeftWidth || 0) + "px"; s.style.top = -parseFloat(cs.borderTopWidth || 0) + "px";
       s.setAttribute("viewBox", "0 0 " + w + " " + h); s.style.width = w + "px"; s.style.height = h + "px";
       s.querySelectorAll("path").forEach(function (p) { p.setAttribute("d", d); });
     });
