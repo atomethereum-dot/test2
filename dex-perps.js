@@ -600,14 +600,18 @@
       S.provider = provider; S.user = E.getAddress(acc[0]); S.chainId = await provider.request({ method: "eth_chainId" });
       try { localStorage.setItem("sx:hl:last", "1"); } catch (e) {}
       if (provider.on) {
-        provider.on("accountsChanged", function (a) { if (!a || !a[0]) disconnect(); else { S.user = E.getAddress(a[0]); loadAgent(); refreshAcct(); } });
+        provider.on("accountsChanged", function (a) { if (!a || !a[0]) disconnect(); else { S.user = E.getAddress(a[0]); loadAgent(); paintConnect(); refreshAcct(); } });
         provider.on("chainChanged", function (c) { S.chainId = c; });
       }
       loadAgent(); paintConnect(); renderAcct(); updateSubmit(); await refreshAcct();
     } catch (e) { toast(t("err") + ": " + (e.shortMessage || e.message || e), true); }
   }
   function disconnect() { S.user = S.provider = S.agent = S.acct = null; S.orders = []; S.fills = []; S.agentOk = S.builderOk = false; paintConnect(); renderTable(); renderAcct(); updateSubmit(); }
+  // la pestana Trade usa la misma wallet conectada en la cabecera
+  window.SectoraWallet = { connect: function () { pickWallet(); }, get user() { return S.user; } };
+  var walletSent = null;
   function paintConnect() {
+    if (walletSent !== S.user) { walletSent = S.user; try { window.dispatchEvent(new CustomEvent("sx:wallet", { detail: { user: S.user } })); } catch (e) {} }
     var b = document.getElementById("dexConnectBtn"); if (!b) return;
     var sp = b.querySelector("span"); if (sp) { sp.removeAttribute("data-i18n"); sp.textContent = S.user ? S.user.slice(0, 6) + "…" + S.user.slice(-4) : t("connect"); }
     b.classList.toggle("is-connected", !!S.user);
