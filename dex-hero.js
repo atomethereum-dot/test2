@@ -8,6 +8,7 @@
    debajo de ellos, espera a que salgan de la vista. */
 (function () {
   var el = document.getElementById("sxCk"); if (!el) return;
+  try { if (window.self !== window.top) return; } catch (e) { return; } // dentro de la miniatura de la portada no se pregunta
   var CLAVE = "sectora:consent", si = document.getElementById("sxCkYes"), no = document.getElementById("sxCkNo");
   function leer() { try { return JSON.parse(localStorage.getItem(CLAVE) || "null"); } catch (e) { return null; } }
   function anunciar(estado) { window.SECTORA_CONSENT = estado; try { dispatchEvent(new CustomEvent("sectora:consent", { detail: { analytics: estado === "all" } })); } catch (e) {} }
@@ -51,6 +52,7 @@
   function enter(tab) {
     try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
     alive = false; root.classList.add("is-out"); timers.forEach(clearInterval); try { ws && ws.close(); } catch (e) {}
+    setTimeout(liveStop, 480);
     (FILMS || []).forEach(function (f) { try { f.para(false); } catch (e) {} }); root.querySelectorAll("video").forEach(function (v) { try { v.pause(); v.muted = true; } catch (e) {} });
     setTimeout(function () { html.classList.remove("sxh-on"); root.setAttribute("aria-hidden", "true"); }, 460);
     if (tab) { var b = document.querySelector('#dexTabs [data-tab="' + tab + '"]'); if (b) setTimeout(function () { b.click(); }, 80); }
@@ -507,13 +509,51 @@
     else if (u) { root.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" }); }
   });
 
+  /* ---- la terminal de la portada muestra nuestra interfaz real de Perps, en vivo y en miniatura ----
+     Un iframe de dex.html#perps (sus archivos ya estan en cache) escalado al recuadro: en telefono la version movil
+     (formulario y libro de ordenes) y en PC la de escritorio. Se carga cuando la pagina ya termino de cargar. Dentro no
+     hay analitica, aviso de cookies, intro ni reconexion de billetera (cada script lo comprueba con window.self !== window.top).
+     Hasta que su libro de ordenes tiene datos se ve la terminal dibujada; si no llega en 15 s, se queda esa. Se quita al
+     entrar al DEX para no gastar memoria. Tocar la terminal abre Perps. */
+  var live = null;
+  function liveSize() {
+    if (!live) return;
+    var w = live.box.clientWidth; if (!w) return;
+    var mob = w < 600, VW = mob ? 390 : 1440, VH = mob ? 844 : 900;
+    live.ifr.style.width = VW + "px"; live.ifr.style.height = VH + "px"; live.ifr.style.transform = "scale(" + (w / VW).toFixed(4) + ")";
+    if (live.vw && live.vw !== VW) { live.box.classList.remove("on"); liveStop(); setTimeout(liveStart, 50); return; }
+    live.vw = VW;
+  }
+  function liveStop() { if (!live) return; var l = live; live = null; clearInterval(l.iv); try { l.ifr.src = "about:blank"; } catch (e) {} if (l.box.parentNode) l.box.parentNode.removeChild(l.box); }
+  function liveStart() {
+    if (live || !alive || root.classList.contains("nt")) return;
+    var cn = navigator.connection; if (cn && (cn.saveData || /2g$/.test(cn.effectiveType || ""))) return;
+    var crop = $(".sxh-crop"); if (!crop) return;
+    var box = document.createElement("div"); box.className = "sxh-live"; box.setAttribute("aria-hidden", "true");
+    var ifr = document.createElement("iframe"); ifr.title = "Sectora DEX Perpetuals"; ifr.tabIndex = -1; ifr.setAttribute("scrolling", "no");
+    box.appendChild(ifr); crop.appendChild(box);
+    live = { box: box, ifr: ifr, vw: 0, iv: 0 }; liveSize();
+    ifr.src = "dex.html#perps";
+    var t0 = Date.now(), me = live;
+    me.iv = setInterval(function () {
+      if (live !== me) { clearInterval(me.iv); return; }
+      var ok = false;
+      try { var b = ifr.contentDocument && ifr.contentDocument.getElementById("hpBook"); ok = !!(b && b.querySelectorAll(".hx-lv").length > 6); } catch (e) {}
+      if (ok) { clearInterval(me.iv); setTimeout(function () { if (live === me && alive) box.classList.add("on"); }, 400); }
+      else if (Date.now() - t0 > 15000) liveStop();
+    }, 300);
+  }
+  term.style.cursor = "pointer";
+  term.addEventListener("click", function () { if (alive) enter("perps"); });
+
   /* ---- arranque ---- */
   // si este script llega antes que su hoja de estilos (conexion lenta), se vuelve a medir cuando ya esta aplicada
   var cssL = document.querySelector('link[href*="dex-hero.css"]');
   var cssOk = function () { try { return !!(cssL && cssL.sheet && cssL.sheet.cssRules.length); } catch (e) { return true; } };
   if (cssL && !cssOk()) cssL.addEventListener("load", function () { if (alive) { fit(); chart(); } });
-  addEventListener("load", function () { if (alive) { fit(); chart(); } });
-  var rz = 0; addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (alive) fit(); }, 120); });
+  addEventListener("load", function () { if (alive) { fit(); chart(); setTimeout(liveStart, 400); } });
+  if (document.readyState === "complete") setTimeout(liveStart, 400);
+  var rz = 0; addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (alive) { fit(); liveSize(); } }, 120); });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { if (!alive) return; fit(); chart(); });
   fit();
   candles(); snapBook(); stream(); countdown(); clock(); films(); mkInit(); setTimeout(markets, 1500);

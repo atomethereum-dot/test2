@@ -532,3 +532,9 @@ a.sxl-tc:hover:before{width:64px}
   .sxck-btn{flex:1 1 0;padding:12px 8px;font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){.sxck{transition:opacity .2s linear,visibility .2s linear;transform:none}.sxck-btn:before{transition:none}}
+
+/* interfaz real de Perps en vivo dentro de la terminal de la portada (dex-hero.js crea el iframe escalado) */
+.sxh-live{position:absolute;left:1px;right:1px;top:1px;bottom:0;z-index:2;overflow:hidden;border-radius:15px 15px 0 0;background:#000;opacity:0;transition:opacity .7s ease;pointer-events:none}
+.sxh-live.on{opacity:1}
+.sxh-live iframe{position:absolute;left:0;top:0;border:0;display:block;transform-origin:0 0;pointer-events:none;background:#000}
+@media (max-width:700px){.sxh-live{border-radius:13px 13px 0 0}}

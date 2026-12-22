@@ -919,6 +919,7 @@
   function playIntro() {
     stopIntro();
     if (document.getElementById("sxIn")) return; // la intro de carga de la pagina ya esta en pantalla
+    try { if (window.self !== window.top) return; } catch (e) { return; } // miniatura de la portada: sin intro
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!document.body.animate) return;
     var W = window.innerWidth, Hh = window.innerHeight, small = W < 600, N = small ? 160 : 200, R = small ? 54 : 70, T = 1800;
@@ -1000,6 +1001,7 @@
   initChart(); paintStatic();
   if (!panel.hidden) startPerps();
   try {
-    if (localStorage.getItem("sx:hl:last") && window.ethereum) window.ethereum.request({ method: "eth_accounts" }).then(function (a) { if (a && a[0]) connect(window.ethereum); });
+    // en la miniatura de la portada (iframe) nunca se reconecta la billetera
+    if (window.self === window.top && localStorage.getItem("sx:hl:last") && window.ethereum) window.ethereum.request({ method: "eth_accounts" }).then(function (a) { if (a && a[0]) connect(window.ethereum); });
   } catch (e) {}
 })();

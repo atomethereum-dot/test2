@@ -6,6 +6,7 @@
    la retira solo a los 7 s y la pagina queda usable. */
 (function () {
   var d = document, de = d.documentElement;
+  try { if (window.self !== window.top) return; } catch (e) { return; } // miniatura de la portada: sin intro
   try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
   if (!d.body || !window.requestAnimationFrame) return;
   var F = 1;
