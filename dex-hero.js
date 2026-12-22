@@ -10,6 +10,7 @@
   function enter(tab) {
     try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
     alive = false; root.classList.add("is-out"); timers.forEach(clearInterval); try { ws && ws.close(); } catch (e) {}
+    root.querySelectorAll("video").forEach(function (v) { try { v.pause(); } catch (e) {} });
     setTimeout(function () { html.classList.remove("sxh-on"); root.setAttribute("aria-hidden", "true"); }, 460);
     if (tab) { var b = document.querySelector('#dexTabs [data-tab="' + tab + '"]'); if (b) setTimeout(function () { b.click(); }, 80); }
   }
@@ -127,6 +128,7 @@
       if (C[C.length - 1].t === k.t) C[C.length - 1] = k; else if (k.t > C[C.length - 1].t) { C.push(k); if (C.length > 400) C.shift(); }
       stats(); chart(); spark();
     }
+    countdown();
     var n = Date.now(), s = Math.floor((36e5 - n % 36e5) / 1000);
     put("cd", ("0" + Math.floor(s / 3600)).slice(-2) + ":" + ("0" + Math.floor(s / 60) % 60).slice(-2) + ":" + ("0" + s % 60).slice(-2));
   }
@@ -231,11 +233,27 @@
     s.lineTo(w, h); s.lineTo(0, h); s.closePath(); var gr = s.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "rgba(" + col + ",.28)"); gr.addColorStop(1, "rgba(" + col + ",0)"); s.fillStyle = gr; s.fill();
   }
 
+  /* ---- secciones: cuenta atras a la primera recompra y mercados en vivo ---- */
+  var cdEl = $("[data-cd]"), cdT = cdEl ? Date.parse(cdEl.getAttribute("data-cd")) : 0;
+  function countdown() {
+    if (!cdEl || !cdT) return; var r = Math.max(0, Math.floor((cdT - Date.now()) / 1000));
+    var v = { d: Math.floor(r / 86400), h: Math.floor(r / 3600) % 24, m: Math.floor(r / 60) % 60, s: r % 60 };
+    cdEl.querySelectorAll("[data-u]").forEach(function (b) { var u = b.getAttribute("data-u"); b.textContent = u === "d" ? String(v.d) : ("0" + v[u]).slice(-2); });
+  }
+  function markets() {
+    post({ type: "meta" }).then(function (r) {
+      if (!alive || !r || !r.universe) return; var u = r.universe, n = 0, lev = 0;
+      u.forEach(function (x) { if (!x.isDelisted) n++; if (x.name === "BTC") lev = +x.maxLeverage || 0; });
+      if (n) { put("nmk", String(n)); put("nmk2", String(n)); }
+      if (lev) { put("mxl", String(lev)); put("mxl2", String(lev)); }
+    }).catch(function () {});
+  }
+
   /* ---- arranque ---- */
   var rz = 0; addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (alive) fit(); }, 120); });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { if (!alive) return; fit(); chart(); });
   fit();
-  candles(); snapBook(); stream();
+  candles(); snapBook(); stream(); countdown(); setTimeout(markets, 1500);
   setTimeout(function () { if (alive && Date.now() - lastCtx > 4000) snapCtx(); }, 4000);
   timers.push(setInterval(tick, still ? 3000 : 1000), setInterval(backup, 5000));
   tick();
