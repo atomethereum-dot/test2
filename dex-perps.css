@@ -131,3 +131,19 @@
 .hp-ghost{background:none;border:1px solid var(--dx-border-strong);color:#fff;cursor:pointer;border-radius:3px;font-size:13px}
 .hp-risk span{color:var(--dx-text-faint);opacity:.8}
 .hp-ghost{text-align:center}
+/* libro de ordenes: precios en rojo (venta) y verde (compra), barras de profundidad suaves */
+.hp-lvl span:nth-of-type(1){font-weight:500}
+.hp-lvl.ask span:nth-of-type(1){color:var(--dn)}
+.hp-lvl.bid span:nth-of-type(1){color:var(--up)}
+.hp-lvl span:nth-of-type(2),.hp-lvl span:nth-of-type(3){color:var(--dx-text-dim)}
+.hp-lvl i{opacity:1}
+.hp-lvl.ask i{background:rgba(255,110,124,.13)}
+.hp-lvl.bid i{background:rgba(61,220,151,.13)}
+.hp-spread b{color:#fff}
+@media (max-width:900px){
+  .hp-grid{align-items:stretch}
+  .hp-book,.hp-tables,.hp-side,.hp-head,.hp-chart-card{width:100%;align-self:stretch}
+  .hp-lvl{line-height:26px;font-size:13px}
+  .hp-book-cols{font-size:11px}
+}
+.hp-lvl span:nth-of-type(1){text-align:left}
