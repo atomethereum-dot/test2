@@ -608,7 +608,7 @@
   }
   function disconnect() { S.user = S.provider = S.agent = S.acct = null; S.orders = []; S.fills = []; S.agentOk = S.builderOk = false; paintConnect(); renderTable(); renderAcct(); updateSubmit(); }
   // la pestana Trade usa la misma wallet conectada en la cabecera
-  window.SectoraWallet = { connect: function () { pickWallet(); }, get user() { return S.user; } };
+  window.SectoraWallet = { connect: function () { pickWallet(); }, get user() { return S.user; }, get provider() { return S.provider; } };
   var walletSent = null;
   function paintConnect() {
     if (walletSent !== S.user) { walletSent = S.user; try { window.dispatchEvent(new CustomEvent("sx:wallet", { detail: { user: S.user } })); } catch (e) {} }

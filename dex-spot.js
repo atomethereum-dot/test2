@@ -7,13 +7,14 @@
   "use strict";
   var panel = document.getElementById("dexTrade");
   if (!panel) return;
-  var LW = window.LightweightCharts;
+  var LW = window.LightweightCharts, E = window.ethers;
 
   var RPCS = ["https://ethereum-rpc.publicnode.com", "https://eth.llamarpc.com"];
   var POOL = "0xa12a11fc202827b7c734cf2019f2c7a6cf061d69";
   var SECT = "0x8C9984B06281f1CA9416e493c2E602AaB08513db";
   var USDT = "0xdAC17F958D2ee523a2206206994597C13D831ec7";
   var QUOTER = "0x61fFE014bA17989E743c5F6cB21bF9697530B21e";
+  var ROUTER = "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45"; // SwapRouter02 oficial de Uniswap en Ethereum
   var SWAP_T = "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67";
   var SUPPLY = 50000000, SLIP = 0.005;
   var CG = ["https://api.coingecko.com/api/v3/coins/ethereum/contract/0x8c9984b06281f1ca9416e493c2e602aab08513db/market_chart",
@@ -24,44 +25,67 @@
     en: { spot: "Spot · Uniswap V3", chg: "24h change", high: "24h high", low: "24h low", vol: "24h volume", liq: "Liquidity", mcap: "Market cap",
       trades: "Market trades", onchain: "On-chain", price: "Price", amount: "Amount", time: "Time", buy: "Buy", sell: "Sell", pay: "You pay", receive: "You receive",
       avbl: "Avbl", connect: "Connect wallet", rate: "Price", impact: "Price impact", minRecv: "Minimum received", slip: "Max. slippage", poolFee: "Pool fee", route: "Route",
-      buyBtn: "Buy SECT", sellBtn: "Sell SECT", goNote: "Opens Uniswap with this pair and amount ready. You confirm the swap in your own wallet.",
+      buyBtn: "Buy SECT", sellBtn: "Sell SECT", goNote: "You confirm the swap in your own wallet. It runs on the official Uniswap V3 router on Ethereum; Sectora never holds your funds.",
       noLiq: "Not enough liquidity for this amount.", quoting: "Getting the best price…", info: "Token", how: "How to buy", wallet: "Your wallet",
       contract: "Contract", pool: "Pool", network: "Network", locked: "Locked until 2035 · Team Finance", supply: "Supply", tax: "Buy / sell tax", verify: "Verify",
       copy: "Copy", copied: "Copied", buys: "Buys", sells: "Sells", value: "Value", noTrades: "No trades in the last 24 hours.", chart: "Chart", liquidityLbl: "Liquidity",
-      step1: "Choose Buy or Sell and enter the amount. The price comes live from the SECT/USDT pool.", step2: "Press Buy SECT: Uniswap opens with the same pair and amount ready.",
+      step1: "Choose Buy or Sell and enter the amount. The price comes live from the SECT/USDT pool.", step2: "Press Buy SECT and confirm in your wallet. The first time, your wallet also asks to approve exactly that amount of USDT.",
       step3: "Confirm in your wallet on Ethereum. Always check the contract address:", walletNote: "Connect your wallet to see your SECT and USDT on Ethereum.",
       risk: "Live data from the SECT/USDT Uniswap V3 pool on Ethereum and CoinGecko. Sectora never holds your funds.", total: "24h", lock: "Liquidity lock", audit: "Audit", whitepaper: "Whitepaper" },
     es: { spot: "Spot · Uniswap V3", chg: "Cambio 24h", high: "Máx. 24h", low: "Mín. 24h", vol: "Volumen 24h", liq: "Liquidez", mcap: "Cap. de mercado",
       trades: "Operaciones", onchain: "En la blockchain", price: "Precio", amount: "Cantidad", time: "Hora", buy: "Comprar", sell: "Vender", pay: "Pagas", receive: "Recibes",
       avbl: "Disp.", connect: "Conectar wallet", rate: "Precio", impact: "Impacto en el precio", minRecv: "Mínimo a recibir", slip: "Deslizamiento máx.", poolFee: "Comisión de la pool", route: "Ruta",
-      buyBtn: "Comprar SECT", sellBtn: "Vender SECT", goNote: "Abre Uniswap con este par y este monto listos. Confirmas el intercambio en tu propia wallet.",
+      buyBtn: "Comprar SECT", sellBtn: "Vender SECT", goNote: "Confirmas el intercambio en tu propia wallet. Se ejecuta en el router oficial de Uniswap V3 en Ethereum; Sectora nunca custodia tus fondos.",
       noLiq: "No hay liquidez suficiente para este monto.", quoting: "Buscando el mejor precio…", info: "Token", how: "Cómo comprar", wallet: "Tu wallet",
       contract: "Contrato", pool: "Pool", network: "Red", locked: "Bloqueada hasta 2035 · Team Finance", supply: "Suministro", tax: "Impuesto compra / venta", verify: "Verificar",
       copy: "Copiar", copied: "Copiado", buys: "Compras", sells: "Ventas", value: "Valor", noTrades: "Sin operaciones en las últimas 24 horas.", chart: "Gráfico", liquidityLbl: "Liquidez",
-      step1: "Elige Comprar o Vender y pon el monto. El precio sale en vivo de la pool SECT/USDT.", step2: "Pulsa Comprar SECT: Uniswap se abre con el mismo par y el monto listos.",
+      step1: "Elige Comprar o Vender y pon el monto. El precio sale en vivo de la pool SECT/USDT.", step2: "Pulsa Comprar SECT y confirma en tu wallet. La primera vez tu wallet también pide aprobar exactamente ese monto de USDT.",
       step3: "Confirma en tu wallet en Ethereum. Revisa siempre la dirección del contrato:", walletNote: "Conecta tu wallet para ver tus SECT y USDT en Ethereum.",
       risk: "Datos en vivo de la pool SECT/USDT de Uniswap V3 en Ethereum y de CoinGecko. Sectora nunca custodia tus fondos.", total: "24h", lock: "Bloqueo de liquidez", audit: "Auditoría", whitepaper: "Whitepaper" },
     pt: { spot: "Spot · Uniswap V3", chg: "Variação 24h", high: "Máx. 24h", low: "Mín. 24h", vol: "Volume 24h", liq: "Liquidez", mcap: "Cap. de mercado",
       trades: "Negócios", onchain: "Na blockchain", price: "Preço", amount: "Quantidade", time: "Hora", buy: "Comprar", sell: "Vender", pay: "Você paga", receive: "Você recebe",
       avbl: "Disp.", connect: "Conectar carteira", rate: "Preço", impact: "Impacto no preço", minRecv: "Mínimo a receber", slip: "Slippage máx.", poolFee: "Taxa da pool", route: "Rota",
-      buyBtn: "Comprar SECT", sellBtn: "Vender SECT", goNote: "Abre a Uniswap com este par e valor prontos. Você confirma a troca na sua própria carteira.",
+      buyBtn: "Comprar SECT", sellBtn: "Vender SECT", goNote: "Você confirma a troca na sua própria carteira. Ela roda no roteador oficial da Uniswap V3 na Ethereum; a Sectora nunca guarda seus fundos.",
       noLiq: "Liquidez insuficiente para este valor.", quoting: "Buscando o melhor preço…", info: "Token", how: "Como comprar", wallet: "Sua carteira",
       contract: "Contrato", pool: "Pool", network: "Rede", locked: "Bloqueada até 2035 · Team Finance", supply: "Fornecimento", tax: "Taxa compra / venda", verify: "Verificar",
       copy: "Copiar", copied: "Copiado", buys: "Compras", sells: "Vendas", value: "Valor", noTrades: "Sem negócios nas últimas 24 horas.", chart: "Gráfico", liquidityLbl: "Liquidez",
-      step1: "Escolha Comprar ou Vender e informe o valor. O preço vem ao vivo da pool SECT/USDT.", step2: "Toque em Comprar SECT: a Uniswap abre com o mesmo par e valor prontos.",
+      step1: "Escolha Comprar ou Vender e informe o valor. O preço vem ao vivo da pool SECT/USDT.", step2: "Toque em Comprar SECT e confirme na sua carteira. Na primeira vez a carteira também pede para aprovar exatamente esse valor de USDT.",
       step3: "Confirme na sua carteira na Ethereum. Sempre confira o endereço do contrato:", walletNote: "Conecte sua carteira para ver seus SECT e USDT na Ethereum.",
       risk: "Dados ao vivo da pool SECT/USDT da Uniswap V3 na Ethereum e da CoinGecko. A Sectora nunca guarda seus fundos.", total: "24h", lock: "Bloqueio de liquidez", audit: "Auditoria", whitepaper: "Whitepaper" },
     zh: { spot: "现货 · Uniswap V3", chg: "24小时涨跌", high: "24h最高", low: "24h最低", vol: "24小时成交额", liq: "流动性", mcap: "市值",
       trades: "最新成交", onchain: "链上", price: "价格", amount: "数量", time: "时间", buy: "买入", sell: "卖出", pay: "支付", receive: "获得",
       avbl: "可用", connect: "连接钱包", rate: "价格", impact: "价格影响", minRecv: "最少获得", slip: "最大滑点", poolFee: "池手续费", route: "路由",
-      buyBtn: "买入 SECT", sellBtn: "卖出 SECT", goNote: "打开 Uniswap，交易对和数量已填好。在你自己的钱包中确认兑换。",
+      buyBtn: "买入 SECT", sellBtn: "卖出 SECT", goNote: "在你自己的钱包中确认兑换。交易通过 Ethereum 上官方的 Uniswap V3 路由执行；Sectora 从不托管你的资金。",
       noLiq: "该数量的流动性不足。", quoting: "正在获取最佳价格…", info: "代币", how: "如何购买", wallet: "你的钱包",
       contract: "合约", pool: "资金池", network: "网络", locked: "锁定至 2035 · Team Finance", supply: "供应量", tax: "买 / 卖税", verify: "验证",
       copy: "复制", copied: "已复制", buys: "买入", sells: "卖出", value: "价值", noTrades: "过去 24 小时没有成交。", chart: "图表", liquidityLbl: "流动性",
-      step1: "选择买入或卖出并输入数量。价格实时来自 SECT/USDT 资金池。", step2: "点击买入 SECT：Uniswap 会打开，交易对和数量已填好。",
+      step1: "选择买入或卖出并输入数量。价格实时来自 SECT/USDT 资金池。", step2: "点击买入 SECT 并在钱包中确认。首次交易时钱包还会请求授权该数量的 USDT。",
       step3: "在 Ethereum 钱包中确认。请务必核对合约地址：", walletNote: "连接钱包查看你在 Ethereum 上的 SECT 和 USDT。",
       risk: "数据实时来自 Ethereum 上的 SECT/USDT Uniswap V3 资金池和 CoinGecko。Sectora 从不托管你的资金。", total: "24h", lock: "流动性锁定", audit: "审计", whitepaper: "白皮书" }
   };
+  var SWAP_TXT = {
+    en: { confirmTitle: "Confirm swap", confirmBtn: "Confirm swap", approveTok: "Approve {t} (only this amount)", resetTok: "Reset the old {t} approval", swapStep: "Swap on Uniswap V3",
+      confirmWallet: "Confirm in your wallet…", switching: "Switching your wallet to Ethereum…", waitTx: "Waiting for confirmation on Ethereum…", success: "Swap completed",
+      viewTx: "View on Etherscan", insufficient: "Not enough {t} in your wallet on Ethereum.", needEth: "You need a little ETH on Ethereum to pay the network fee.",
+      failed: "The swap could not be completed", simFail: "This swap would fail right now. Try a smaller amount or try again in a moment.", cancelled: "Cancelled in the wallet.",
+      netFee: "Network fee", netFeeV: "Paid in ETH · set by your wallet", altUni: "Open in Uniswap", router: "Uniswap V3 router", done: "Done", youGot: "You received" },
+    es: { confirmTitle: "Confirmar intercambio", confirmBtn: "Confirmar intercambio", approveTok: "Aprobar {t} (solo este monto)", resetTok: "Reiniciar la aprobación anterior de {t}", swapStep: "Intercambio en Uniswap V3",
+      confirmWallet: "Confirma en tu wallet…", switching: "Cambiando tu wallet a Ethereum…", waitTx: "Esperando confirmación en Ethereum…", success: "Intercambio completado",
+      viewTx: "Ver en Etherscan", insufficient: "No tienes suficientes {t} en tu wallet en Ethereum.", needEth: "Necesitas un poco de ETH en Ethereum para pagar la comisión de red.",
+      failed: "No se pudo completar el intercambio", simFail: "Este intercambio fallaría ahora mismo. Prueba con un monto menor o inténtalo de nuevo en un momento.", cancelled: "Cancelado en la wallet.",
+      netFee: "Comisión de red", netFeeV: "Se paga en ETH · la fija tu wallet", altUni: "Abrir en Uniswap", router: "Router de Uniswap V3", done: "Listo", youGot: "Recibiste" },
+    pt: { confirmTitle: "Confirmar troca", confirmBtn: "Confirmar troca", approveTok: "Aprovar {t} (só este valor)", resetTok: "Zerar a aprovação antiga de {t}", swapStep: "Troca na Uniswap V3",
+      confirmWallet: "Confirme na sua carteira…", switching: "Mudando sua carteira para a Ethereum…", waitTx: "Aguardando confirmação na Ethereum…", success: "Troca concluída",
+      viewTx: "Ver no Etherscan", insufficient: "Você não tem {t} suficiente na carteira na Ethereum.", needEth: "Você precisa de um pouco de ETH na Ethereum para a taxa de rede.",
+      failed: "Não foi possível concluir a troca", simFail: "Esta troca falharia agora. Tente um valor menor ou tente de novo em instantes.", cancelled: "Cancelado na carteira.",
+      netFee: "Taxa de rede", netFeeV: "Paga em ETH · definida pela carteira", altUni: "Abrir na Uniswap", router: "Roteador da Uniswap V3", done: "Pronto", youGot: "Você recebeu" },
+    zh: { confirmTitle: "确认兑换", confirmBtn: "确认兑换", approveTok: "授权 {t}（仅此数量）", resetTok: "重置之前的 {t} 授权", swapStep: "在 Uniswap V3 兑换",
+      confirmWallet: "请在钱包中确认…", switching: "正在把钱包切换到 Ethereum…", waitTx: "等待 Ethereum 确认…", success: "兑换完成",
+      viewTx: "在 Etherscan 查看", insufficient: "你在 Ethereum 上的 {t} 余额不足。", needEth: "你需要少量 Ethereum 上的 ETH 支付网络费。",
+      failed: "兑换未能完成", simFail: "此兑换目前会失败。请减少数量或稍后再试。", cancelled: "已在钱包中取消。",
+      netFee: "网络费", netFeeV: "以 ETH 支付 · 由钱包设定", altUni: "在 Uniswap 打开", router: "Uniswap V3 路由", done: "完成", youGot: "你获得" }
+  };
+  Object.keys(SWAP_TXT).forEach(function (l) { Object.assign(TXT[l], SWAP_TXT[l]); });
   function L() { var l = (document.documentElement.getAttribute("lang") || "en").slice(0, 2); return TXT[l] ? l : "en"; }
   function t(k) { return (TXT[L()][k] != null ? TXT[L()][k] : TXT.en[k]) || k; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -107,10 +131,14 @@
       '<section class="hx-bottom"><div class="hx-tabs" id="hsTabs"></div><div class="hx-table" id="hsTable"></div></section>' +
     "</div>" +
     '<p class="hx-risk" id="hsRisk"></p>' +
+    '<div class="hp-modal" id="hsModal" hidden><div class="hp-modal-box"><button type="button" class="hp-x" id="hsModalX" aria-label="Close">&times;</button><div id="hsModalBody"></div></div></div>' +
     '<div class="hp-toast" id="hsToast" hidden></div>';
   var $ = function (id) { return document.getElementById(id); };
   R.classList.toggle("hx-chart-open", H.chartOpen);
-  function toast(msg) { var el = $("hsToast"); el.textContent = msg; el.className = "hp-toast"; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 2500); }
+  function toast(msg, bad) { var el = $("hsToast"); el.textContent = msg; el.className = "hp-toast" + (bad ? " is-bad" : ""); el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, bad ? 8000 : 3000); }
+  function modal(html) { $("hsModalBody").innerHTML = html || ""; $("hsModal").hidden = !html; }
+  $("hsModalX").addEventListener("click", function () { if (!H.busy) modal(""); });
+  $("hsModal").addEventListener("click", function (e) { if (e.target.id === "hsModal" && !H.busy) modal(""); });
 
   /* ---------- lectura de Ethereum (RPC publico, solo lectura) ---------- */
   var rpcI = 0;
@@ -309,8 +337,8 @@
       '<div class="hs-box is-ro"><div class="hs-box-h"><span>' + t("receive") + "</span></div>" +
         '<div class="hs-box-r"><b id="hsOut">—</b><span class="hs-tok">' + (buy ? LOGO : USDT_I) + outTok() + "</span></div></div>" +
       '<div class="hs-rows" id="hsRows"></div>' +
-      '<a class="hs-go ' + (buy ? "buy" : "sell") + '" id="hsGo" target="_blank" rel="noopener">' + (buy ? t("buyBtn") : t("sellBtn")) + "</a>" +
-      '<p class="hs-note">' + t("goNote") + "</p>";
+      '<button type="button" class="hs-go ' + (buy ? "buy" : "sell") + '" id="hsGo"></button>' +
+      '<p class="hs-note">' + t("goNote") + ' <a id="hsAlt" target="_blank" rel="noopener">' + t("altUni") + " ↗</a></p>";
     paintQuick(); paintQuote(); quoteSoon(0);
   }
   function paintQuick() {
@@ -328,7 +356,7 @@
   }
   function paintQuote() {
     var q = H.quote, a = num(($("hsAmt") || {}).value), ok = q && q.amt === a && q.side === H.side;
-    $("hsGo").href = uniUrl();
+    $("hsAlt").href = uniUrl(); paintGo();
     $("hsOut").textContent = ok ? fAmt(q.out) : a > 0 && !H.qerr ? "…" : "—";
     var spot = H.price, rows = [];
     rows.push([t("rate"), "1 SECT = " + fPx(ok ? q.exec : spot) + " USDT"]);
@@ -361,6 +389,7 @@
   }
   $("hsForm").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
+    if (b.id === "hsGo") return startSwap();
     if (b.dataset.side) { if (H.side !== b.dataset.side) { H.side = b.dataset.side; H.quote = null; renderForm(); } return; }
     if (b.dataset.connect) { if (window.SectoraWallet) window.SectoraWallet.connect(); return; }
     var inp = $("hsAmt");
@@ -369,13 +398,138 @@
   });
   $("hsForm").addEventListener("input", function (e) { if (e.target.id === "hsAmt") { e.target.value = e.target.value.replace(/,/g, ".").replace(/[^0-9.]/g, ""); paintQuote(); quoteSoon(); } });
 
+  /* ---------- intercambio real dentro del DEX ----------
+     Se ejecuta con el router oficial SwapRouter02 de Uniswap V3 en Ethereum (exactInputSingle dentro de multicall con
+     plazo de 20 min). La wallet aprueba solo el monto exacto. Antes de enviar se cotiza de nuevo, se fija el minimo a
+     recibir (0.5 %) y se simula la operacion contra la red; si fallaria, no se envia. */
+  var IR = E ? new E.Interface(["function multicall(uint256 deadline, bytes[] data) payable returns (bytes[])",
+    "function exactInputSingle((address tokenIn,address tokenOut,uint24 fee,address recipient,uint256 amountIn,uint256 amountOutMinimum,uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)"]) : null;
+  function T(k, tok) { return t(k).replace("{t}", tok); }
+  function paintGo(label) {
+    var b = $("hsGo"); if (!b) return; var buy = H.side === "buy";
+    b.textContent = label || (H.busy ? H.busy : !H.user ? t("connect") : buy ? t("buyBtn") : t("sellBtn"));
+    b.className = "hs-go " + (!H.user && !label && !H.busy ? "wht" : buy ? "buy" : "sell"); b.disabled = !!H.busy;
+  }
+  function trimDec(str, dec) { str = String(str || "").replace(/,/g, ".").replace(/[^0-9.]/g, ""); var i = str.indexOf("."); if (i < 0) return str || "0"; var a = str.slice(0, i) || "0", f = str.slice(i + 1).replace(/\./g, "").slice(0, dec); return f ? a + "." + f : a; }
+  async function quoteRaw(tin, tout, amt) {
+    var data = "0xc6a5026a" + word(tin) + word(tout) + amt.toString(16).padStart(64, "0") + (100).toString(16).padStart(64, "0") + "0".padStart(64, "0");
+    var r = await rpc([["eth_call", [{ to: QUOTER, data: data }, "latest"]]]); return r[0] && r[0].length >= 66 ? big(r[0]) : null;
+  }
+  async function rpcCall(method, params) {
+    for (var k = 0; k < RPCS.length; k++) {
+      try { var r = await (await fetch(RPCS[(rpcI + k) % RPCS.length], { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params }) })).json();
+        if (r.error) return { error: r.error }; return { result: r.result }; } catch (e) {}
+    }
+    return { error: { message: "rpc" } };
+  }
+  function fmtRaw(v, dec) { return fAmt(Number(v) / Math.pow(10, dec)); }
+  function niceErr(e) { var m = (e && (e.shortMessage || (e.data && e.data.message) || e.message)) || String(e); if (/user rejected|denied|4001|cancel/i.test(m)) return t("cancelled"); return m.slice(0, 200); }
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  async function toMainnet(prov) {
+    var c = String(await prov.request({ method: "eth_chainId" })).toLowerCase(); if (c === "0x1") return;
+    await prov.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x1" }] });
+    c = String(await prov.request({ method: "eth_chainId" })).toLowerCase(); if (c !== "0x1") throw new Error("Ethereum");
+  }
+  async function waitTx(prov, hash) {
+    for (var i = 0; i < 120; i++) {
+      await sleep(i ? 4000 : 2500);
+      var rc = null; try { rc = await prov.request({ method: "eth_getTransactionReceipt", params: [hash] }); } catch (e) {}
+      if (!rc) { var x = await rpcCall("eth_getTransactionReceipt", [hash]); rc = x.result || null; }
+      if (rc) return rc;
+    }
+    return null;
+  }
+  async function sendTx(prov, user, to, data) { return prov.request({ method: "eth_sendTransaction", params: [{ from: user, to: to, data: data, value: "0x0" }] }); }
+  function approveData(amt) { return "0x095ea7b3" + word(ROUTER) + amt.toString(16).padStart(64, "0"); }
+  function allowanceData(user) { return "0xdd62ed3e" + word(user) + word(ROUTER); }
+  function prog(steps, cur, msg) {
+    var el = $("hsProg"); if (!el) return;
+    el.innerHTML = steps.map(function (st, i) { return '<li class="' + (i < cur ? "ok" : i === cur ? "on" : "") + '"><i>' + (i < cur ? "✓" : i + 1) + "</i><span>" + st + "</span></li>"; }).join("");
+    if (msg != null) $("hsMsg").textContent = msg;
+  }
+  async function startSwap() {
+    if (H.busy) return;
+    var W = window.SectoraWallet;
+    if (!H.user || !W || !W.provider) { if (W) W.connect(); return; }
+    if (!E || !IR) return;
+    var user = H.user, buy = H.side === "buy", tin = buy ? USDT : SECT, tout = buy ? SECT : USDT, din = buy ? 6 : 18, dout = buy ? 18 : 6, sin = inTok(), sout = outTok();
+    var amt; try { amt = E.parseUnits(trimDec($("hsAmt").value, din), din); } catch (e) { amt = 0n; }
+    if (!(amt > 0n)) { $("hsAmt").focus(); return; }
+    H.busy = t("quoting"); paintGo();
+    try {
+      var r = await rpc([["eth_call", [{ to: tin, data: balOf(user) }, "latest"]], ["eth_getBalance", [user, "latest"]], ["eth_call", [{ to: tin, data: allowanceData(user) }, "latest"]]]);
+      var bal = big(r[0]), eth = r[1] ? BigInt(r[1]) : 0n, allow = big(r[2]);
+      if (bal < amt) throw new Error(T("insufficient", sin));
+      if (eth === 0n) throw new Error(t("needEth"));
+      var q = await quoteRaw(tin, tout, amt); if (!q) throw new Error(t("noLiq"));
+      var outN = Number(q) / Math.pow(10, dout), inN = Number(amt) / Math.pow(10, din), exec = buy ? inN / outN : outN / inN;
+      var imp = isFinite(H.price) ? Math.max(0, (buy ? exec / H.price - 1 : 1 - exec / H.price) * 100) : 0;
+      var needReset = buy && allow > 0n && allow < amt, needApprove = allow < amt;
+      var steps = [].concat(needReset ? [T("resetTok", sin)] : [], needApprove ? [T("approveTok", sin)] : [], [t("swapStep")]);
+      H.busy = false; paintGo();
+      modal("<h3>" + t("confirmTitle") + "</h3>" +
+        '<div class="hs-cf"><div><span>' + t("pay") + "</span><b>" + fAmt(inN) + "</b><em>" + (buy ? USDT_I : LOGO) + sin + '</em></div><i class="hs-cf-arr">↓</i>' +
+        "<div><span>" + t("receive") + "</span><b>≈ " + fAmt(outN) + "</b><em>" + (buy ? LOGO : USDT_I) + sout + "</em></div></div>" +
+        '<div class="hs-rows hs-cf-rows"><div><span>' + t("rate") + "</span><b>1 SECT = " + fPx(exec) + " USDT</b></div>" +
+        "<div><span>" + t("impact") + '</span><b class="' + (imp >= 3 ? "dn" : imp >= 1 ? "hs-warn" : "") + '">' + (imp < 0.01 ? "<0.01%" : imp.toFixed(2) + "%") + "</b></div>" +
+        "<div><span>" + t("minRecv") + "</span><b>" + fAmt(outN * (1 - SLIP)) + " " + sout + "</b></div>" +
+        "<div><span>" + t("netFee") + "</span><b>" + t("netFeeV") + "</b></div>" +
+        "<div><span>" + t("route") + '</span><b><a href="https://etherscan.io/address/' + ROUTER + '" target="_blank" rel="noopener">' + t("router") + "</a></b></div></div>" +
+        '<ol class="hs-prog" id="hsProg"></ol><p class="hs-msg" id="hsMsg"></p>' +
+        '<button type="button" class="hs-go ' + (buy ? "buy" : "sell") + '" id="hsConfirm">' + t("confirmBtn") + "</button>");
+      prog(steps, -1, "");
+      $("hsConfirm").onclick = function () { runSwap({ user: user, buy: buy, tin: tin, tout: tout, amt: amt, dout: dout, sin: sin, sout: sout, needReset: needReset, needApprove: needApprove, steps: steps }); };
+    } catch (e) { H.busy = false; paintGo(); toast(niceErr(e), true); }
+  }
+  async function runSwap(o) {
+    var W = window.SectoraWallet, prov = W && W.provider; if (!prov || H.busy) return;
+    var btn = $("hsConfirm"), step = 0, set = function (label) { H.busy = label; if (btn) { btn.disabled = true; btn.textContent = label; } paintGo(); };
+    try {
+      set(t("switching")); prog(o.steps, step, t("switching"));
+      await toMainnet(prov);
+      if (o.needReset) {
+        set(t("confirmWallet")); prog(o.steps, step, t("confirmWallet"));
+        var h0 = await sendTx(prov, o.user, o.tin, approveData(0n)); set(t("waitTx")); prog(o.steps, step, t("waitTx"));
+        var r0 = await waitTx(prov, h0); if (!r0 || r0.status !== "0x1") throw new Error(t("failed")); step++;
+      }
+      if (o.needApprove) {
+        set(t("confirmWallet")); prog(o.steps, step, t("confirmWallet"));
+        var h1 = await sendTx(prov, o.user, o.tin, approveData(o.amt)); set(t("waitTx")); prog(o.steps, step, t("waitTx"));
+        var r1 = await waitTx(prov, h1); if (!r1 || r1.status !== "0x1") throw new Error(t("failed"));
+        for (var i = 0; i < 15; i++) { var a = await rpc([["eth_call", [{ to: o.tin, data: allowanceData(o.user) }, "latest"]]]); if (big(a[0]) >= o.amt) break; await sleep(2000); }
+        step++;
+      }
+      set(t("quoting")); prog(o.steps, step, t("quoting"));
+      var q = await quoteRaw(o.tin, o.tout, o.amt); if (!q) throw new Error(t("noLiq"));
+      var minOut = q * BigInt(Math.round((1 - SLIP) * 10000)) / 10000n, deadline = BigInt(Math.floor(Date.now() / 1000) + 1200);
+      var call = IR.encodeFunctionData("exactInputSingle", [{ tokenIn: o.tin, tokenOut: o.tout, fee: 100, recipient: o.user, amountIn: o.amt, amountOutMinimum: minOut, sqrtPriceLimitX96: 0n }]);
+      var data = IR.encodeFunctionData("multicall", [deadline, [call]]);
+      var sim = await rpcCall("eth_call", [{ from: o.user, to: ROUTER, data: data, value: "0x0" }, "latest"]);
+      if (sim.error) throw new Error(t("simFail"));
+      set(t("confirmWallet")); prog(o.steps, step, t("confirmWallet"));
+      var h = await sendTx(prov, o.user, ROUTER, data); set(t("waitTx")); prog(o.steps, step, t("waitTx"));
+      var rc = await waitTx(prov, h); if (!rc || rc.status !== "0x1") throw new Error(t("failed"));
+      step++; prog(o.steps, step, "");
+      var got = Number(q) / Math.pow(10, o.dout);
+      $("hsModalBody").innerHTML = '<div class="hs-done"><i>✓</i><h3>' + t("success") + "</h3><p>" + t("youGot") + " ≈ " + fAmt(got) + " " + o.sout + "</p>" +
+        '<a href="https://etherscan.io/tx/' + h + '" target="_blank" rel="noopener">' + t("viewTx") + ' ↗</a><button type="button" class="hs-go wht" id="hsDone">' + t("done") + "</button></div>";
+      $("hsDone").onclick = function () { modal(""); };
+      $("hsAmt").value = ""; H.quote = null; paintQuote();
+      H.busy = false; paintGo(); loadBal(); tick();
+    } catch (e) {
+      H.busy = false; paintGo();
+      if (btn) { btn.disabled = false; btn.textContent = t("confirmBtn"); }
+      prog(o.steps, step, ""); var m = $("hsMsg"); if (m) { m.textContent = niceErr(e); m.className = "hs-msg dn"; }
+    }
+  }
+
   /* ---------- wallet del usuario (la misma que conecta la cabecera) ---------- */
   async function loadBal() {
     if (!H.user) { paintQuick(); paintWallet(); return; }
     var u = H.user;
     try { var r = await rpc([["eth_call", [{ to: USDT, data: balOf(u) }, "latest"]], ["eth_call", [{ to: SECT, data: balOf(u) }, "latest"]]]);
       if (u !== H.user) return; H.bal = { usdt: r[0] ? Number(big(r[0])) / 1e6 : NaN, sect: r[1] ? Number(big(r[1])) / 1e18 : NaN }; } catch (e) {}
-    paintQuick(); paintWallet();
+    paintQuick(); paintWallet(); paintGo();
   }
   function paintWallet() {
     var el = $("hsWallet");
