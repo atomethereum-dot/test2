@@ -3,6 +3,8 @@
    Toda la portada cabe en la pantalla: dex-hero.js ajusta --k y la altura de la terminal en cualquier tamano.
    Solo se muestra al entrar sin #hash, una vez por sesion. */
 @font-face{font-family:"SxH Plex";src:url(fonts/IBMPlexSans.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:"SxH Mono";src:url(fonts/IBMPlexMono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"SxH Mono";src:url(fonts/IBMPlexMono-500.woff2) format("woff2");font-weight:500;font-display:swap}
 .sxh{display:none}
 html.sxh-on,html.sxh-on body{overflow:hidden}
 html.sxh-on .sxh{display:block}
@@ -183,6 +185,78 @@ html.sxh-on .sxh{display:block}
 .sxh-r.m i.ai{left:50%;right:auto;background:rgba(246,70,93,.13)}
 .sxh-bkh.m{grid-template-columns:1fr 1fr 1fr 1fr}
 .sxh-bkh.m span:nth-child(3){text-align:left;padding-left:8px}
+
+/* ================= esencia de sectoraorg.com en la portada =================
+   La misma identidad que la pagina principal: rejilla viva de 54 px con celdas azules, cruces de registro,
+   IBM Plex Mono en mayusculas para menu y etiquetas, titular fino (200 + 400), botones rectos y la banda azul. */
+.sxh{background:#000;--blue:#1569ff;--deep:#0d4fd8;--ink2:#c6ccd8;--ink3:#7c8496;--hair:rgba(255,255,255,.1)}
+.sxh-cells{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.sxh-vig{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(118% 88% at 50% 40%,transparent 46%,rgba(0,0,0,.72) 100%)}
+.sxh-fx{z-index:0}
+.sxh-beam{opacity:.55}.sxh-src{opacity:.8}
+.sxh-marks{position:absolute;inset:clamp(10px,1.6vw,22px);z-index:4;pointer-events:none}
+.sxh-marks i{position:absolute;width:10px;height:10px;opacity:.55}
+.sxh-marks i:before,.sxh-marks i:after{content:"";position:absolute;background:#7c8496}
+.sxh-marks i:before{left:50%;top:0;bottom:0;width:1px;transform:translateX(-.5px)}
+.sxh-marks i:after{top:50%;left:0;right:0;height:1px;transform:translateY(-.5px)}
+.sxh-marks i:nth-child(1){left:0;top:0}.sxh-marks i:nth-child(2){right:0;top:0}.sxh-marks i:nth-child(3){left:0;bottom:0}.sxh-marks i:nth-child(4){right:0;bottom:0}
+/* menu */
+.sxh-lg{font-weight:500;letter-spacing:-.005em}
+.sxh-lg svg{border-radius:2.5px}
+.sxh-lg .ring{transform-origin:50% 50%;transition:transform .5s cubic-bezier(.22,.72,.24,1)}
+.sxh-lg:hover .ring{transform:rotate(90deg) scale(1.04)}
+.sxh-lg em{font-family:"SxH Mono","IBM Plex Mono",monospace;font-weight:500;font-size:10.5px;letter-spacing:.14em;border-radius:2px;color:#fff;border-color:rgba(255,255,255,.22);background:transparent}
+.sxh-nl{gap:calc(var(--k) * 30px)}
+.sxh-nl a,.sxh-nl button{height:auto;padding:6px 0;border:0;border-radius:0;background:none;font-family:"SxH Mono","IBM Plex Mono",monospace;font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.sxh-nl a:hover,.sxh-nl button:hover{color:#fff}
+/* botones rectos como en la pagina principal (con su luz de neon) */
+.sxh-b{position:relative;overflow:visible;border-radius:0;gap:11px;padding:0 calc(var(--k) * 26px);font-family:"SxH Mono","IBM Plex Mono",monospace;font-weight:500;font-size:calc(var(--k) * 12px);letter-spacing:.14em;text-transform:uppercase;border:1px solid transparent}
+.sxh-b span{position:relative;z-index:1}
+.sxh-b .arrow{transition:transform .38s cubic-bezier(.22,.72,.24,1)}
+.sxh-b:hover .arrow{transform:translateX(5px)}
+.sxh-b:before{content:"";position:absolute;inset:0;transform:scaleY(0);transform-origin:50% 100%;transition:transform .42s cubic-bezier(.22,.72,.24,1)}
+.sxh-b:hover:before{transform:scaleY(1)}
+.sxh-b1{background:var(--blue);color:#fff;box-shadow:0 10px 40px rgba(21,105,255,.28)}
+.sxh-b1:hover{background:var(--blue)}
+.sxh-b1:before{background:var(--deep)}
+.sxh-b2{background:transparent;color:#fff;border-color:var(--hair)}
+.sxh-b2:hover{border-color:var(--ink3)}
+.sxh-b2:before{background:rgba(255,255,255,.07)}
+.sxh-b2 .arrow{font-size:1.05em}
+.sxh-bs{height:calc(var(--k) * 40px);padding:0 calc(var(--k) * 17px);font-size:calc(var(--k) * 11px)}
+.sxh-bs:hover:before{background:var(--blue)}
+.sxh-bs:hover{border-color:var(--blue)}
+/* texto */
+.sxh-eb{display:flex;align-items:center;gap:14px;margin:0;font-family:"SxH Mono","IBM Plex Mono",monospace;font-size:calc(var(--k) * 11px);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.sxh-eb i{display:block;width:28px;height:1px;background:var(--blue);flex:none}
+.sxh h1{margin-top:calc(var(--k) * clamp(14px,2.8vh,28px));font-weight:200;line-height:1.1;letter-spacing:-.024em;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;font-size:calc(var(--k) * clamp(40px,min(5.6vw,8.6vh),88px))}
+.sxh h1 .b{font-weight:400}
+.sxh-rule{width:calc(var(--k) * 120px);height:1px;background:var(--hair);margin:calc(var(--k) * clamp(14px,2.6vh,26px)) auto 0}
+.sxh-lead{margin-top:calc(var(--k) * clamp(12px,2.2vh,22px));line-height:1.7;color:var(--ink2);font-size:calc(var(--k) * clamp(15px,min(1.2vw,2.2vh),17px))}
+/* terminal y tarjetas con filo recto */
+.sxh-crop{border-radius:4px 4px 0 0}
+.sxh-win{border-radius:3px 3px 0 0}
+.sxh-term:before,.sxh-term:after{top:-7px;width:14px;height:14px;border:0;background:linear-gradient(var(--blue),var(--blue)) 6px 0/1px 14px no-repeat,linear-gradient(var(--blue),var(--blue)) 0 6px/14px 1px no-repeat}
+.sxh-term:before{left:-7px}.sxh-term:after{right:-7px}
+.sxh-fl{border-radius:2px}
+.sxh-fl>div{font-family:"SxH Mono","IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.sxh-fl b{font-family:"SxH Plex","IBM Plex Sans",sans-serif;letter-spacing:-.01em;text-transform:none}
+/* banda azul al pie, como la de la pagina principal */
+.sxh-co{background:var(--blue);border-top:0;padding:calc(var(--k) * clamp(12px,2vh,18px)) var(--px)}
+.sxh-cr{gap:8px 26px;font-family:"SxH Mono","IBM Plex Mono",monospace;font-size:calc(var(--k) * 10.5px);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.sxh-cr b{color:#fff;font-weight:500}
+.sxh-nc{font-family:"SxH Mono","IBM Plex Mono",monospace;font-size:calc(var(--k) * 10.5px);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.sxh-nc i{width:6px;height:6px;border-radius:50%;background:#7dffb6;box-shadow:0 0 8px #7dffb6;flex:none}
+@media (max-width:699px){
+  .sxh h1{font-size:calc(var(--k) * clamp(28px,min((100vw - 36px) / 9.4,6.6vh),48px))}
+  .sxh-eb{font-size:calc(var(--k) * 9.5px);letter-spacing:.12em;gap:10px}.sxh-eb i{width:18px}
+  .sxh-cta .sxh-b{height:calc(var(--k) * clamp(44px,6.4vh,50px))}
+  .sxh-co{padding:calc(var(--k) * 11px) 16px}
+  .sxh-cr{gap:4px 14px;font-size:calc(var(--k) * 9.5px);letter-spacing:.12em;line-height:1.6}
+  .sxh-ebx{display:none}
+  .sxh-cr span:first-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){.sxh-b:before{transition:none}}
 
 /* ================= secciones debajo de la portada (misma estetica) ================= */
 .sxs{position:relative;z-index:1;padding:clamp(64px,9vw,128px) var(--px);border-top:1px solid rgba(255,255,255,.06);overflow:hidden}

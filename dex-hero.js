@@ -40,8 +40,10 @@
       if (!s) { s = document.createElementNS(SV, "svg"); s.setAttribute("class", "sxh-nv"); s.setAttribute("aria-hidden", "true");
         var p = document.createElementNS(SV, "path"); p.setAttribute("pathLength", "100"); s.appendChild(p);
         s.style.setProperty("--d", (-i * .73).toFixed(2) + "s"); b.appendChild(s); }
-      var r = (h - 1) / 2, x0 = .5, y0 = .5, x1 = w - .5, y1 = h - .5;
-      var d = "M" + (x0 + r) + "," + y0 + "H" + (x1 - r) + "A" + r + "," + r + " 0 0 1 " + (x1 - r) + "," + y1 + "H" + (x0 + r) + "A" + r + "," + r + " 0 0 1 " + (x0 + r) + "," + y0 + "Z";
+      // contorno a la medida del boton: recto o redondeado segun su borde
+      var rr = parseFloat(getComputedStyle(b).borderTopLeftRadius) || 0, r = Math.min(rr, (h - 1) / 2), x0 = .5, y0 = .5, x1 = w - .5, y1 = h - .5, d;
+      if (r < .5) d = "M" + x0 + "," + y0 + "H" + x1 + "V" + y1 + "H" + x0 + "Z";
+      else d = "M" + (x0 + r) + "," + y0 + "H" + (x1 - r) + "A" + r + "," + r + " 0 0 1 " + x1 + "," + (y0 + r) + "V" + (y1 - r) + "A" + r + "," + r + " 0 0 1 " + (x1 - r) + "," + y1 + "H" + (x0 + r) + "A" + r + "," + r + " 0 0 1 " + x0 + "," + (y1 - r) + "V" + (y0 + r) + "A" + r + "," + r + " 0 0 1 " + (x0 + r) + "," + y0 + "Z";
       var cs = getComputedStyle(b); s.style.left = -parseFloat(cs.borderLeftWidth || 0) + "px"; s.style.top = -parseFloat(cs.borderTopWidth || 0) + "px";
       s.setAttribute("viewBox", "0 0 " + w + " " + h); s.style.width = w + "px"; s.style.height = h + "px";
       s.querySelectorAll("path").forEach(function (p) { p.setAttribute("d", d); });
@@ -73,7 +75,7 @@
       }
       if (!ok && !pass) root.classList.add("nt");
     }
-    sharp(); neon();
+    sharp(); neon(); cellsFit();
     if (!root.classList.contains("nt")) {
       var th = term.clientHeight, tr = term.getBoundingClientRect();
       win.style.height = Math.max(mob ? 330 : 470, th + 30) + "px";
@@ -249,6 +251,51 @@
     }).catch(function () {});
   }
 
+  /* ---- rejilla viva de sectoraorg.com: celdas de 54 px que se encienden en azul ----
+     El mismo motivo que la portada de la pagina principal (recorridos, destellos y un barrido diagonal),
+     algo mas tenue para no competir con la terminal. Solo se mueve mientras la portada esta a la vista. */
+  var cel = $(".sxh-cells"), cg = cel && cel.getContext("2d"), CELL = 54, C2 = 0, R2 = 0, heat = null, tint = null, CW = 0, CH = 0, cdpr = 1, walkers = [], lastC = 0, nextPop = 0, sweepAt = 0, t0c = 0;
+  function crnd(c, r) { var x = Math.sin(c * 127.1 + r * 311.7) * 43758.5453; return x - Math.floor(x); }
+  function cellsFit() {
+    if (!cg) return; var inn = $(".sxh-in"); CW = inn.clientWidth; CH = inn.clientHeight; if (CW < 1 || CH < 1) return;
+    cdpr = Math.min(window.devicePixelRatio || 1, innerWidth < 900 ? 1.5 : 2); cel.width = Math.round(CW * cdpr); cel.height = Math.round(CH * cdpr);
+    C2 = Math.ceil(CW / CELL); R2 = Math.ceil(CH / CELL); heat = new Float32Array(C2 * R2); tint = [];
+    for (var i = 0; i < C2 * R2; i++) { var g = crnd(i % C2, (i / C2) | 0); tint[i] = "rgba(" + ((12 + 62 * g) | 0) + "," + ((74 + 96 * g) | 0) + "," + ((198 + 57 * g) | 0) + ","; }
+    walkers = []; for (var k = 0; k < (CW < 700 ? 3 : 6); k++) walkers.push({ c: (Math.random() * C2) | 0, r: (Math.random() * R2) | 0, dc: Math.random() < .5 ? 1 : -1, dr: 0, next: 0 });
+    t0c = performance.now(); sweepAt = t0c + 2600; cellsDraw();
+  }
+  function cellsStep(t) {
+    var e = t - t0c;
+    if (e < 1150) { var p = e / 1150, fr = p * (C2 + R2 + 6); for (var r = 0; r < R2; r++) for (var k = -2; k <= 2; k++) { var c = Math.round(fr - r) + k; if (c >= 0 && c < C2) { var v = (1 - Math.abs(k) / 2.7) * (1 - p * .3), i = r * C2 + c; if (heat[i] < v) heat[i] = v; } } }
+    walkers.forEach(function (w) {
+      if (t < w.next) return; w.next = t + 105 + Math.random() * 130;
+      if (Math.random() < .3) { if (w.dc) { w.dr = Math.random() < .5 ? 1 : -1; w.dc = 0; } else { w.dc = Math.random() < .5 ? 1 : -1; w.dr = 0; } }
+      w.c += w.dc; w.r += w.dr; if (w.c < 0) { w.c = 0; w.dc = 1; } if (w.c >= C2) { w.c = C2 - 1; w.dc = -1; } if (w.r < 0) { w.r = 0; w.dr = 1; } if (w.r >= R2) { w.r = R2 - 1; w.dr = -1; }
+      heat[w.r * C2 + w.c] = .5;
+    });
+    if (t >= nextPop) { nextPop = t + 120 + Math.random() * 140; for (var n = 0; n < 2; n++) { var j = ((Math.random() * C2) | 0) + ((Math.random() * R2) | 0) * C2, vv = .5 + Math.random() * .4; if (heat[j] < vv) heat[j] = vv; } }
+    var ph = t - sweepAt;
+    if (ph >= 0) { if (ph > 1900) sweepAt = t + 6500; else { var f2 = ph / 1900 * (C2 + R2); for (var r2 = 0; r2 < R2; r2++) for (var k2 = -1; k2 <= 1; k2++) { var c2 = Math.round(f2 - r2) + k2; if (c2 >= 0 && c2 < C2) { var v2 = .34 * (1 - Math.abs(k2) / 1.6), i2 = r2 * C2 + c2; if (heat[i2] < v2) heat[i2] = v2; } } } }
+  }
+  function cellsDraw() {
+    if (!heat) return; cg.setTransform(1, 0, 0, 1, 0, 0); cg.clearRect(0, 0, cel.width, cel.height);
+    for (var i = 0; i < heat.length; i++) {
+      var hh = heat[i]; if (hh < .01) continue; var c = i % C2, r = (i / C2) | 0;
+      var x = Math.round(c * CELL * cdpr), y = Math.round(r * CELL * cdpr), x2 = Math.round((c + 1) * CELL * cdpr), y2 = Math.round((r + 1) * CELL * cdpr);
+      cg.fillStyle = tint[i] + (hh * .5).toFixed(3) + ")"; cg.fillRect(x, y, x2 - x, y2 - y);
+    }
+    cg.fillStyle = "rgba(255,255,255,.034)";
+    for (var cc = 0; cc <= C2; cc++) cg.fillRect(Math.round(cc * CELL * cdpr), 0, 1, cel.height);
+    for (var rr = 0; rr <= R2; rr++) cg.fillRect(0, Math.round(rr * CELL * cdpr), cel.width, 1);
+  }
+  function cellsLoop(t) {
+    if (!alive) return; requestAnimationFrame(cellsLoop);
+    if (!heat || document.hidden || root.scrollTop > CH) return;
+    if (t - lastC < 33) return; var dt = Math.min(.1, (t - lastC) / 1000); lastC = t;
+    var dec = Math.exp(-dt * 1.6); for (var i = 0; i < heat.length; i++) heat[i] *= dec;
+    cellsStep(t); cellsDraw();
+  }
+
   /* ---- videos de las secciones: el mismo comportamiento que los films de sectoraorg.com ----
      La portada (img.sxv-cv) es el fotograma de 3 s y el video arranca ahi, sin salto. Solo se pide cuando su seccion
      esta cerca; arranca solo en cuanto aparece en pantalla (mudo si aun no se ha tocado la pagina) y
@@ -345,6 +392,7 @@
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { if (!alive) return; fit(); chart(); });
   fit();
   candles(); snapBook(); stream(); countdown(); clock(); films(); setTimeout(markets, 1500);
+  if (cg) { if (still) { cellsFit(); for (var q = 0; q < 40; q++) { var j = ((Math.random() * C2) | 0) + ((Math.random() * R2) | 0) * C2; if (heat) heat[j] = .25 + Math.random() * .35; } cellsDraw(); } else requestAnimationFrame(cellsLoop); }
   setTimeout(function () { if (alive && Date.now() - lastCtx > 4000) snapCtx(); }, 4000);
   timers.push(setInterval(tick, still ? 3000 : 1000), setInterval(backup, 5000));
   tick();

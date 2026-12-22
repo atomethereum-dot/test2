@@ -52,7 +52,7 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
 <link rel="stylesheet" href="styles.css?v=20260810x" />
 <link rel="stylesheet" href="dex.css?v=20261013p" />
 <link rel="stylesheet" href="dex-perps.css?v=20261222j" />
-<link rel="stylesheet" href="dex-hero.css?v=20261222n" />
+<link rel="stylesheet" href="dex-hero.css?v=20261222o" />
 <script src="/analytics.js" defer></script>
 </head>
 <body>
@@ -61,18 +61,21 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
      Misma tipografia que Trade y Perpetuals (IBM Plex Sans). Cabe entera en cualquier pantalla. El boton de operar la cierra y muestra el DEX. -->
 <div class="sxh" id="sxHero" role="dialog" aria-label="Sectora DEX">
   <div class="sxh-in">
-    <div class="sxh-fx" aria-hidden="true"><i class="sxh-beam"></i><i class="sxh-rays"></i><i class="sxh-src"></i><i class="sxh-floor"></i><i class="sxh-glow"></i></div>
+    <canvas class="sxh-cells" aria-hidden="true"></canvas><div class="sxh-vig" aria-hidden="true"></div>
+    <div class="sxh-fx" aria-hidden="true"><i class="sxh-beam"></i><i class="sxh-src"></i><i class="sxh-glow"></i></div>
+    <div class="sxh-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <nav class="sxh-nav">
-      <a class="sxh-lg" href="https://sectoraorg.com/" aria-label="Sectora"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="sxhLg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8bff"/><stop offset="1" stop-color="#1569ff"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#sxhLg)"/><circle cx="50" cy="50" r="25" fill="none" stroke="#fff" stroke-width="8"/></svg>Sectora<em>DEX</em></a>
+      <a class="sxh-lg" href="https://sectoraorg.com/" aria-label="Sectora"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="9" fill="#1569ff"/><circle class="ring" cx="50" cy="50" r="27.2" fill="none" stroke="#fff" stroke-width="6.1"/></svg>Sectora<em>DEX</em></a>
       <div class="sxh-nl"><button type="button" data-sxh="trade">Trade</button><button type="button" data-sxh="perps">Perpetuals</button><a href="https://sectoraorg.com/docs#s02">Legal</a><a href="https://sectoraorg.com/docs">Docs</a></div>
-      <button class="sxh-b sxh-b1 sxh-bs sxh-neon" type="button" data-sxh="trade">Launch DEX</button>
+      <button class="sxh-b sxh-b2 sxh-bs sxh-neon" type="button" data-sxh="trade"><span>Launch DEX</span></button>
     </nav>
     <div class="sxh-main">
       <div class="sxh-tx">
-        <span class="sxh-chip"><b><i></i>Live</b>Perpetuals and SECT spot on mainnet</span>
-        <h1>The pro terminal<br>for on-chain markets.</h1>
+        <p class="sxh-eb"><i></i>Official exchange · Sectora Foundation<span class="sxh-ebx">, Illinois US</span></p>
+        <h1>The pro terminal<br><span class="b">for on-chain markets.</span></h1>
+        <div class="sxh-rule"></div>
         <p class="sxh-lead">Live order books, TradingView charts and up to 40x leverage. Signed by your wallet, every time.</p>
-        <div class="sxh-cta"><button class="sxh-b sxh-b1 sxh-neon" type="button" data-sxh="trade">Go to DEX and trade<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><a class="sxh-b sxh-b2 sxh-neon" href="https://sectoraorg.com/docs#s02"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Legal documents</a></div>
+        <div class="sxh-cta"><button class="sxh-b sxh-b1 sxh-neon" type="button" data-sxh="trade"><span>Go to DEX and trade</span><span class="arrow">→</span></button><a class="sxh-b sxh-b2 sxh-neon" href="https://sectoraorg.com/docs#s02"><span>Legal documents</span><span class="arrow">↗</span></a></div>
       </div>
       <div class="sxh-term" aria-hidden="true">
         <div class="sxh-fl sxh-flL"><div>BTC-USDC · Mark<b><span data-k="mark">—</span><small data-k="chg"></small></b></div><canvas data-k="spark"></canvas></div>
@@ -97,7 +100,7 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
         </div></div>
       </div>
     </div>
-    <div class="sxh-co"><div class="sxh-cr"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/></svg><b>Sectora Foundation IL</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2M14 10h4M14 13h3"/></svg>Illinois Reg. No. <b>18523639</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>EIN <b>32-0868576</b></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Chicago, Illinois, USA</b></span></div><span class="sxh-nc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Non-custodial · Your keys, your funds</span></div>
+    <div class="sxh-co"><div class="sxh-cr"><span><b>Sectora</b> // DEX</span><span>Sectora Foundation IL</span><span>Illinois Reg. No. 18523639</span><span>EIN 32-0868576</span><span>Chicago, Illinois, USA</span></div><span class="sxh-nc"><i></i>Live on mainnet · Non-custodial</span></div>
   </div>
 
   <!-- Seccion 1: comisiones del DEX, reparto 80 / 20 y recompra de $SECT desde el 15 de abril de 2027 (datos de sectoraorg.com/docs §14) -->
@@ -164,7 +167,7 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
       <div class="sxs-ft6" style="grid-template-columns:1fr">
         <div class="sxs-glass sxs-card" style="display:flex;gap:18px;align-items:flex-start"><span class="sxs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span><div><h3>Any wallet, four languages</h3><p>Works with any browser wallet, plus MetaMask and Trust Wallet on mobile. In English, Español, Português and 中文.</p></div></div>
       </div>
-      <div class="sxs-cta"><button class="sxh-b sxh-b1 sxh-neon" type="button" data-sxh="perps">Trade perpetuals<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="sxh-b sxh-b2 sxh-neon" type="button" data-sxh="trade">Buy $SECT</button></div>
+      <div class="sxs-cta"><button class="sxh-b sxh-b1 sxh-neon" type="button" data-sxh="perps"><span>Trade perpetuals</span><span class="arrow">→</span></button><button class="sxh-b sxh-b2 sxh-neon" type="button" data-sxh="trade"><span>Buy $SECT</span><span class="arrow">→</span></button></div>
       <p class="sxs-note">Leverage trading carries a high risk of loss. Sectora never holds your funds.</p>
     </div>
   </section>
@@ -218,7 +221,7 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
     <div class="sxf-word" aria-hidden="true">SECTORA</div>
   </footer>
 </div>
-<script src="dex-hero.js?v=20261222n" async></script>
+<script src="dex-hero.js?v=20261222o" async></script>
 
 <div class="dx">
   <div class="dx-glow" aria-hidden="true"></div>
