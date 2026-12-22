@@ -29,7 +29,15 @@ jobs:
           [ -f sect-price-30d.json ] && git add sect-price-30d.json
           if git diff --cached --quiet; then
             echo "No price change, nothing to commit."
-          else
-            git commit -m "Update DEX live price snapshot [skip ci]"
-            git push
+            exit 0
           fi
+          git commit -m "Update DEX live price snapshot [skip ci]"
+          # Otros bots (nodos) y los despliegues suben a esta misma rama. Si el push choca porque alguien subio
+          # algo entre el checkout y el push, se trae lo nuevo, se reaplica la instantanea encima y se reintenta.
+          for i in 1 2 3 4 5 6; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then echo "Snapshot pushed (attempt $i)."; exit 0; fi
+            sleep $((i * 4))
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || { git rebase --abort || true; git reset --hard "origin/${GITHUB_REF_NAME}"; python3 scripts/fetch_dex_prices.py; git add dex-prices.json; [ -f sect-price-30d.json ] && git add sect-price-30d.json; git diff --cached --quiet && exit 0; git commit -m "Update DEX live price snapshot [skip ci]"; }
+          done
+          echo "::error::Could not push the price snapshot after 6 attempts."
+          exit 1
