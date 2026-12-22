@@ -416,6 +416,85 @@
     ["click", "touchend", "keydown"].forEach(function (t) { root.addEventListener(t, gesto, { capture: true, passive: true }); });
   }
 
+  /* ---- landing · mercados en vivo (tabla tipo exchange tier 1) ----
+     Una sola consulta trae todos los mercados (precio, precio de hace 24 h y volumen); se ordenan por volumen,
+     mayores subidas o mayores bajadas. Mini grafico de 24 h por mercado (velas de 1 h, en cache 10 min).
+     Solo se pide cuando la seccion esta cerca y se refresca cada 10 s mientras se ve. */
+  var mkBox = $("[data-mk]"), mkSec = document.getElementById("sxMk"), MK = [], mkTab = "vol", mkVis = false, mkLast = {}, mkSpark = {}, mkTimer = 0;
+  var ICONS = "aave ada algo atom avax bch bnb bsv btc comp crv dash doge dot etc eth fil icp link ltc neo paxg sand snx sol stx sushi trx uma uni xlm xmr xrp zec zen".split(" ");
+  function fpx(p) { if (!isFinite(p)) return "—"; if (p >= 10000) return p.toLocaleString("en-US", { maximumFractionDigits: 0 }); if (p >= 100) return p.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); if (p >= 1) return p.toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 4 }); return p.toLocaleString("en-US", { maximumSignificantDigits: 5 }); }
+  function fvol(v) { return "$" + (v >= 1e9 ? (v / 1e9).toFixed(2) + "B" : v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : (v / 1e3).toFixed(0) + "K"); }
+  function mkLoad() {
+    return post({ type: "metaAndAssetCtxs" }).then(function (r) {
+      if (!alive || !r || !r[0] || !r[1]) return; var u = r[0].universe || [], out = [];
+      for (var i = 0; i < u.length; i++) {
+        var x = u[i], c = r[1][i]; if (!x || !c || x.isDelisted || x.name === "HYPE") continue;
+        var mk = +c.markPx, pv = +c.prevDayPx; if (!mk || !pv) continue;
+        out.push({ n: x.name, lev: +x.maxLeverage || 0, px: mk, ch: (mk / pv - 1) * 100, vol: +c.dayNtlVlm || 0 });
+      }
+      if (!out.length) return; MK = out; put("nmk3", String(out.length + (u.some(function (q) { return q.name === "HYPE" && !q.isDelisted; }) ? 1 : 0))); mkRender();
+    }).catch(function () {});
+  }
+  function mkRows() {
+    var n = innerWidth < 700 ? 6 : 8, a = MK.slice();
+    if (mkTab === "vol") a.sort(function (p, q) { return q.vol - p.vol; });
+    else { a = a.filter(function (x) { return x.vol >= 1e6; }); a.sort(mkTab === "up" ? function (p, q) { return q.ch - p.ch; } : function (p, q) { return p.ch - q.ch; }); }
+    return a.slice(0, n);
+  }
+  function mkRender() {
+    if (!mkBox || !MK.length) return; var rows = mkRows(), key = rows.map(function (x) { return x.n; }).join(",");
+    if (mkBox.getAttribute("data-key") !== key) {
+      mkBox.setAttribute("data-key", key);
+      mkBox.innerHTML = rows.map(function (x, i) {
+        var ic = ICONS.indexOf(x.n.toLowerCase()) >= 0 ? '<img src="dex-icons/' + x.n.toLowerCase() + '.svg" alt="" loading="lazy">' : '<span class="lt">' + x.n.replace(/^k/, "").slice(0, 3) + "</span>";
+        return '<div class="sxl-tr" role="row" data-sxh="perps" data-c="' + x.n + '"><span class="r">' + (i + 1) + '</span><span class="sxl-mk">' + ic + "<span><b>" + x.n + "-USDC</b><small>Perp · " + x.lev + 'x</small></span></span><span class="px"></span><span class="ch"></span><span class="vo"></span><canvas aria-hidden="true"></canvas><button class="go" type="button" tabindex="-1">Trade</button></div>';
+      }).join("");
+      mkLast = {};
+    }
+    rows.forEach(function (x) {
+      var tr = mkBox.querySelector('[data-c="' + x.n + '"]'); if (!tr) return;
+      var pe = tr.querySelector(".px"), ce = tr.querySelector(".ch"), ve = tr.querySelector(".vo"), old = mkLast[x.n];
+      pe.textContent = fpx(x.px); ce.textContent = (x.ch >= 0 ? "+" : "") + x.ch.toFixed(2) + "%"; ce.className = "ch " + (x.ch >= 0 ? "up" : "dn"); ve.textContent = fvol(x.vol);
+      if (old != null && old !== x.px && !still) { pe.classList.remove("fu", "fd"); void pe.offsetWidth; pe.classList.add(x.px > old ? "fu" : "fd"); setTimeout(function () { pe.classList.remove("fu", "fd"); }, 650); }
+      mkLast[x.n] = x.px; mkDrawSpark(x.n, tr.querySelector("canvas"), x.ch);
+    });
+  }
+  function mkDrawSpark(n, c, ch) {
+    if (!c || !c.offsetWidth) return; var d = mkSpark[n];
+    if (!d || Date.now() - d.t > 6e5) {
+      if (d && d.busy) return; mkSpark[n] = { t: d ? d.t : 0, a: d ? d.a : null, busy: true };
+      var now = Date.now();
+      post({ type: "candleSnapshot", req: { coin: n, interval: "1h", startTime: now - 25 * 36e5, endTime: now } }).then(function (a) {
+        mkSpark[n] = { t: Date.now(), a: Array.isArray(a) ? a.map(function (k) { return +k.c; }) : null, busy: false };
+        var cc = mkBox && mkBox.querySelector('[data-c="' + n + '"] canvas'); if (cc) mkDrawSpark(n, cc, ch);
+      }).catch(function () { mkSpark[n] = { t: Date.now(), a: null, busy: false }; });
+      if (!d || !d.a) return;
+    }
+    var a = mkSpark[n].a; if (!a || a.length < 2) return;
+    var w = c.offsetWidth, h = c.offsetHeight, dp = Math.min(window.devicePixelRatio || 1, 3), mx = -Infinity, mn = Infinity;
+    if (c.width !== Math.round(w * dp)) { c.width = Math.round(w * dp); c.height = Math.round(h * dp); }
+    var k = c.getContext("2d"); k.setTransform(dp, 0, 0, dp, 0, 0); k.clearRect(0, 0, w, h);
+    a.forEach(function (v) { mx = Math.max(mx, v); mn = Math.min(mn, v); });
+    var col = ch >= 0 ? "14,203,129" : "246,70,93"; k.beginPath();
+    a.forEach(function (v, i) { var x = i / (a.length - 1) * w, y = 3 + (mx - v) / ((mx - mn) || 1) * (h - 6); if (i) k.lineTo(x, y); else k.moveTo(x, y); });
+    k.strokeStyle = "rgb(" + col + ")"; k.lineWidth = 1.5; k.lineJoin = "round"; k.stroke();
+    k.lineTo(w, h); k.lineTo(0, h); k.closePath(); var gr = k.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "rgba(" + col + ",.22)"); gr.addColorStop(1, "rgba(" + col + ",0)"); k.fillStyle = gr; k.fill();
+  }
+  function mkInit() {
+    if (!mkBox || !mkSec) return;
+    mkBox.innerHTML = new Array(innerWidth < 700 ? 6 : 8).join("<div class='sxl-sk'></div>") + "<div class='sxl-sk'></div>";
+    root.querySelectorAll("[data-mt]").forEach(function (b) {
+      b.addEventListener("click", function () { mkTab = b.getAttribute("data-mt"); root.querySelectorAll("[data-mt]").forEach(function (o) { o.classList.toggle("on", o === b); }); mkRender(); });
+    });
+    var first = true;
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      mkVis = es[es.length - 1].isIntersecting;
+      if (mkVis && first) { first = false; mkLoad(); }
+    }, { rootMargin: "60% 0px" }).observe(mkSec);
+    else mkLoad();
+    timers.push(setInterval(function () { if (alive && mkVis && !document.hidden && MK.length) mkLoad(); }, 10000));
+  }
+
   /* ---- footer: hora de Chicago, copiar correos, saltos a las secciones y volver arriba ---- */
   var ctEl = $('[data-k="ct"]');
   function clock() { if (!ctEl) return; try { ctEl.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "America/Chicago", hour12: false }); } catch (e) {} }
@@ -437,7 +516,7 @@
   var rz = 0; addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (alive) fit(); }, 120); });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { if (!alive) return; fit(); chart(); });
   fit();
-  candles(); snapBook(); stream(); countdown(); clock(); films(); setTimeout(markets, 1500);
+  candles(); snapBook(); stream(); countdown(); clock(); films(); mkInit(); setTimeout(markets, 1500);
   if (cg) { if (still) { cellsFit(); for (var q = 0; q < 40; q++) { var j = ((Math.random() * C2) | 0) + ((Math.random() * R2) | 0) * C2; if (heat) heat[j] = .25 + Math.random() * .35; } cellsDraw(); } else requestAnimationFrame(cellsLoop); }
   setTimeout(function () { if (alive && Date.now() - lastCtx > 4000) snapCtx(); }, 4000);
   timers.push(setInterval(tick, still ? 3000 : 1000), setInterval(backup, 5000));
