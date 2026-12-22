@@ -128,7 +128,7 @@
       if (C[C.length - 1].t === k.t) C[C.length - 1] = k; else if (k.t > C[C.length - 1].t) { C.push(k); if (C.length > 400) C.shift(); }
       stats(); chart(); spark();
     }
-    countdown();
+    countdown(); clock();
     var n = Date.now(), s = Math.floor((36e5 - n % 36e5) / 1000);
     put("cd", ("0" + Math.floor(s / 3600)).slice(-2) + ":" + ("0" + Math.floor(s / 60) % 60).slice(-2) + ":" + ("0" + s % 60).slice(-2));
   }
@@ -249,11 +249,23 @@
     }).catch(function () {});
   }
 
+  /* ---- footer: hora de Chicago, copiar correos, saltos a las secciones y volver arriba ---- */
+  var ctEl = $('[data-k="ct"]');
+  function clock() { if (!ctEl) return; try { ctEl.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "America/Chicago", hour12: false }); } catch (e) {} }
+  root.addEventListener("click", function (e) {
+    var c = e.target.closest("[data-copy]"), g = e.target.closest("[data-go]"), u = e.target.closest("[data-up]");
+    if (c) {
+      var v = c.getAttribute("data-copy"), done = function () { c.textContent = "Copied"; c.classList.add("ok"); setTimeout(function () { c.textContent = "Copy"; c.classList.remove("ok"); }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, function () {}); else done();
+    } else if (g) { e.preventDefault(); var t = document.getElementById(g.getAttribute("data-go")); if (t) root.scrollTo({ top: t.offsetTop, behavior: still ? "auto" : "smooth" }); }
+    else if (u) { root.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" }); }
+  });
+
   /* ---- arranque ---- */
   var rz = 0; addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (alive) fit(); }, 120); });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { if (!alive) return; fit(); chart(); });
   fit();
-  candles(); snapBook(); stream(); countdown(); setTimeout(markets, 1500);
+  candles(); snapBook(); stream(); countdown(); clock(); setTimeout(markets, 1500);
   setTimeout(function () { if (alive && Date.now() - lastCtx > 4000) snapCtx(); }, 4000);
   timers.push(setInterval(tick, still ? 3000 : 1000), setInterval(backup, 5000));
   tick();
