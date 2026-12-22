@@ -251,7 +251,7 @@
 
   /* ---- videos de las secciones: el mismo comportamiento que los films de sectoraorg.com ----
      La portada (img.sxv-cv) es el fotograma de 3 s y el video arranca ahi, sin salto. Solo se pide cuando su seccion
-     esta cerca; arranca solo cuando la seccion ocupa el centro de la pantalla (mudo si aun no se ha tocado la pagina) y
+     esta cerca; arranca solo en cuanto aparece en pantalla (mudo si aun no se ha tocado la pagina) y
      el sonido entra con el primer toque; "Sound" lo quita o lo pone. Al salir de la seccion se para y vuelve a la portada.
      Si el navegador no deja arrancar ni mudo, se queda en la portada y arranca al tocarla. Solo suena uno a la vez. */
   var FILMS = [], START = 3;
@@ -294,8 +294,11 @@
       var decide = function () {
         if (!alive) return;
         if (document.hidden) { if (f.va) para(false); return; }
+        // fuera de la pantalla del todo: se para y vuelve a la portada
         if (!f.enSec) { f.parado = false; if (f.va || !v.paused || !v.ended) para(true); return; }
+        // en cuanto se ve (una cuarta parte) arranca solo; si se ve poco, se pausa y sigue donde iba
         if (f.seVe && !f.va && !v.ended && !f.parado) juega(false);
+        else if (!f.seVe && f.va) para(false);
       };
       v.addEventListener("pause", function () {
         if (!f.propia && f.va && !v.ended && !document.hidden && alive) { v.muted = true; f.marca(); var q = v.play(); if (q && q.catch) q.catch(function () { portada(true); }); }
@@ -312,8 +315,8 @@
       });
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) carga(); }, { rootMargin: "50% 0px" }).observe(v);
-        new IntersectionObserver(function (es) { f.enSec = es[es.length - 1].isIntersecting; decide(); }, { rootMargin: "-40% 0px -40% 0px" }).observe(sec);
-        new IntersectionObserver(function (es) { f.seVe = es[es.length - 1].isIntersecting; decide(); }, { threshold: .35 }).observe(v);
+        new IntersectionObserver(function (es) { f.enSec = es[es.length - 1].isIntersecting; decide(); }, { threshold: 0 }).observe(v);
+        new IntersectionObserver(function (es) { f.seVe = es[es.length - 1].isIntersecting; decide(); }, { threshold: .25 }).observe(v);
       }
       document.addEventListener("visibilitychange", decide);
     });
