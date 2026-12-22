@@ -241,20 +241,27 @@ html.sxh-on .sxh{display:block}
 .sxh-fl{border-radius:2px}
 .sxh-fl>div{font-family:"SxH Mono","IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 .sxh-fl b{font-family:"SxH Plex","IBM Plex Sans",sans-serif;letter-spacing:-.01em;text-transform:none}
-/* banda azul al pie, como la de la pagina principal */
-.sxh-co{background:var(--blue);border-top:0;padding:calc(var(--k) * clamp(12px,2vh,18px)) var(--px)}
-.sxh-cr{gap:8px 26px;font-family:"SxH Mono","IBM Plex Mono",monospace;font-size:calc(var(--k) * 10.5px);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72)}
-.sxh-cr b{color:#fff;font-weight:500}
-.sxh-nc{font-family:"SxH Mono","IBM Plex Mono",monospace;font-size:calc(var(--k) * 10.5px);letter-spacing:.16em;text-transform:uppercase;color:#fff}
-.sxh-nc i{width:6px;height:6px;border-radius:50%;background:#7dffb6;box-shadow:0 0 8px #7dffb6;flex:none}
+/* ficha de la empresa al pie: sobria, como los datos del token en la pagina principal */
+.sxh-co{position:relative;background:#030405;border-top:1px solid rgba(255,255,255,.1);padding:calc(var(--k) * clamp(12px,1.9vh,16px)) var(--px);align-items:center}
+.sxh-co:before{content:"";position:absolute;left:var(--px);top:-1px;width:56px;height:1px;background:var(--blue)}
+.sxh-cr{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:0}
+.sxh-cr>div{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--k) * 4px);padding:0 calc(var(--k) * 26px);border-left:1px solid rgba(255,255,255,.09)}
+.sxh-cr>div:first-child{padding-left:0;border-left:0}
+.sxh-cr dt{font-family:"SxH Mono","IBM Plex Mono",monospace;font-size:calc(var(--k) * 9.5px);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.sxh-cr dd{margin:0;font-size:calc(var(--k) * 13.5px);font-weight:500;letter-spacing:.005em;color:#eaecef;white-space:nowrap}
+.sxh-nc{font-family:"SxH Mono","IBM Plex Mono",monospace;font-size:calc(var(--k) * 10px);letter-spacing:.16em;text-transform:uppercase;color:#a3a9b5}
+.sxh-nc i{width:6px;height:6px;border-radius:50%;background:#0ecb81;box-shadow:0 0 8px rgba(14,203,129,.8);flex:none}
 @media (max-width:699px){
   .sxh h1{font-size:calc(var(--k) * clamp(28px,min((100vw - 36px) / 9.4,6.6vh),48px))}
   .sxh-eb{font-size:calc(var(--k) * 9.5px);letter-spacing:.12em;gap:10px}.sxh-eb i{width:18px}
   .sxh-cta .sxh-b{height:calc(var(--k) * clamp(44px,6.4vh,50px))}
-  .sxh-co{padding:calc(var(--k) * 11px) 16px}
-  .sxh-cr{gap:4px 14px;font-size:calc(var(--k) * 9.5px);letter-spacing:.12em;line-height:1.6}
+  .sxh-co{padding:calc(var(--k) * 10px) 16px}
+  .sxh-co:before{left:16px}
+  .sxh-cr{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--k) * 8px) 14px;width:100%}
+  .sxh-cr>div{padding:0;border-left:0;gap:2px}
+  .sxh-cr dt{font-size:calc(var(--k) * 8.5px);letter-spacing:.14em}
+  .sxh-cr dd{font-size:calc(var(--k) * 12px)}
   .sxh-ebx{display:none}
-  .sxh-cr span:first-child{display:none}
 }
 @media (prefers-reduced-motion:reduce){.sxh-b:before{transition:none}}
 
