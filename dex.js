@@ -1300,7 +1300,7 @@
     if (amountSuffixEl) amountSuffixEl.textContent = a.ticker;
     if (priceInputEl && !priceInputEl.dataset.userEdited) priceInputEl.value = displayPricePlain(a, a.price).replace(/,/g, "");
     updateFormTotals();
-    document.title = a.ticker + (a.category === "index" ? "" : "/" + QUOTE) + " " + displayPrice(a, a.price) + " · Sectora DEX";
+    // el titulo de la pestana queda fijo (no cambia con el precio)
   }
 
   function setSymbol(id) {
@@ -1357,7 +1357,7 @@
     if (statHighEl) statHighEl.textContent = displayPrice(SECT, SECT.high24h);
     if (statLowEl) statLowEl.textContent = displayPrice(SECT, SECT.low24h);
     if (statVolEl) statVolEl.textContent = fmtCompactUSD(SECT.vol24h);
-    document.title = "SECT/USDT " + displayPrice(SECT, SECT.price) + " · Sectora DEX";
+    // el titulo de la pestana queda fijo (no cambia con el precio)
   }
   function renderSectBuy() {
     const pay = parseFloat(((sectPayEl && sectPayEl.value) || "").replace(/,/g, ""));

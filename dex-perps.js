@@ -283,7 +283,7 @@
       [t("fundingCd"), '<span class="' + (m.funding >= 0 ? "up" : "dn") + '">' + fmtPct(m.funding * 100, 4) + '</span> / <span class="hx-cd">' + countdown() + "</span>", "m"],
       [t("high"), fmtPx(S.hi24), ""], [t("low"), fmtPx(S.lo24), ""], [t("vol") + " (USDC)", fmtBig(m.vol), ""], [t("oi") + " (USDC)", fmtBig(m.oi), ""]];
     $("hpStats").innerHTML = st.map(function (s) { return '<div class="' + s[2] + '"><span>' + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
-    document.title = fmtPx(lp) + " · " + m.coin + "-USDC · Sectora DEX";
+    // el titulo de la pestana queda fijo (no cambia con el precio)
   }
 
   /* selector de mercados */

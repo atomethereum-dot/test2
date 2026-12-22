@@ -284,7 +284,7 @@
     var st = [[t("chg"), '<span class="' + cls + '">' + fPct(s.chg) + "</span>", ""], [t("high"), fPx(s.hi), ""], [t("low"), fPx(s.lo), ""],
       [t("vol"), H.lastLog ? fUsd(s.vol) : "—", "m"], [t("liq"), isFinite(liq) ? fUsd(liq) : "—", "m"], [t("mcap"), fUsd(s.last * SUPPLY), ""], [t("poolFee"), "0.01%", ""]];
     $("hsStats").innerHTML = st.map(function (x) { return '<div class="' + x[2] + '"><span>' + x[0] + "</span><b>" + x[1] + "</b></div>"; }).join("");
-    if (!panel.hidden) document.title = fPx(s.last) + " · SECT-USDT · Sectora DEX";
+    // el titulo de la pestana queda fijo (no cambia con el precio)
   }
 
   /* ---------- grafico (TradingView Lightweight Charts) ---------- */
