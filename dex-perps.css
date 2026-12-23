@@ -611,3 +611,29 @@ img.hx-ic{object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
 /* libro: unidad del tamano (moneda / USDC) */
 .hx-bu{all:unset;cursor:pointer;color:inherit;font:inherit;white-space:nowrap;border-bottom:1px dashed rgba(255,255,255,.25)}
 .hx-bu:hover{color:#eaecef}
+
+/* eleccion de wallet (como staking) */
+.hx .hx-wl{display:flex;flex-direction:column;gap:8px;max-height:min(58vh,520px);overflow-y:auto;overscroll-behavior:contain;margin:0 -6px;padding:2px 6px}
+.hx .hx-wr{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;background:var(--p2);border:1px solid var(--ln2);color:var(--tx);padding:10px 12px;border-radius:10px;text-decoration:none;cursor:pointer;text-align:start;font:inherit;flex:none}
+.hx .hx-wr:hover{border-color:var(--t3)}
+.hx .hx-wr[hidden],.hx .hx-wqr[hidden],.hx .hx-wst[hidden]{display:none}
+.hx .hx-wi{width:28px;height:28px;border-radius:7px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:#23272e;color:var(--tx);font-weight:600;font-size:13px;object-fit:cover}
+.hx .hx-wt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.hx .hx-wt b{font-size:14px;font-weight:600;line-height:1.25}
+.hx .hx-wt small{font-size:12px;color:var(--t2);line-height:1.35}
+.hx .hx-wcp{font-style:normal;font-size:12px;font-weight:600;color:#4d8dff;margin-top:3px}
+.hx .hx-wgo{font-style:normal;color:var(--t3);flex:none;font-size:14px}
+[dir="rtl"] .hx .hx-wgo{transform:scaleX(-1)}
+.hx .hx-wsec{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin:8px 2px 0}
+.hx .hp-modal-box p.hx-wfoot{font-size:12px;color:var(--t3);margin:12px 0 0}
+.hx .hx-wqr{flex:none;border:1px solid var(--ln2);border-radius:10px;padding:12px;background:#0d0e11;display:flex;flex-direction:column;gap:10px}
+.hx .hx-wqrb{background:#fff;border-radius:8px;padding:8px;align-self:center;width:min(232px,100%);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+.hx .hx-wqrb:empty{background:#16181c}
+.hx .hx-wqrb svg{width:100%;height:auto;display:block}
+.hx .hp-modal-box p.hx-wqt{font-size:12px;margin:0;text-align:center}
+.hx .hp-modal-box p.hx-wcs{font-size:12.5px;margin:0;color:var(--t2)}
+.hx .hp-modal-box p.hx-wcs.is-bad{color:var(--dn)}
+.hx .hx-wcr{margin-inline-start:8px}
+.hx .hx-wcx{align-self:flex-end;background:none;border:0;color:var(--t2);font-size:12px;cursor:pointer;padding:2px 0}
+.hx .hx-wcc{width:100%}
+.hx .hx-wcc:disabled{opacity:.5;cursor:default}

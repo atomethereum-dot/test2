@@ -140,6 +140,8 @@
   Object.keys(FLX).forEach(function (l) { Object.assign(TXT[l], FLX[l]); });
   var FL2 = {en:{fillB:"Buy filled",fillS:"Sell filled",liqd:"Liquidation",csv:"Export CSV"},es:{fillB:"Compra ejecutada",fillS:"Venta ejecutada",liqd:"Liquidación",csv:"Exportar CSV"},pt:{fillB:"Compra executada",fillS:"Venda executada",liqd:"Liquidação",csv:"Exportar CSV"},zh:{fillB:"买入成交",fillS:"卖出成交",liqd:"强平",csv:"导出 CSV"},hi:{fillB:"खरीद पूरी हुई",fillS:"बिक्री पूरी हुई",liqd:"लिक्विडेशन",csv:"CSV निर्यात करें"},ar:{fillB:"تم تنفيذ الشراء",fillS:"تم تنفيذ البيع",liqd:"تصفية",csv:"تصدير CSV"},fr:{fillB:"Achat exécuté",fillS:"Vente exécutée",liqd:"Liquidation",csv:"Exporter CSV"},ru:{fillB:"Покупка исполнена",fillS:"Продажа исполнена",liqd:"Ликвидация",csv:"Экспорт CSV"},de:{fillB:"Kauf ausgeführt",fillS:"Verkauf ausgeführt",liqd:"Liquidation",csv:"CSV exportieren"},ja:{fillB:"買い約定",fillS:"売り約定",liqd:"清算",csv:"CSVを書き出す"},ko:{fillB:"매수 체결",fillS:"매도 체결",liqd:"청산",csv:"CSV 내보내기"},it:{fillB:"Acquisto eseguito",fillS:"Vendita eseguita",liqd:"Liquidazione",csv:"Esporta CSV"},tr:{fillB:"Alım gerçekleşti",fillS:"Satış gerçekleşti",liqd:"Tasfiye",csv:"CSV dışa aktar"},vi:{fillB:"Đã khớp lệnh mua",fillS:"Đã khớp lệnh bán",liqd:"Thanh lý",csv:"Xuất CSV"}};
   Object.keys(FL2).forEach(function (l) { Object.assign(TXT[l], FL2[l]); });
+  var WLX = {"en":{"wTitleM":"Open this page in your wallet","wNoteM":"To connect from your phone, open this page inside your wallet app. Tap your wallet:","wOpens":"Opens this page in the app","wDetected":"Detected in this browser","wExt":"Browser extension","wOthers":"Other compatible wallets","wInstall":"Install the browser extension","wPhoneApp":"Phone app · copy the link and open it there","wPhone":"Wallet on your phone","wAnother":"Another wallet","wCopySub":"Copy the link and open it in your wallet’s browser","wCopy":"Copy link","wCopiedBtn":"Copied ✓","wCopied":"Link copied. Open your wallet app, go to its browser and paste it.","wNoExt":"To connect here, install a wallet extension. On your phone, open this page inside your wallet app.","wFoot":"Trading, deposits and withdrawals work the same inside your wallet app.","wWcSubD":"QR code · Tangem, Ledger Live, Safe and more","wWcSubM":"Connection link · Tangem, Ledger Live, Safe and more","wWcScan":"Scan this QR code with your wallet, or copy the connection link and paste it in its connect section.","wWcCopy":"Copy connection link","wWcPrep":"Preparing a secure connection…","wWcFail":"The connection did not load. Check your connection and try again.","wWcExp":"The link expired.","wWcRej":"The connection was rejected in the wallet.","wWcRetry":"Try again","wWcClose":"✕ Close QR connection","wWcReadyD":"Scan the code with your phone to connect.","wWcReadyM":"Copy the connection link, open your wallet, go to its connect section and paste it. Then come back to this tab."},"es":{"wTitleM":"Abre esta página en tu wallet","wNoteM":"Para conectar desde el teléfono, abre esta página dentro de la app de tu wallet. Toca tu wallet:","wOpens":"Abre esta página en la app","wDetected":"Detectada en este navegador","wExt":"Extensión del navegador","wOthers":"Otras wallets compatibles","wInstall":"Instalar la extensión del navegador","wPhoneApp":"App del teléfono · copia el enlace y ábrelo allí","wPhone":"Wallet en tu teléfono","wAnother":"Otra wallet","wCopySub":"Copia el enlace y ábrelo en el navegador de tu wallet","wCopy":"Copiar enlace","wCopiedBtn":"Copiado ✓","wCopied":"Enlace copiado. Abre la app de tu wallet, ve a su navegador y pégalo.","wNoExt":"Para conectar aquí, instala una extensión de wallet. En el teléfono, abre esta página dentro de la app de tu wallet.","wFoot":"Operar, depositar y retirar funciona igual dentro de la app de tu wallet.","wWcSubD":"Código QR · Tangem, Ledger Live, Safe y más","wWcSubM":"Enlace de conexión · Tangem, Ledger Live, Safe y más","wWcScan":"Escanea este código QR con tu wallet, o copia el enlace de conexión y pégalo en su sección de conectar.","wWcCopy":"Copiar enlace de conexión","wWcPrep":"Preparando una conexión segura…","wWcFail":"La conexión no cargó. Revisa tu conexión e inténtalo de nuevo.","wWcExp":"El enlace caducó.","wWcRej":"La conexión fue rechazada en la wallet.","wWcRetry":"Reintentar","wWcClose":"✕ Cerrar conexión QR","wWcReadyD":"Escanea el código con tu teléfono para conectar.","wWcReadyM":"Copia el enlace de conexión, abre tu wallet, ve a su sección de conectar y pégalo. Luego vuelve a esta pestaña."},"pt":{"wTitleM":"Abra esta página na sua carteira","wNoteM":"Para conectar pelo celular, abra esta página dentro do app da sua carteira. Toque na sua carteira:","wOpens":"Abre esta página no app","wDetected":"Detectada neste navegador","wExt":"Extensão do navegador","wOthers":"Outras carteiras compatíveis","wInstall":"Instalar a extensão do navegador","wPhoneApp":"App do celular · copie o link e abra lá","wPhone":"Carteira no seu celular","wAnother":"Outra carteira","wCopySub":"Copie o link e abra no navegador da sua carteira","wCopy":"Copiar link","wCopiedBtn":"Copiado ✓","wCopied":"Link copiado. Abra o app da sua carteira, vá ao navegador dele e cole.","wNoExt":"Para conectar aqui, instale uma extensão de carteira. No celular, abra esta página dentro do app da sua carteira.","wFoot":"Negociar, depositar e sacar funciona igual dentro do app da sua carteira.","wWcSubD":"Código QR · Tangem, Ledger Live, Safe e mais","wWcSubM":"Link de conexão · Tangem, Ledger Live, Safe e mais","wWcScan":"Escaneie este código QR com sua carteira ou copie o link de conexão e cole na seção de conectar.","wWcCopy":"Copiar link de conexão","wWcPrep":"Preparando uma conexão segura…","wWcFail":"A conexão não carregou. Verifique sua conexão e tente de novo.","wWcExp":"O link expirou.","wWcRej":"A conexão foi rejeitada na carteira.","wWcRetry":"Tentar de novo","wWcClose":"✕ Fechar conexão QR","wWcReadyD":"Escaneie o código com seu celular para conectar.","wWcReadyM":"Copie o link de conexão, abra sua carteira, vá à seção de conectar e cole. Depois volte a esta aba."},"zh":{"wTitleM":"在钱包中打开此页面","wNoteM":"要在手机上连接，请在钱包 App 内打开此页面。点击你的钱包：","wOpens":"在 App 中打开此页面","wDetected":"已在此浏览器中检测到","wExt":"浏览器扩展","wOthers":"其他兼容钱包","wInstall":"安装浏览器扩展","wPhoneApp":"手机 App · 复制链接并在其中打开","wPhone":"手机上的钱包","wAnother":"其他钱包","wCopySub":"复制链接并在钱包的浏览器中打开","wCopy":"复制链接","wCopiedBtn":"已复制 ✓","wCopied":"链接已复制。打开钱包 App，进入其浏览器并粘贴。","wNoExt":"要在这里连接，请安装钱包浏览器扩展。在手机上，请在钱包 App 内打开此页面。","wFoot":"在钱包 App 内交易、充值和提现的方式完全相同。","wWcSubD":"二维码 · Tangem、Ledger Live、Safe 等","wWcSubM":"连接链接 · Tangem、Ledger Live、Safe 等","wWcScan":"用钱包扫描此二维码，或复制连接链接并粘贴到钱包的连接页面。","wWcCopy":"复制连接链接","wWcPrep":"正在准备安全连接…","wWcFail":"连接未能加载。请检查网络后重试。","wWcExp":"链接已过期。","wWcRej":"钱包拒绝了连接。","wWcRetry":"重试","wWcClose":"✕ 关闭二维码连接","wWcReadyD":"用手机扫描二维码即可连接。","wWcReadyM":"复制连接链接，打开钱包，进入其连接页面并粘贴，然后回到此标签页。"},"hi":{"wTitleM":"इस पेज को अपने वॉलेट में खोलें","wNoteM":"फ़ोन से कनेक्ट करने के लिए, इस पेज को अपने वॉलेट ऐप के अंदर खोलें। अपना वॉलेट चुनें:","wOpens":"इस पेज को ऐप में खोलता है","wDetected":"इस ब्राउज़र में मिला","wExt":"ब्राउज़र एक्सटेंशन","wOthers":"अन्य संगत वॉलेट","wInstall":"ब्राउज़र एक्सटेंशन इंस्टॉल करें","wPhoneApp":"फ़ोन ऐप · लिंक कॉपी करें और वहाँ खोलें","wPhone":"आपके फ़ोन पर वॉलेट","wAnother":"दूसरा वॉलेट","wCopySub":"लिंक कॉपी करें और अपने वॉलेट के ब्राउज़र में खोलें","wCopy":"लिंक कॉपी करें","wCopiedBtn":"कॉपी हो गया ✓","wCopied":"लिंक कॉपी हो गया। अपना वॉलेट ऐप खोलें, उसके ब्राउज़र में जाएँ और पेस्ट करें।","wNoExt":"यहाँ कनेक्ट करने के लिए वॉलेट एक्सटेंशन इंस्टॉल करें। फ़ोन पर, इस पेज को अपने वॉलेट ऐप के अंदर खोलें।","wFoot":"वॉलेट ऐप के अंदर ट्रेडिंग, डिपॉज़िट और निकासी वैसे ही काम करते हैं।","wWcSubD":"QR कोड · Tangem, Ledger Live, Safe और अन्य","wWcSubM":"कनेक्शन लिंक · Tangem, Ledger Live, Safe और अन्य","wWcScan":"इस QR कोड को अपने वॉलेट से स्कैन करें, या कनेक्शन लिंक कॉपी करके उसके कनेक्ट सेक्शन में पेस्ट करें।","wWcCopy":"कनेक्शन लिंक कॉपी करें","wWcPrep":"सुरक्षित कनेक्शन तैयार हो रहा है…","wWcFail":"कनेक्शन लोड नहीं हुआ। अपना इंटरनेट जाँचें और फिर से कोशिश करें।","wWcExp":"लिंक की समय-सीमा समाप्त हो गई।","wWcRej":"वॉलेट में कनेक्शन अस्वीकार कर दिया गया।","wWcRetry":"फिर से कोशिश करें","wWcClose":"✕ QR कनेक्शन बंद करें","wWcReadyD":"कनेक्ट करने के लिए अपने फ़ोन से कोड स्कैन करें।","wWcReadyM":"कनेक्शन लिंक कॉपी करें, अपना वॉलेट खोलें, उसके कनेक्ट सेक्शन में पेस्ट करें। फिर इस टैब पर वापस आएँ।"},"ar":{"wTitleM":"افتح هذه الصفحة في محفظتك","wNoteM":"للاتصال من هاتفك، افتح هذه الصفحة داخل تطبيق محفظتك. اضغط على محفظتك:","wOpens":"يفتح هذه الصفحة في التطبيق","wDetected":"مكتشفة في هذا المتصفح","wExt":"إضافة المتصفح","wOthers":"محافظ متوافقة أخرى","wInstall":"ثبّت إضافة المتصفح","wPhoneApp":"تطبيق الهاتف · انسخ الرابط وافتحه هناك","wPhone":"محفظة على هاتفك","wAnother":"محفظة أخرى","wCopySub":"انسخ الرابط وافتحه في متصفح محفظتك","wCopy":"نسخ الرابط","wCopiedBtn":"تم النسخ ✓","wCopied":"تم نسخ الرابط. افتح تطبيق محفظتك، واذهب إلى متصفحه والصقه.","wNoExt":"للاتصال هنا، ثبّت إضافة محفظة. على هاتفك، افتح هذه الصفحة داخل تطبيق محفظتك.","wFoot":"التداول والإيداع والسحب تعمل بالطريقة نفسها داخل تطبيق محفظتك.","wWcSubD":"رمز QR · Tangem وLedger Live وSafe وغيرها","wWcSubM":"رابط الاتصال · Tangem وLedger Live وSafe وغيرها","wWcScan":"امسح رمز QR هذا بمحفظتك، أو انسخ رابط الاتصال والصقه في قسم الاتصال فيها.","wWcCopy":"نسخ رابط الاتصال","wWcPrep":"جارٍ تجهيز اتصال آمن…","wWcFail":"لم يتم تحميل الاتصال. تحقق من اتصالك وحاول مرة أخرى.","wWcExp":"انتهت صلاحية الرابط.","wWcRej":"تم رفض الاتصال في المحفظة.","wWcRetry":"حاول مرة أخرى","wWcClose":"✕ إغلاق اتصال QR","wWcReadyD":"امسح الرمز بهاتفك للاتصال.","wWcReadyM":"انسخ رابط الاتصال، وافتح محفظتك، واذهب إلى قسم الاتصال والصقه. ثم عد إلى هذه الصفحة."},"fr":{"wTitleM":"Ouvrez cette page dans votre wallet","wNoteM":"Pour vous connecter depuis votre téléphone, ouvrez cette page dans l’app de votre wallet. Touchez votre wallet :","wOpens":"Ouvre cette page dans l’app","wDetected":"Détecté dans ce navigateur","wExt":"Extension du navigateur","wOthers":"Autres wallets compatibles","wInstall":"Installer l’extension du navigateur","wPhoneApp":"App mobile · copiez le lien et ouvrez-le dedans","wPhone":"Wallet sur votre téléphone","wAnother":"Autre wallet","wCopySub":"Copiez le lien et ouvrez-le dans le navigateur de votre wallet","wCopy":"Copier le lien","wCopiedBtn":"Copié ✓","wCopied":"Lien copié. Ouvrez l’app de votre wallet, allez dans son navigateur et collez-le.","wNoExt":"Pour vous connecter ici, installez une extension de wallet. Sur votre téléphone, ouvrez cette page dans l’app de votre wallet.","wFoot":"Trader, déposer et retirer fonctionne de la même façon dans l’app de votre wallet.","wWcSubD":"Code QR · Tangem, Ledger Live, Safe et plus","wWcSubM":"Lien de connexion · Tangem, Ledger Live, Safe et plus","wWcScan":"Scannez ce code QR avec votre wallet, ou copiez le lien de connexion et collez-le dans sa section de connexion.","wWcCopy":"Copier le lien de connexion","wWcPrep":"Préparation d’une connexion sécurisée…","wWcFail":"La connexion n’a pas chargé. Vérifiez votre connexion et réessayez.","wWcExp":"Le lien a expiré.","wWcRej":"La connexion a été refusée dans le wallet.","wWcRetry":"Réessayer","wWcClose":"✕ Fermer la connexion QR","wWcReadyD":"Scannez le code avec votre téléphone pour vous connecter.","wWcReadyM":"Copiez le lien de connexion, ouvrez votre wallet, allez dans sa section de connexion et collez-le. Puis revenez sur cet onglet."},"ru":{"wTitleM":"Откройте эту страницу в кошельке","wNoteM":"Чтобы подключиться с телефона, откройте эту страницу в приложении кошелька. Выберите кошелёк:","wOpens":"Открывает эту страницу в приложении","wDetected":"Найден в этом браузере","wExt":"Расширение браузера","wOthers":"Другие совместимые кошельки","wInstall":"Установить расширение браузера","wPhoneApp":"Приложение для телефона · скопируйте ссылку и откройте там","wPhone":"Кошелёк на телефоне","wAnother":"Другой кошелёк","wCopySub":"Скопируйте ссылку и откройте её в браузере кошелька","wCopy":"Копировать ссылку","wCopiedBtn":"Скопировано ✓","wCopied":"Ссылка скопирована. Откройте приложение кошелька, перейдите в его браузер и вставьте её.","wNoExt":"Чтобы подключиться здесь, установите расширение кошелька. На телефоне откройте эту страницу в приложении кошелька.","wFoot":"Торговля, депозиты и вывод работают так же внутри приложения кошелька.","wWcSubD":"QR-код · Tangem, Ledger Live, Safe и другие","wWcSubM":"Ссылка для подключения · Tangem, Ledger Live, Safe и другие","wWcScan":"Отсканируйте этот QR-код кошельком или скопируйте ссылку для подключения и вставьте её в разделе подключения.","wWcCopy":"Копировать ссылку для подключения","wWcPrep":"Готовим защищённое подключение…","wWcFail":"Подключение не загрузилось. Проверьте интернет и попробуйте снова.","wWcExp":"Срок действия ссылки истёк.","wWcRej":"Подключение отклонено в кошельке.","wWcRetry":"Повторить","wWcClose":"✕ Закрыть QR-подключение","wWcReadyD":"Отсканируйте код телефоном, чтобы подключиться.","wWcReadyM":"Скопируйте ссылку для подключения, откройте кошелёк, перейдите в раздел подключения и вставьте её. Затем вернитесь на эту вкладку."},"de":{"wTitleM":"Diese Seite in deiner Wallet öffnen","wNoteM":"Um dich vom Handy aus zu verbinden, öffne diese Seite in deiner Wallet-App. Tippe auf deine Wallet:","wOpens":"Öffnet diese Seite in der App","wDetected":"In diesem Browser erkannt","wExt":"Browser-Erweiterung","wOthers":"Weitere kompatible Wallets","wInstall":"Browser-Erweiterung installieren","wPhoneApp":"Handy-App · Link kopieren und dort öffnen","wPhone":"Wallet auf deinem Handy","wAnother":"Andere Wallet","wCopySub":"Kopiere den Link und öffne ihn im Browser deiner Wallet","wCopy":"Link kopieren","wCopiedBtn":"Kopiert ✓","wCopied":"Link kopiert. Öffne deine Wallet-App, geh zu ihrem Browser und füge ihn ein.","wNoExt":"Um dich hier zu verbinden, installiere eine Wallet-Erweiterung. Öffne diese Seite auf dem Handy in deiner Wallet-App.","wFoot":"Handeln, Einzahlen und Auszahlen funktioniert in deiner Wallet-App genauso.","wWcSubD":"QR-Code · Tangem, Ledger Live, Safe und mehr","wWcSubM":"Verbindungslink · Tangem, Ledger Live, Safe und mehr","wWcScan":"Scanne diesen QR-Code mit deiner Wallet oder kopiere den Verbindungslink und füge ihn im Verbinden-Bereich ein.","wWcCopy":"Verbindungslink kopieren","wWcPrep":"Sichere Verbindung wird vorbereitet…","wWcFail":"Die Verbindung wurde nicht geladen. Prüfe deine Verbindung und versuche es erneut.","wWcExp":"Der Link ist abgelaufen.","wWcRej":"Die Verbindung wurde in der Wallet abgelehnt.","wWcRetry":"Erneut versuchen","wWcClose":"✕ QR-Verbindung schließen","wWcReadyD":"Scanne den Code mit deinem Handy, um dich zu verbinden.","wWcReadyM":"Kopiere den Verbindungslink, öffne deine Wallet, geh zum Verbinden-Bereich und füge ihn ein. Komm dann zu diesem Tab zurück."},"ja":{"wTitleM":"このページをウォレットで開く","wNoteM":"スマホから接続するには、ウォレットアプリ内でこのページを開いてください。ウォレットを選択：","wOpens":"アプリでこのページを開きます","wDetected":"このブラウザで検出","wExt":"ブラウザ拡張機能","wOthers":"その他の対応ウォレット","wInstall":"ブラウザ拡張機能をインストール","wPhoneApp":"スマホアプリ · リンクをコピーしてアプリで開く","wPhone":"スマホのウォレット","wAnother":"その他のウォレット","wCopySub":"リンクをコピーしてウォレットのブラウザで開く","wCopy":"リンクをコピー","wCopiedBtn":"コピーしました ✓","wCopied":"リンクをコピーしました。ウォレットアプリのブラウザを開いて貼り付けてください。","wNoExt":"ここで接続するには、ウォレットの拡張機能をインストールしてください。スマホではウォレットアプリ内でこのページを開いてください。","wFoot":"ウォレットアプリ内でも取引・入金・出金は同じように使えます。","wWcSubD":"QRコード · Tangem、Ledger Live、Safe など","wWcSubM":"接続リンク · Tangem、Ledger Live、Safe など","wWcScan":"このQRコードをウォレットでスキャンするか、接続リンクをコピーしてウォレットの接続画面に貼り付けてください。","wWcCopy":"接続リンクをコピー","wWcPrep":"安全な接続を準備中…","wWcFail":"接続を読み込めませんでした。通信状況を確認して再試行してください。","wWcExp":"リンクの有効期限が切れました。","wWcRej":"ウォレットで接続が拒否されました。","wWcRetry":"再試行","wWcClose":"✕ QR接続を閉じる","wWcReadyD":"スマホでコードをスキャンして接続します。","wWcReadyM":"接続リンクをコピーし、ウォレットの接続画面に貼り付けてから、このタブに戻ってください。"},"ko":{"wTitleM":"이 페이지를 지갑에서 열기","wNoteM":"휴대폰에서 연결하려면 지갑 앱 안에서 이 페이지를 여세요. 지갑을 선택하세요:","wOpens":"앱에서 이 페이지를 엽니다","wDetected":"이 브라우저에서 감지됨","wExt":"브라우저 확장 프로그램","wOthers":"기타 호환 지갑","wInstall":"브라우저 확장 프로그램 설치","wPhoneApp":"휴대폰 앱 · 링크를 복사해 앱에서 열기","wPhone":"휴대폰의 지갑","wAnother":"다른 지갑","wCopySub":"링크를 복사해 지갑의 브라우저에서 여세요","wCopy":"링크 복사","wCopiedBtn":"복사됨 ✓","wCopied":"링크가 복사되었습니다. 지갑 앱의 브라우저로 가서 붙여넣으세요.","wNoExt":"여기서 연결하려면 지갑 확장 프로그램을 설치하세요. 휴대폰에서는 지갑 앱 안에서 이 페이지를 여세요.","wFoot":"지갑 앱 안에서도 거래, 입금, 출금이 똑같이 작동합니다.","wWcSubD":"QR 코드 · Tangem, Ledger Live, Safe 등","wWcSubM":"연결 링크 · Tangem, Ledger Live, Safe 등","wWcScan":"지갑으로 이 QR 코드를 스캔하거나 연결 링크를 복사해 지갑의 연결 메뉴에 붙여넣으세요.","wWcCopy":"연결 링크 복사","wWcPrep":"안전한 연결을 준비하는 중…","wWcFail":"연결을 불러오지 못했습니다. 인터넷을 확인하고 다시 시도하세요.","wWcExp":"링크가 만료되었습니다.","wWcRej":"지갑에서 연결이 거부되었습니다.","wWcRetry":"다시 시도","wWcClose":"✕ QR 연결 닫기","wWcReadyD":"휴대폰으로 코드를 스캔해 연결하세요.","wWcReadyM":"연결 링크를 복사해 지갑의 연결 메뉴에 붙여넣은 뒤 이 탭으로 돌아오세요."},"it":{"wTitleM":"Apri questa pagina nel tuo wallet","wNoteM":"Per collegarti dal telefono, apri questa pagina nell’app del tuo wallet. Tocca il tuo wallet:","wOpens":"Apre questa pagina nell’app","wDetected":"Rilevato in questo browser","wExt":"Estensione del browser","wOthers":"Altri wallet compatibili","wInstall":"Installa l’estensione del browser","wPhoneApp":"App per telefono · copia il link e aprilo lì","wPhone":"Wallet sul tuo telefono","wAnother":"Altro wallet","wCopySub":"Copia il link e aprilo nel browser del tuo wallet","wCopy":"Copia link","wCopiedBtn":"Copiato ✓","wCopied":"Link copiato. Apri l’app del tuo wallet, vai al suo browser e incollalo.","wNoExt":"Per collegarti qui, installa un’estensione wallet. Sul telefono, apri questa pagina nell’app del tuo wallet.","wFoot":"Fare trading, depositare e prelevare funziona allo stesso modo nell’app del tuo wallet.","wWcSubD":"Codice QR · Tangem, Ledger Live, Safe e altri","wWcSubM":"Link di connessione · Tangem, Ledger Live, Safe e altri","wWcScan":"Scansiona questo codice QR con il tuo wallet, oppure copia il link di connessione e incollalo nella sua sezione di connessione.","wWcCopy":"Copia link di connessione","wWcPrep":"Preparazione di una connessione sicura…","wWcFail":"La connessione non si è caricata. Controlla la connessione e riprova.","wWcExp":"Il link è scaduto.","wWcRej":"La connessione è stata rifiutata nel wallet.","wWcRetry":"Riprova","wWcClose":"✕ Chiudi connessione QR","wWcReadyD":"Scansiona il codice con il telefono per collegarti.","wWcReadyM":"Copia il link di connessione, apri il tuo wallet, vai alla sezione di connessione e incollalo. Poi torna a questa scheda."},"tr":{"wTitleM":"Bu sayfayı cüzdanında aç","wNoteM":"Telefondan bağlanmak için bu sayfayı cüzdan uygulamanın içinde aç. Cüzdanına dokun:","wOpens":"Bu sayfayı uygulamada açar","wDetected":"Bu tarayıcıda algılandı","wExt":"Tarayıcı uzantısı","wOthers":"Diğer uyumlu cüzdanlar","wInstall":"Tarayıcı uzantısını yükle","wPhoneApp":"Telefon uygulaması · bağlantıyı kopyala ve orada aç","wPhone":"Telefonundaki cüzdan","wAnother":"Başka bir cüzdan","wCopySub":"Bağlantıyı kopyala ve cüzdanının tarayıcısında aç","wCopy":"Bağlantıyı kopyala","wCopiedBtn":"Kopyalandı ✓","wCopied":"Bağlantı kopyalandı. Cüzdan uygulamanı aç, tarayıcısına git ve yapıştır.","wNoExt":"Burada bağlanmak için bir cüzdan uzantısı yükle. Telefonda bu sayfayı cüzdan uygulamanın içinde aç.","wFoot":"İşlem yapmak, yatırmak ve çekmek cüzdan uygulamanın içinde de aynı şekilde çalışır.","wWcSubD":"QR kodu · Tangem, Ledger Live, Safe ve diğerleri","wWcSubM":"Bağlantı linki · Tangem, Ledger Live, Safe ve diğerleri","wWcScan":"Bu QR kodunu cüzdanınla tara veya bağlantı linkini kopyalayıp cüzdanının bağlan bölümüne yapıştır.","wWcCopy":"Bağlantı linkini kopyala","wWcPrep":"Güvenli bağlantı hazırlanıyor…","wWcFail":"Bağlantı yüklenmedi. İnternetini kontrol edip tekrar dene.","wWcExp":"Linkin süresi doldu.","wWcRej":"Bağlantı cüzdanda reddedildi.","wWcRetry":"Tekrar dene","wWcClose":"✕ QR bağlantısını kapat","wWcReadyD":"Bağlanmak için kodu telefonunla tara.","wWcReadyM":"Bağlantı linkini kopyala, cüzdanını aç, bağlan bölümüne git ve yapıştır. Sonra bu sekmeye geri dön."},"vi":{"wTitleM":"Mở trang này trong ví của bạn","wNoteM":"Để kết nối từ điện thoại, hãy mở trang này trong ứng dụng ví. Chạm vào ví của bạn:","wOpens":"Mở trang này trong ứng dụng","wDetected":"Đã phát hiện trong trình duyệt này","wExt":"Tiện ích trình duyệt","wOthers":"Các ví tương thích khác","wInstall":"Cài tiện ích trình duyệt","wPhoneApp":"Ứng dụng điện thoại · sao chép liên kết và mở ở đó","wPhone":"Ví trên điện thoại","wAnother":"Ví khác","wCopySub":"Sao chép liên kết và mở trong trình duyệt của ví","wCopy":"Sao chép liên kết","wCopiedBtn":"Đã sao chép ✓","wCopied":"Đã sao chép liên kết. Mở ứng dụng ví, vào trình duyệt của ví và dán vào.","wNoExt":"Để kết nối tại đây, hãy cài tiện ích ví. Trên điện thoại, hãy mở trang này trong ứng dụng ví.","wFoot":"Giao dịch, nạp và rút hoạt động giống hệt bên trong ứng dụng ví.","wWcSubD":"Mã QR · Tangem, Ledger Live, Safe và nhiều ví khác","wWcSubM":"Liên kết kết nối · Tangem, Ledger Live, Safe và nhiều ví khác","wWcScan":"Quét mã QR này bằng ví của bạn, hoặc sao chép liên kết kết nối và dán vào mục kết nối của ví.","wWcCopy":"Sao chép liên kết kết nối","wWcPrep":"Đang chuẩn bị kết nối an toàn…","wWcFail":"Không tải được kết nối. Hãy kiểm tra mạng và thử lại.","wWcExp":"Liên kết đã hết hạn.","wWcRej":"Ví đã từ chối kết nối.","wWcRetry":"Thử lại","wWcClose":"✕ Đóng kết nối QR","wWcReadyD":"Quét mã bằng điện thoại để kết nối.","wWcReadyM":"Sao chép liên kết kết nối, mở ví, vào mục kết nối và dán vào. Sau đó quay lại tab này."}};
+  Object.keys(WLX).forEach(function (l) { Object.assign(TXT[l], WLX[l]); });
   var CAX = {en:{closeAll:"Close all",closeAllQ:"Close all positions at market price?"},es:{closeAll:"Cerrar todas",closeAllQ:"¿Cerrar todas las posiciones a precio de mercado?"},pt:{closeAll:"Fechar todas",closeAllQ:"Fechar todas as posições a preço de mercado?"},zh:{closeAll:"全部平仓",closeAllQ:"以市价平掉全部仓位？"},hi:{closeAll:"सभी बंद करें",closeAllQ:"सभी पोज़िशन मार्केट कीमत पर बंद करें?"},ar:{closeAll:"إغلاق الكل",closeAllQ:"إغلاق جميع المراكز بسعر السوق؟"},fr:{closeAll:"Tout fermer",closeAllQ:"Fermer toutes les positions au prix du marché ?"},ru:{closeAll:"Закрыть все",closeAllQ:"Закрыть все позиции по рыночной цене?"},de:{closeAll:"Alle schließen",closeAllQ:"Alle Positionen zum Marktpreis schließen?"},ja:{closeAll:"すべて決済",closeAllQ:"すべてのポジションを成行で決済しますか？"},ko:{closeAll:"모두 종료",closeAllQ:"모든 포지션을 시장가로 종료할까요?"},it:{closeAll:"Chiudi tutte",closeAllQ:"Chiudere tutte le posizioni a prezzo di mercato?"},tr:{closeAll:"Tümünü kapat",closeAllQ:"Tüm pozisyonlar piyasa fiyatından kapatılsın mı?"},vi:{closeAll:"Đóng tất cả",closeAllQ:"Đóng tất cả vị thế theo giá thị trường?"}};
   Object.keys(CAX).forEach(function (l) { Object.assign(TXT[l], CAX[l]); });
 
@@ -226,6 +228,7 @@
   function modal(html) { $("hpModalBody").oninput = null; $("hpModalBody").innerHTML = html; $("hpModal").hidden = !html; if (!html) $("hpModalBody").onclick = null; document.documentElement.classList.toggle("hp-mod-on", !!html); }
   $("hpModalX").addEventListener("click", function () { modal(""); });
   $("hpModal").addEventListener("click", function (e) { if (e.target.id === "hpModal") modal(""); });
+  (function () { var mr = document.createElement("div"); mr.className = "hx hx-mroot"; document.body.appendChild(mr); mr.appendChild($("hpModal")); })();
 
   /* render agrupado por cuadro de animacion */
   var dirty = {};
@@ -714,29 +717,186 @@
   var WALLETS = [];
   window.addEventListener("eip6963:announceProvider", function (e) { var d = e.detail; if (d && d.info && !WALLETS.some(function (w) { return w.info.uuid === d.info.uuid; })) WALLETS.push(d); });
   window.dispatchEvent(new Event("eip6963:requestProvider"));
+  /* ---------- eleccion de wallet: lo mismo que staking ----------
+     Telefono dentro del navegador de una wallet: conecta directa. Telefono en Chrome o Safari: abre esta pagina
+     dentro de la app de la wallet (sin alertas), o WalletConnect para Tangem, Ledger Live, Safe... Ordenador:
+     extensiones detectadas, WalletConnect con QR, enlaces oficiales para instalar y copiar el enlace para el telefono.
+     La sesion de WalletConnect del DEX va en su propio almacenamiento (prefijo sx-dex-wc:), separada de la de
+     staking aunque compartan dominio. */
+  var UA = navigator.userAgent || "", MOVIL = /Android|iPhone|iPad|iPod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), ANDROID = /Android/i.test(UA);
+  var enc = encodeURIComponent, RABBY = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cg%20clip-path%3D%22url(%23a)%22%3E%3Cpath%20fill%3D%22%238697FF%22%20d%3D%22M28%200H0v28h28V0Z%22%2F%3E%3Cpath%20fill%3D%22url(%23b)%22%20d%3D%22M22.54%2015.078c.677-1.514-2.673-5.744-5.874-7.506-2.017-1.365-4.12-1.178-4.545-.579-.935%201.316%203.094%202.43%205.788%203.731-.58.252-1.125.703-1.446%201.28-1.004-1.096-3.209-2.04-5.796-1.28-1.743.513-3.191%201.721-3.751%203.546a1.097%201.097%200%201%200-.445%202.1c.112%200%20.463-.075.463-.075l5.612.041c-2.244%203.56-4.018%204.081-4.018%204.698s1.697.45%202.335.22c3.05-1.1%206.327-4.531%206.89-5.519%202.36.295%204.345.33%204.786-.657Z%22%2F%3E%3Cpath%20fill%3D%22url(%23c)%22%20fill-rule%3D%22evenodd%22%20d%3D%22m17.885%2010.713.025.01c.125-.049.105-.233.07-.378-.078-.333-1.438-1.676-2.715-2.277-1.743-.82-3.025-.777-3.212-.398.356.726%201.998%201.408%203.714%202.12.723.3%201.46.606%202.118.923Z%22%20clip-rule%3D%22evenodd%22%2F%3E%3Cpath%20fill%3D%22url(%23d)%22%20fill-rule%3D%22evenodd%22%20d%3D%22M15.701%2018.036a10.296%2010.296%200%200%200-1.2-.37c.482-.862.583-2.138.128-2.945-.639-1.133-1.44-1.736-3.304-1.736-1.024%200-3.783.346-3.832%202.648-.005.242%200%20.464.017.667l5.036.037a17.264%2017.264%200%200%201-1.871%202.483c.669.172%201.221.316%201.728.448.48.125.92.24%201.38.357a21.003%2021.003%200%200%200%201.918-1.59Z%22%20clip-rule%3D%22evenodd%22%2F%3E%3Cpath%20fill%3D%22url(%23e)%22%20d%3D%22M6.848%2016.063c.206%201.75%201.2%202.435%203.232%202.638%202.032.203%203.197.067%204.749.208%201.296.118%202.453.778%202.882.55.386-.205.17-.947-.347-1.423-.67-.617-1.597-1.046-3.229-1.199.325-.89.234-2.138-.27-2.817-.731-.982-2.079-1.426-3.785-1.232-1.782.202-3.49%201.08-3.232%203.275Z%22%2F%3E%3C%2Fg%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%2210.464%22%20x2%3D%2222.394%22%20y1%3D%2213.737%22%20y2%3D%2217.12%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22c%22%20x1%3D%2220.386%22%20x2%3D%2211.779%22%20y1%3D%2213.509%22%20y2%3D%224.879%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%237258DC%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23797DEA%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22d%22%20x1%3D%2215.94%22%20x2%3D%227.673%22%20y1%3D%2218.337%22%20y2%3D%2213.584%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%237461EA%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23BFC2FF%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22e%22%20x1%3D%2211.177%22%20x2%3D%2216.765%22%20y1%3D%2213.648%22%20y2%3D%2220.749%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.984%22%20stop-color%3D%22%23D5CEFF%22%2F%3E%3C%2FlinearGradient%3E%3CclipPath%20id%3D%22a%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%200h28v28H0z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3C%2Fsvg%3E", LINK_ICO = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2028%2028%22%3E%3Crect%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%2313213d%22%2F%3E%3Cpath%20d%3D%22M12.2%2015.8l3.6-3.6M11%2013.4l-1.6%201.6a2.6%202.6%200%200%200%203.6%203.6l1.6-1.6M17%2014.6l1.6-1.6a2.6%202.6%200%200%200-3.6-3.6L13.4%2011%22%20fill%3D%22none%22%20stroke%3D%22%234d8dff%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E";
+  function aqui(conTab) { var tb = document.querySelector("#dexTabs .dx-tab.is-active"); return location.origin + location.pathname + (conTab === false ? "" : tb && tb.dataset.tab === "trade" ? "#trade" : "#perps"); }
+  // enlace oficial de Binance Wallet (iPhone) para abrir esta web en su navegador; en Android se copia el enlace
+  function binanceLink() { var bnc = "bnc://app.binance.com/mp/app?appId=yFK5FCqYprrXDiVFbhyRx7&startPagePath=" + btoa("/pages/browser/index") + "&startPageQuery=" + btoa("url=" + aqui(false) + "&defaultChainId=1"); return "https://app.binance.com/en/download?_dp=" + btoa(bnc); }
+  var WAPPS = [
+    { n: "MetaMask", logo: "metaMask", url: function (u) { return "https://metamask.app.link/dapp/" + u.replace(/^https?:\/\//, ""); } },
+    { n: "Trust Wallet", logo: "trust", url: function (u) { return "https://link.trustwallet.com/open_url?coin_id=60&url=" + enc(u); } },
+    { n: "Binance Wallet", logo: "binance", url: ANDROID ? null : binanceLink },
+    { n: "Coinbase Wallet", logo: "coinbase", url: function (u) { return "https://go.cb-w.com/dapp?cb_url=" + enc(u); } },
+    { n: "OKX Wallet", logo: "okx", url: function (u) { return "https://www.okx.com/download?deeplink=" + enc("okx://wallet/dapp/url?dappUrl=" + enc(u)); } },
+    { n: "Bitget Wallet", logo: "bitget", url: function (u) { return "https://bkcode.vip?action=dapp&url=" + enc(u); } },
+    { n: "Rabby", icon: RABBY, url: function (u) { return "https://go.rabby.io/mobile/index.html?_cmd=open-dapp&dapp=" + enc(u); } },
+    { n: "Rainbow", logo: "rainbow", url: function (u) { return "https://rnbwapp.com/dapp?url=" + enc(u); } },
+    { n: "TokenPocket", logo: "tokenPocket", url: function (u) { return "tpdapp://open?params=" + enc(JSON.stringify({ url: u, chain: "ETH", source: "Sectora" })); } },
+    { n: "imToken", logo: "imToken", url: function (u) { return "imtokenv2://navigate/DappView?url=" + enc(u); } }
+  ];
+  var WINST = [
+    { n: "MetaMask", logo: "metaMask", m: /metamask/i, web: "https://metamask.io/download/" },
+    { n: "Trust Wallet", logo: "trust", m: /trust/i, web: "https://trustwallet.com/download" },
+    { n: "Binance Wallet", logo: "binance", m: /binance/i, web: "https://www.binance.com/en/web3wallet" },
+    { n: "Coinbase Wallet", logo: "coinbase", m: /coinbase/i, web: "https://www.coinbase.com/wallet/downloads" },
+    { n: "OKX Wallet", logo: "okx", m: /okx/i, web: "https://www.okx.com/web3" },
+    { n: "Bitget Wallet", logo: "bitget", m: /bitget/i, web: "https://web3.bitget.com/" },
+    { n: "Rabby", icon: RABBY, m: /rabby/i, web: "https://rabby.io/" },
+    { n: "Rainbow", logo: "rainbow", m: /rainbow/i, web: "https://rainbow.me/download" },
+    { n: "TokenPocket", logo: "tokenPocket", m: /tokenpocket/i },
+    { n: "imToken", logo: "imToken", m: /imtoken/i }
+  ];
+  var JS = {};
+  function loadJs(src, ready) {
+    if (ready()) return Promise.resolve();
+    if (!JS[src]) JS[src] = new Promise(function (ok, bad) { var sc = document.createElement("script"); sc.src = src; sc.onload = function () { ready() ? ok() : bad(new Error(src)); }; sc.onerror = function () { delete JS[src]; bad(new Error(src)); }; document.head.appendChild(sc); });
+    return JS[src];
+  }
+  // logos: los mismos de staking (data URI con comillas: siempre por propiedad del DOM, nunca en innerHTML)
+  var wIcons = [];
+  function wRow(tag, attrs, src, logo, name, sub, extra) {
+    var ii = wIcons.push({ src: src || "", logo: logo || "" }) - 1;
+    return "<" + tag + ' class="hx-wr"' + attrs + '><span class="hx-wi" data-ii="' + ii + '">' + esc(String(name).charAt(0)) + '</span><span class="hx-wt"><b>' + esc(name) + "</b><small>" + esc(sub) + "</small>" + (extra || "") + "</span>" + (extra ? "" : '<i class="hx-wgo" aria-hidden="true">→</i>') + "</" + tag + ">";
+  }
+  function wPaint() {
+    var LG = window.SECTORA_WALLET_LOGOS || {};
+    [].forEach.call($("hpModalBody").querySelectorAll("span.hx-wi[data-ii]"), function (sp) {
+      var d = wIcons[+sp.dataset.ii], u = d && (d.src || LG[d.logo]); if (!u || !/^data:image\/|^https:\/\//.test(u)) return;
+      var im = document.createElement("img"); im.className = "hx-wi"; im.alt = ""; im.width = 28; im.height = 28; im.src = u; sp.replaceWith(im);
+    });
+  }
+  function wLogos() { loadJs("dashboard-wallet-logos.js", function () { return !!window.SECTORA_WALLET_LOGOS; }).then(function () { if (!$("hpModal").hidden) wPaint(); }, function () {}); }
   function pickWallet() {
     window.dispatchEvent(new Event("eip6963:requestProvider"));
     setTimeout(function () {
       var list = WALLETS.slice();
       if (!list.length && window.ethereum) list.push({ info: { name: "Browser wallet", uuid: "injected", icon: "" }, provider: window.ethereum });
-      if (!list.length) {
-        var u = "sectoraorg.com/dex#perps";
-        modal("<h3>" + t("chooseWallet") + "</h3><p>" + t("noWallet") + '</p><div class="hp-wl">' +
-          '<a href="https://metamask.app.link/dapp/' + u + '">MetaMask</a><a href="https://link.trustwallet.com/open_url?coin_id=60&url=' + encodeURIComponent("https://" + u) + '">Trust Wallet</a></div>');
-        return;
-      }
-      if (list.length === 1) return connect(list[0].provider);
-      modal("<h3>" + t("chooseWallet") + '</h3><div class="hp-wl">' + list.map(function (w, i) {
-        return '<button type="button" data-w="' + i + '">' + (w.info.icon ? '<img alt="" src="' + esc(w.info.icon) + '">' : "") + esc(w.info.name) + "</button>"; }).join("") + "</div>");
-      $("hpModalBody").onclick = function (e) { var b = e.target.closest("[data-w]"); if (b) { var p = list[+b.dataset.w].provider; modal(""); connect(p); } };
+      // dentro del navegador de una wallet en el telefono: directa (Brave y Opera traen su wallet: ahi se elige)
+      if (MOVIL && list.length && !list[0].provider.isBraveWallet && !/OPR\//.test(UA)) return connect(list[0].provider);
+      wView(list);
     }, 120);
+  }
+  function wView(list) {
+    wIcons = [];
+    var cp = '<em class="hx-wcp">' + t("wCopy") + "</em>", h;
+    var rows = list.map(function (w, i) { return wRow("button", ' type="button" data-w="' + i + '"', w.info.icon, "", w.info.name || "Browser wallet", MOVIL ? t("wDetected") : t("wExt")); }).join("");
+    var wc = wRow("button", ' type="button" data-wc="1"', "", "walletConnect", "WalletConnect", MOVIL ? t("wWcSubM") : t("wWcSubD")) + '<div class="hx-wqr" id="hpWcBox" hidden></div>';
+    if (MOVIL) {
+      h = "<h3>" + t("wTitleM") + '</h3><p class="hx-wst" id="hpWlSt">' + t("wNoteM") + '</p><div class="hx-wl">' + rows + wc +
+        WAPPS.map(function (a) {
+          if (!a.url) return wRow("button", ' type="button" data-copy="1"', a.icon, a.logo, a.n, t("wCopySub"), cp);
+          return wRow("a", ' href="' + esc(a.url(aqui())) + '" rel="noopener"', a.icon, a.logo, a.n, t("wOpens"));
+        }).join("") + wRow("button", ' type="button" data-copy="1"', LINK_ICO, "", t("wAnother"), t("wCopySub"), cp) +
+        '</div><p class="hx-wfoot">' + t("wFoot") + "</p>";
+    } else {
+      var det = list.map(function (w) { return w.info.name || ""; }).join(" ");
+      h = "<h3>" + t("chooseWallet") + '</h3><p class="hx-wst" id="hpWlSt"' + (list.length ? " hidden" : "") + ">" + t("wNoExt") + '</p><div class="hx-wl">' + rows +
+        (list.length ? '<div class="hx-wsec">' + t("wOthers") + "</div>" : "") + wc +
+        WINST.filter(function (w) { return !w.m.test(det); }).map(function (w) {
+          return w.web ? wRow("a", ' href="' + esc(w.web) + '" target="_blank" rel="noopener"', w.icon, w.logo, w.n, t("wInstall")) : wRow("button", ' type="button" data-copy="1"', w.icon, w.logo, w.n, t("wPhoneApp"));
+        }).join("") + wRow("button", ' type="button" data-copy="1"', LINK_ICO, "", t("wPhone"), t("wCopySub"), cp) + "</div>";
+    }
+    modal(h); wPaint(); wLogos();
+    $("hpModalBody").onclick = function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.w != null) { var pv = list[+b.dataset.w].provider; modal(""); return connect(pv); }
+      if (b.dataset.copy) return wCopy(b);
+      if (b.dataset.wc) { b.hidden = true; return wcPanel(); }
+      if (b.dataset.wcx) { var bx = $("hpWcBox"), r = $("hpModalBody").querySelector("[data-wc]"); if (bx) { bx.hidden = true; bx.innerHTML = ""; } if (r) r.hidden = false; return; }
+      if (b.dataset.wccopy) { if (WC.uri && navigator.clipboard) navigator.clipboard.writeText(WC.uri).then(function () { b.textContent = t("wCopiedBtn"); setTimeout(function () { b.textContent = t("wWcCopy"); }, 1600); }, function () {}); return; }
+      if (b.dataset.wcretry) return wcPanel();
+    };
+  }
+  function wCopy(b) {
+    var u = aqui(), st = $("hpWlSt"), em = b.querySelector(".hx-wcp");
+    function ok() { if (st) { st.hidden = false; st.textContent = t("wCopied"); } if (em) { em.textContent = t("wCopiedBtn"); setTimeout(function () { em.textContent = t("wCopy"); }, 2000); } }
+    (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(u) : Promise.reject()).then(ok, function () { if (st) { st.hidden = false; st.textContent = u; } });
+  }
+
+  /* ---------- WalletConnect (el mismo paquete local y el mismo proyecto que staking) ---------- */
+  var WC = { p: null, prom: null, uri: "", busy: false }, WC_MARK = "sx:dex:wc";
+  // almacenamiento propio del DEX: todas las claves de la sesion llevan el prefijo sx-dex-wc: (no pisa la de staking)
+  function wcStore() {
+    var P = "sx-dex-wc:";
+    function rd(k) { var v = localStorage.getItem(P + k); if (v == null) return undefined; try { return JSON.parse(v); } catch (e) { return v; } }
+    return {
+      getKeys: async function () { var o = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(P) === 0) o.push(k.slice(P.length)); } return o; },
+      getEntries: async function () { var ks = await this.getKeys(); return ks.map(function (k) { return [k, rd(k)]; }); },
+      getItem: async function (k) { return rd(k); },
+      setItem: async function (k, v) { localStorage.setItem(P + k, JSON.stringify(v)); },
+      removeItem: async function (k) { localStorage.removeItem(P + k); }
+    };
+  }
+  function wcProv() {
+    if (WC.prom) return WC.prom;
+    WC.prom = loadJs("walletconnect-provider.min.js?v=20260809a", function () { return !!window.WalletConnectEthereumProvider; })
+      .then(function () {
+        return window.WalletConnectEthereumProvider.EthereumProvider.init({
+          projectId: "a491fc0784a2751d886adfc7a687c8cb",   // el mismo proyecto que staking y el panel
+          // Arbitrum (depositos de perpetuos) y Ethereum ($SECT spot); al ir en optionalChains ninguna se exige
+          chains: [42161], optionalChains: [42161, 1],
+          rpcMap: { 42161: "https://arb1.arbitrum.io/rpc", 1: "https://ethereum-rpc.publicnode.com" },
+          showQrModal: false, customStoragePrefix: "sectora-dex", storage: wcStore(),
+          metadata: { name: "Sectora DEX", description: "Perpetuals and $SECT spot on Sectora DEX.", url: location.origin, icons: [location.origin + "/icons/v2/icon-192.png"] }
+        });
+      })
+      .then(function (pv) { WC.p = pv; pv.on("disconnect", wcGone); pv.on("session_delete", wcGone); return pv; })
+      .catch(function (e) { WC.prom = null; throw e; });
+    return WC.prom;
+  }
+  function wcGone() { try { localStorage.removeItem(WC_MARK); } catch (e) {} if (WC.p && S.provider === WC.p) disconnect(); }
+  function wcCopyBtn() { return '<button type="button" class="hx-btn hx-btn-g hx-wcc" data-wccopy="1"' + (WC.uri ? "" : " disabled") + ">" + t("wWcCopy") + "</button>"; }
+  function wcSt(txt, bad, retry) {
+    var e = $("hpWcSt"); if (!e) return; e.textContent = txt; e.classList.toggle("is-bad", !!bad);
+    if (retry) { var r = document.createElement("button"); r.type = "button"; r.className = "hx-tbtn hx-wcr"; r.dataset.wcretry = "1"; r.textContent = t("wWcRetry"); e.appendChild(r); }
+  }
+  function wcPanel() {
+    var bx = $("hpWcBox"); if (!bx) return; bx.hidden = false;
+    bx.innerHTML = '<button type="button" class="hx-wcx" data-wcx="1">' + t("wWcClose") + '</button><p class="hx-wcs" id="hpWcSt">' + t("wWcPrep") + "</p>" +
+      (MOVIL ? wcCopyBtn() : "") + '<div class="hx-wqrb" id="hpWcQr"></div><p class="hx-wqt">' + t("wWcScan") + "</p>" + (MOVIL ? "" : wcCopyBtn());
+    try { bx.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+    if (WC.uri) wcPaint(); wcRun();
+  }
+  function wcPaint() {
+    if (!WC.uri || !$("hpWcBox")) return;
+    [].forEach.call($("hpModalBody").querySelectorAll("[data-wccopy]"), function (b) { b.disabled = false; });
+    wcSt(MOVIL ? t("wWcReadyM") : t("wWcReadyD"));
+    loadJs("qrcode-generator.min.js?v=20260809a", function () { return !!window.SectoraQR; }).then(function () {
+      var q = $("hpWcQr"); if (!q || !WC.uri) return; var g = window.SectoraQR(0, "M"); g.addData(WC.uri); g.make(); q.innerHTML = g.createSvgTag({ cellSize: 4, margin: 2 });   // SVG generado aqui
+    }, function () { wcSt(t("wWcFail"), true); });
+  }
+  async function wcRun() {
+    if (WC.busy) return;
+    WC.busy = true; var pv;
+    try { pv = await wcProv(); } catch (e) { WC.busy = false; wcSt(t("wWcFail"), true, true); return; }
+    if (pv.session && pv.accounts && pv.accounts.length) { WC.busy = false; return wcDone(pv); }
+    function onUri(u) { if (typeof u === "string" && /^wc:/.test(u)) { WC.uri = u; wcPaint(); } }
+    pv.on("display_uri", onUri);
+    try { await pv.connect(); wcDone(pv); }
+    catch (e) {
+      WC.uri = ""; var rej = /reject|denied|cancel/i.test((e && e.message) || "");
+      if ($("hpWcSt")) { wcSt(rej ? t("wWcRej") : t("wWcExp"), true, true); var q = $("hpWcQr"); if (q) q.textContent = ""; [].forEach.call($("hpModalBody").querySelectorAll("[data-wccopy]"), function (b) { b.disabled = true; }); }
+    } finally { try { pv.removeListener("display_uri", onUri); } catch (e) {} WC.busy = false; }
+  }
+  function wcDone(pv) { try { localStorage.setItem(WC_MARK, "1"); } catch (e) {} WC.uri = ""; if ($("hpWcBox")) modal(""); connect(pv); }
+  // al volver a la pagina: si la ultima conexion fue por WalletConnect, se restaura sola (sin pedir nada)
+  function wcRestore() {
+    if (MOVIL && (WALLETS.length || window.ethereum)) return;
+    var m = null; try { m = localStorage.getItem(WC_MARK); } catch (e) {} if (m !== "1") return;
+    wcProv().then(function (pv) { if (pv.session && pv.accounts && pv.accounts.length) connect(pv); else try { localStorage.removeItem(WC_MARK); } catch (e) {} }).catch(function () {});
   }
   async function connect(provider) {
     try {
       var acc = await provider.request({ method: "eth_requestAccounts" });
       if (!acc || !acc[0]) return;
       S.provider = provider; S.user = E.getAddress(acc[0]); S.chainId = await provider.request({ method: "eth_chainId" });
-      try { localStorage.setItem("sx:hl:last", "1"); } catch (e) {}
+      try { localStorage.setItem("sx:hl:last", WC.p && provider === WC.p ? "wc" : "1"); } catch (e) {}
       if (provider.on) {
         provider.on("accountsChanged", function (a) { if (!a || !a[0]) disconnect(); else { S.user = E.getAddress(a[0]); S.acct = null; S.orders = []; S.fills = []; loadAgent(); paintConnect(); subUser(); refreshAcct(); } });
         provider.on("chainChanged", function (c) { S.chainId = c; });
@@ -744,7 +904,7 @@
       loadAgent(); paintConnect(); renderAcct(); updateSubmit(); subUser(); await refreshAcct();
     } catch (e) { toast(t("err") + ": " + (e.shortMessage || e.message || e), true); }
   }
-  function disconnect() { S.user = S.provider = S.agent = S.acct = null; S.orders = []; S.fills = []; S.agentOk = S.builderOk = false; subUser(); paintConnect(); renderTable(); renderAcct(); updateSubmit(); }
+  function disconnect() { var wp = S.provider; if (wp && WC.p && wp === WC.p) { try { localStorage.removeItem(WC_MARK); localStorage.removeItem("sx:hl:last"); } catch (e) {} setTimeout(function () { try { wp.disconnect(); } catch (e) {} }, 0); } S.user = S.provider = S.agent = S.acct = null; S.orders = []; S.fills = []; S.agentOk = S.builderOk = false; subUser(); paintConnect(); renderTable(); renderAcct(); updateSubmit(); }
   // la pestana Trade usa la misma wallet conectada en la cabecera
   window.SectoraWallet = { connect: function () { pickWallet(); }, get user() { return S.user; }, get provider() { return S.provider; } };
   var walletSent = null;
@@ -1590,6 +1750,7 @@
   if (!panel.hidden) startPerps();
   try {
     // en la miniatura de la portada (iframe) nunca se reconecta la billetera
-    if (window.self === window.top && localStorage.getItem("sx:hl:last") && window.ethereum) window.ethereum.request({ method: "eth_accounts" }).then(function (a) { if (a && a[0]) connect(window.ethereum); });
+    if (window.self === window.top && localStorage.getItem("sx:hl:last") === "wc") wcRestore();
+    else if (window.self === window.top && localStorage.getItem("sx:hl:last") && window.ethereum) window.ethereum.request({ method: "eth_accounts" }).then(function (a) { if (a && a[0]) connect(window.ethereum); });
   } catch (e) {}
 })();
