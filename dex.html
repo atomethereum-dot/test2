@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <script>if(location.protocol==="http:"&&/(^|\.)sectoraorg\.com$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>
 <!-- portada: solo al entrar sin #hash y una vez por sesion -->
-<script>(function(){var d=document.documentElement;try{if(!location.hash&&!sessionStorage.getItem("sx:hero"))d.classList.add("sxh-on")}catch(e){if(!location.hash)d.classList.add("sxh-on")}})();</script>
+<script>(function(){if(!location.hash)document.documentElement.classList.add("sxh-on")})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Sectora DEX · Sectora Foundation</title>
 <meta name="description" content="Sectora DEX: trade 200+ perpetual markets with up to 40x leverage from your own wallet, and buy SECT on Uniswap." data-x-attr="content:dex.meta.description" />
