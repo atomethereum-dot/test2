@@ -127,5 +127,9 @@
     K.forEach(function (k, i) { if (typeof T[l][i] === "string") o[k] = T[l][i]; });
     X[l] = o;
   });
+  /* enlace "DEX documents" del pie del terminal, en los 14 idiomas */
+  var DOCS = { en: "DEX documents", es: "Documentos del DEX", zh: "DEX 文件", hi: "DEX दस्तावेज़", ar: "مستندات DEX", pt: "Documentos da DEX", fr: "Documents du DEX",
+    ru: "Документы DEX", de: "DEX-Dokumente", ja: "DEX ドキュメント", ko: "DEX 문서", it: "Documenti del DEX", tr: "DEX belgeleri", vi: "Tài liệu DEX" };
+  Object.keys(DOCS).forEach(function (l) { X[l] = X[l] || {}; X[l]["dex.footer.docs"] = DOCS[l]; });
   window.SECTORA_I18N_EXTRA = X;
 })();

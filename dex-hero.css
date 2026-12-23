@@ -598,8 +598,10 @@ html.hx-on .dx-lang .dxl-b:hover,html.hx-on .dx-lang.on .dxl-b{border-color:#3a3
 /* telefonos estrechos: el boton "Launch DEX" de la barra deja sitio al selector (el de la portada sigue debajo) */
 @media (max-width:340px){.sxh-nav>.sxh-lang+.sxh-b{display:none}}
 /* pie: en cualquier idioma, columnas y correos caben en pantallas estrechas */
-.sxf-cols{grid-template-columns:repeat(4,minmax(0,1fr))}
-.sxf-col a,.sxf-col h4{overflow-wrap:anywhere}
+.sxf-cols{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sxf-docs h4{color:#fff}
+.sxf-col a,.sxf-col button,.sxf-col h4{overflow-wrap:break-word;min-width:0}
+.sxf-col b,.sxf-col em{flex:none;white-space:nowrap}
 @media (max-width:980px){.sxf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sxf-mail>div{min-width:0}
 .sxf-mail a{overflow-wrap:anywhere}
