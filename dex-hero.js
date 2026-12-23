@@ -51,6 +51,7 @@
 
   function enter(tab) {
     try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+    try { if (window.SX_DEX_INTRO) window.SX_DEX_INTRO(); } catch (e) {} // animacion de entrada al DEX (debajo de la portada que se desvanece)
     alive = false; root.classList.add("is-out"); timers.forEach(clearInterval); try { ws && ws.close(); } catch (e) {}
     setTimeout(liveStop, 480);
     (FILMS || []).forEach(function (f) { try { f.para(false); } catch (e) {} }); root.querySelectorAll("video").forEach(function (v) { try { v.pause(); v.muted = true; } catch (e) {} });

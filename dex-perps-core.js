@@ -183,26 +183,35 @@
     var n = nonce(), action = { type: "updateLeverage", asset: asset, isCross: !!isCross, leverage: Math.round(leverage) };
     return exchange(action, n, await signL1(agent, action, n));
   }
-  // o = { asset, isBuy, px, sz, reduceOnly, tif: "Ioc"|"Gtc", szDecimals }
-  function orderAction(orders, withBuilder) {
-    var action = { type: "order", orders: orders.map(function (o) {
-      return { a: o.asset, b: !!o.isBuy, p: wire(roundPx(o.px, o.szDecimals)), s: wire(roundSz(o.sz, o.szDecimals)), r: !!o.reduceOnly, t: { limit: { tif: o.tif || "Gtc" } } };
-    }), grouping: "na" };
+  // o = { asset, isBuy, px, sz, reduceOnly, tif: "Ioc"|"Gtc"|"Alo", szDecimals, trigger?: { px, tpsl: "tp"|"sl", isMarket } }
+  // mismo orden de claves que order_request_to_order_wire / order_type_to_wire del SDK oficial (la firma depende de ello)
+  function orderWire(o) {
+    var t = o.trigger
+      ? { trigger: { isMarket: o.trigger.isMarket !== false, triggerPx: wire(roundPx(o.trigger.px, o.szDecimals)), tpsl: o.trigger.tpsl } }
+      : { limit: { tif: o.tif || "Gtc" } };
+    return { a: o.asset, b: !!o.isBuy, p: wire(roundPx(o.px, o.szDecimals)), s: wire(roundSz(o.sz, o.szDecimals)), r: !!o.reduceOnly, t: t };
+  }
+  // grouping: "na" (normal), "normalTpsl" (orden + su TP/SL), "positionTpsl" (TP/SL de la posicion abierta)
+  function orderAction(orders, withBuilder, grouping) {
+    var action = { type: "order", orders: orders.map(orderWire), grouping: grouping || "na" };
     if (withBuilder && CFG.builder) action.builder = { b: CFG.builder.toLowerCase(), f: CFG.builderFee };
     return action;
   }
-  async function placeOrders(agent, orders, withBuilder) {
-    var n = nonce(), action = orderAction(orders, withBuilder);
+  async function placeOrders(agent, orders, withBuilder, grouping) {
+    var n = nonce(), action = orderAction(orders, withBuilder, grouping);
     return exchange(action, n, await signL1(agent, action, n));
   }
-  async function cancel(agent, asset, oid) {
-    var n = nonce(), action = { type: "cancel", cancels: [{ a: asset, o: oid }] };
+  async function cancel(agent, asset, oid) { return cancelMany(agent, [{ asset: asset, oid: oid }]); }
+  async function cancelMany(agent, list) {
+    var n = nonce(), action = { type: "cancel", cancels: list.map(function (c) { return { a: c.asset, o: c.oid }; }) };
     return exchange(action, n, await signL1(agent, action, n));
   }
+  // TP/SL a mercado: al dispararse se ejecuta a mercado; el precio limite deja 10 % de margen
+  function triggerLimitPx(trig, isBuy, szDecimals) { return roundPx(trig * (isBuy ? 1.1 : 0.9), szDecimals); }
   function marketPx(mid, isBuy, szDecimals) { return roundPx(mid * (isBuy ? 1 + CFG.slippage : 1 - CFG.slippage), szDecimals); }
 
   return { CFG: CFG, packb: packb, actionHash: actionHash, signL1: signL1, signUser: signUser, userTyped: userTyped,
     wire: wire, roundPx: roundPx, roundSz: roundSz, info: info, exchange: exchange, nonce: nonce,
     approveAgent: approveAgent, approveBuilderFee: approveBuilderFee, withdraw: withdraw, updateLeverage: updateLeverage,
-    orderAction: orderAction, placeOrders: placeOrders, cancel: cancel, marketPx: marketPx };
+    orderWire: orderWire, orderAction: orderAction, placeOrders: placeOrders, cancel: cancel, cancelMany: cancelMany, marketPx: marketPx, triggerLimitPx: triggerLimitPx };
 });

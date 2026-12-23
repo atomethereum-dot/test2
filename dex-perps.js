@@ -974,6 +974,7 @@
      pagina este ocupada cargando el grafico y el libro, asi la intro fluye siempre y se ve nitida en cualquier pantalla.
      ~1,8 s. Se corta al salir de Perps y respeta "reducir movimiento". */
   var introCtl = null;
+  window.SX_DEX_INTRO = function () { playIntro(); };
   function stopIntro() { if (introCtl) { var f = introCtl; introCtl = null; f(); } }
   function playIntro() {
     stopIntro();
@@ -1022,7 +1023,7 @@
     if (!$("hpPicker").hidden) renderPicker();
   }
   new MutationObserver(paintStatic).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  new MutationObserver(function () { perpsOn(); if (!panel.hidden) { startPerps(); playIntro(); setTimeout(function () { renderBookFrame(); renderBook(); }, 30); } else stopIntro(); }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+  new MutationObserver(function () { perpsOn(); if (!panel.hidden) { startPerps(); setTimeout(function () { renderBookFrame(); renderBook(); }, 30); } else stopIntro(); }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
   perpsOn();
   var rz = 0;
   window.addEventListener("resize", function () {
