@@ -513,3 +513,7 @@ html.hx-on .dx-footer .dx-store-badges{display:none}
 .sx-spin i.b{left:-1.4px;top:-1.4px;width:2.8px;height:2.8px;background:#3b82ff}
 .sx-pct{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;font:400 22px/1 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 @media (max-width:600px){.sx-pct{font-size:18px}}
+/* textos largos de otros idiomas en telefonos estrechos: los botones del formulario parten la linea en vez de cortarse,
+   y en 300 px o menos el par deja fuera la etiqueta "Perpetual · 40x" para que el cambio de 24 h no salga de la pantalla */
+@media (max-width:420px){.hx-buy,.hx-sell,.hx-main{white-space:normal;line-height:1.15;height:auto;min-height:40px;padding:5px 6px;text-overflow:clip}}
+@media (max-width:300px){.hx-pair .hx-pair-t small{display:none!important}.hx-pair{gap:7px}}

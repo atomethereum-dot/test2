@@ -24,9 +24,39 @@
     'html.sxin-on,html.sxin-on body{overflow:hidden}';
   d.head.appendChild(css);
 
-  var root = d.createElement('div'); root.id = 'sxIn'; root.setAttribute('aria-hidden', 'true');
-  root.innerHTML = '<canvas></canvas><div class="h"><div class="t"><span>Sectora DEX</span><span>Perpetuals</span></div><p>The pro terminal for on-chain markets</p></div>';
+  /* idioma: el mismo que elegira dex-i18n.js (?lang, el guardado en sectora_lang o el del navegador; el espanol solo si se eligio) */
+  var LG = (function () {
+    var S = { en: 1, es: 1, zh: 1, hi: 1, ar: 1, pt: 1, fr: 1, ru: 1, de: 1, ja: 1, ko: 1, it: 1, tr: 1, vi: 1 }, l = null;
+    try { l = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch (e) {}
+    if (!S[l]) { try { l = localStorage.getItem('sectora_lang'); } catch (e) { l = null; } }
+    if (!S[l]) { l = 'en'; var n = navigator.languages || [navigator.language || '']; for (var i = 0; i < n.length; i++) { var c = String(n[i] || '').toLowerCase().split('-')[0]; if (c !== 'es' && S[c]) { l = c; break; } } }
+    return l;
+  })();
+  var IT = {
+    en: ['Perpetuals', 'The pro terminal for on-chain markets', 'INITIALIZING', 'READY'],
+    es: ['Perpetuos', 'La terminal pro para los mercados on-chain', 'INICIANDO', 'LISTO'],
+    zh: ['永续合约', '面向链上市场的专业交易终端', '初始化', '就绪'],
+    hi: ['परपेचुअल्स', 'ऑन-चेन बाज़ारों के लिए प्रो टर्मिनल', 'शुरू हो रहा है', 'तैयार'],
+    ar: ['العقود الدائمة', 'المنصة الاحترافية لأسواق السلسلة', 'جارٍ التهيئة', 'جاهز'],
+    pt: ['Perpétuos', 'O terminal pro para os mercados on-chain', 'INICIANDO', 'PRONTO'],
+    fr: ['Perpétuels', 'Le terminal pro des marchés on-chain', 'INITIALISATION', 'PRÊT'],
+    ru: ['Фьючерсы', 'Профессиональный терминал для on-chain рынков', 'ЗАГРУЗКА', 'ГОТОВО'],
+    de: ['Perpetuals', 'Das Profi-Terminal für On-Chain-Märkte', 'INITIALISIERUNG', 'BEREIT'],
+    ja: ['無期限先物', 'オンチェーン市場のためのプロ向けターミナル', '初期化中', '準備完了'],
+    ko: ['무기한 선물', '온체인 시장을 위한 프로 터미널', '초기화 중', '준비 완료'],
+    it: ['Perpetui', 'Il terminale pro per i mercati on-chain', 'AVVIO', 'PRONTO'],
+    tr: ['Vadeli sürekli', 'On-chain piyasalar için profesyonel terminal', 'BAŞLATILIYOR', 'HAZIR'],
+    vi: ['Hợp đồng vĩnh cửu', 'Terminal chuyên nghiệp cho thị trường on-chain', 'ĐANG KHỞI ĐỘNG', 'SẴN SÀNG']
+  }[LG];
+
+  var root = d.createElement('div'); root.id = 'sxIn'; root.setAttribute('aria-hidden', 'true'); root.setAttribute('lang', LG);
+  if (LG === 'ar') root.setAttribute('dir', 'rtl');
+  root.innerHTML = '<canvas></canvas><div class="h"><div class="t"><span>Sectora DEX</span><span>' + IT[0] + '</span></div><p>' + IT[1] + '</p></div>';
   d.body.insertBefore(root, d.body.firstChild);
+  // las palabras largas de algunos idiomas (p. ej. "Фьючерсы") no deben salirse en telefonos estrechos: se ajusta el tamano
+  (function () { var t = root.querySelector('.t'); if (!t) return; var sp = t.querySelectorAll('span'), w = t.clientWidth, mx = 0, i;
+    for (i = 0; i < sp.length; i++) { sp[i].style.display = 'inline-block'; mx = Math.max(mx, sp[i].getBoundingClientRect().width); sp[i].style.display = ''; }
+    if (w && mx > w) t.style.fontSize = Math.floor(parseFloat(getComputedStyle(t).fontSize) * w / mx) + 'px'; })();
   de.classList.add('sxin-on');
 
   var cv = root.querySelector('canvas'), hd = root.querySelector('.h'), sub = root.querySelector('p');
@@ -76,7 +106,7 @@
       }
       bar(X0, X0 + TW, YT + 28, p);
       led(X0 + 2.4, YT + 47);
-      mono(p < 1 ? 'INITIALIZING' : 'READY', X0 + 12, YT + 47, 'left', p < 1 ? 'rgba(255,255,255,.6)' : 'rgb(' + NB + ')');
+      mono(p < 1 ? IT[2] : IT[3], X0 + 12, YT + 47, 'left', p < 1 ? 'rgba(255,255,255,.6)' : 'rgb(' + NB + ')');
       mono(pct(p), X0 + TW, YT + 47, 'right', 'rgba(255,255,255,.9)', 1);
       c.globalAlpha = 1;
     }

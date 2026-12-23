@@ -533,7 +533,7 @@
     var ifr = document.createElement("iframe"); ifr.title = "Sectora DEX Perpetuals"; ifr.tabIndex = -1; ifr.setAttribute("scrolling", "no");
     box.appendChild(ifr); crop.appendChild(box);
     live = { box: box, ifr: ifr, vw: 0, iv: 0 }; liveSize();
-    ifr.src = "dex.html#perps";
+    ifr.src = "dex.html?lang=" + encodeURIComponent((document.documentElement.getAttribute("lang") || "en").slice(0, 2)) + "#perps";
     var t0 = Date.now(), me = live;
     me.iv = setInterval(function () {
       if (live !== me) { clearInterval(me.iv); return; }

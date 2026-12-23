@@ -86,6 +86,9 @@
       netFee: "网络费", netFeeV: "以 ETH 支付 · 由钱包设定", altUni: "在 Uniswap 打开", router: "Uniswap V3 路由", done: "完成", youGot: "你获得" }
   };
   Object.keys(SWAP_TXT).forEach(function (l) { Object.assign(TXT[l], SWAP_TXT[l]); });
+  /* los demas idiomas del selector (dex-spot-i18n.js, se carga antes) */
+  var XTXT = window.SX_SPOT_TXT || {};
+  Object.keys(XTXT).forEach(function (l) { TXT[l] = Object.assign({}, TXT[l] || {}, XTXT[l]); });
   function L() { var l = (document.documentElement.getAttribute("lang") || "en").slice(0, 2); return TXT[l] ? l : "en"; }
   function t(k) { return (TXT[L()][k] != null ? TXT[L()][k] : TXT.en[k]) || k; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }

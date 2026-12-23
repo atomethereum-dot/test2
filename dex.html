@@ -51,13 +51,13 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
 <script>(function(){var d=document.documentElement;function f(){var z=Math.min(innerWidth/1440,innerHeight/760);z=Math.max(1,Math.min(z,4));d.style.setProperty("--dxz",z.toFixed(4));d.classList.toggle("dx-wide",innerWidth/z>1800);d.classList.toggle("dx-wider",innerWidth/z>2400);}f();addEventListener("resize",f);})();</script>
 <link rel="stylesheet" href="styles.css?v=20260810x" />
 <link rel="stylesheet" href="dex.css?v=20261013p" />
-<link rel="stylesheet" href="dex-perps.css?v=20261222j" />
-<link rel="stylesheet" href="dex-hero.css?v=20261222x" />
+<link rel="stylesheet" href="dex-perps.css?v=20261223a" />
+<link rel="stylesheet" href="dex-hero.css?v=20261223a" />
 <script>/* la analitica no se carga dentro de la miniatura de Perps de la portada (iframe) */if(window.self===window.top){(function(){var s=document.createElement("script");s.src="/analytics.js";s.defer=true;document.head.appendChild(s)})()}</script>
 </head>
 <body>
 <!-- Intro de carga (modelo 14): tapa la pagina desde el primer cuadro y se retira sola (dex-intro.js). -->
-<script src="dex-intro.js?v=20261222c"></script>
+<script src="dex-intro.js?v=20261223b"></script>
 
 <!-- Portada del DEX (opcion 23 mejorada): foco de luz sobre la terminal de perpetuos con datos en vivo de BTC-USDC (dex-hero.js).
      Misma tipografia que Trade y Perpetuals (IBM Plex Sans). Cabe entera en cualquier pantalla. El boton de operar la cierra y muestra el DEX. -->
@@ -69,14 +69,14 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
     <nav class="sxh-nav">
       <a class="sxh-lg" href="https://sectoraorg.com/" aria-label="Sectora"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="9" fill="#1569ff"/><circle class="ring" cx="50" cy="50" r="27.2" fill="none" stroke="#fff" stroke-width="6.1"/></svg>Sectora<em>DEX</em></a>
       <div class="sxh-nl"><button type="button" data-sxh="trade">Trade</button><button type="button" data-sxh="perps">Perpetuals</button><a href="https://sectoraorg.com/docs#s02">Legal</a><a href="https://sectoraorg.com/docs">Docs</a></div>
-      <button class="sxh-b sxh-b2 sxh-bs sxh-neon" type="button" data-sxh="trade"><span>Launch DEX</span></button>
+      <div class="sxh-lang" data-dxl></div><button class="sxh-b sxh-b2 sxh-bs sxh-neon" type="button" data-sxh="trade"><span>Launch DEX</span></button>
     </nav>
     <div class="sxh-main">
       <div class="sxh-tx">
         <p class="sxh-eb"><i></i><span>Official exchange · Sectora Foundation<span class="sxh-ebx">, Illinois US</span></span></p>
         <h1>The pro terminal<br><span class="b">for on-chain markets.</span></h1>
         <div class="sxh-rule"></div>
-        <p class="sxh-lead">Live order books, TradingView charts and up to 40x leverage. Signed by your wallet, every time.</p>
+        <p class="sxh-lead">Live order books, advanced charts and up to 40x leverage. Signed by your wallet, every time.</p>
         <div class="sxh-cta"><button class="sxh-b sxh-b1 sxh-neon" type="button" data-sxh="trade"><span>Go to DEX and trade</span><span class="arrow">→</span></button><a class="sxh-b sxh-b2 sxh-neon" href="https://sectoraorg.com/docs#s02"><span>Legal documents</span><span class="arrow">↗</span></a></div>
       </div>
       <div class="sxh-term" aria-hidden="true">
@@ -136,10 +136,10 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
         </div>
       </div>
       <div class="sxl-four">
-        <div class="sxl-cell"><span class="sxl-n">03</span><h3>Real-time data</h3><p>TradingView charts, a live order book and trades streamed as they happen.</p></div>
+        <div class="sxl-cell"><span class="sxl-n">03</span><h3>Real-time data</h3><p>Advanced charts, a live order book and trades streamed as they happen.</p></div>
         <div class="sxl-cell"><span class="sxl-n">04</span><h3>Self-custody</h3><p>Every order is signed by your wallet. The trading key stays in your browser and can never withdraw.</p></div>
         <div class="sxl-cell"><span class="sxl-n">05</span><h3>Fast funding</h3><p>Deposit USDC from Arbitrum from 5 USDC and trade in about a minute. Withdraw anytime.</p></div>
-        <div class="sxl-cell"><span class="sxl-n">06</span><h3>Any wallet</h3><p>Any browser wallet, plus MetaMask and Trust Wallet on mobile. In English, Español, Português and 中文.</p></div>
+        <div class="sxl-cell"><span class="sxl-n">06</span><h3>Any wallet</h3><p>Any browser wallet, plus MetaMask and Trust Wallet on mobile. Available in 14 languages.</p></div>
       </div>
     </div>
   </section>
@@ -294,9 +294,9 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
     <button type="button" class="sxck-btn sxck-no" id="sxCkNo"><span>Reject non-essential</span></button>
   </div>
 </aside>
-<script src="dex-hero.js?v=20261222x" async></script>
+<script src="dex-hero.js?v=20261223a" async></script>
 <!-- Aviso de Perps (modelo 19): una vez por persona, despues de la intro (dex-pop.js) -->
-<script src="dex-pop.js?v=20261223d" defer></script>
+<script src="dex-pop.js?v=20261223f" defer></script>
 
 <div class="dx">
   <div class="dx-glow" aria-hidden="true"></div>
@@ -345,7 +345,7 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
 
       <div class="dx-topbar-right">
         <div class="lang-switch-wrap">
-          <select class="lang-switch" id="dexLangSwitch" data-i18n-attr="aria-label:nav.langLabel" aria-label="Language"></select>
+          <div class="dx-lang" id="dexLangSwitch" data-dxl></div>
         </div>
         <button class="dx-connect-btn" type="button" id="dexConnectBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="17" cy="15" r="1"/></svg>
@@ -1169,12 +1169,16 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
 
 <script src="translations.js?v=20260821a"></script>
 <script src="dex-i18n-sect.js?v=20261013c"></script>
-<script src="i18n.js?v=20260808h"></script>
-<script src="dex.js?v=20261222b"></script>
+<script src="dex-i18n-x.js?v=20261223a"></script>
+<script src="dex-i18n.js?v=20261223a"></script>
+<script src="dex-i18n-land.js?v=20261223a"></script>
+<script src="dex.js?v=20261223a"></script>
 <script src="dex-lwc-4.2.3.min.js"></script>
-<script src="dex-spot.js?v=20261222k"></script>
+<script src="dex-spot-i18n.js?v=20261223a"></script>
+<script src="dex-spot.js?v=20261223a"></script>
 <script src="dex-ethers-6.13.4.umd.min.js"></script>
 <script src="dex-perps-core.js?v=20261222b"></script>
-<script src="dex-perps.js?v=20261222n"></script>
+<script src="dex-perps-i18n.js?v=20261223a"></script>
+<script src="dex-perps.js?v=20261223a"></script>
 </body>
 </html>

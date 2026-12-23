@@ -12,7 +12,7 @@
       markets: "Markets", search: "Search market", mark: "Mark", oracle: "Oracle", chg: "24h change", vol: "24h volume", funding: "Funding / 1h", oi: "Open interest",
       book: "Order book", price: "Price", size: "Size", total: "Total", long: "Long", short: "Short", market: "Market", limit: "Limit",
       cross: "Cross", isolated: "Isolated", leverage: "Leverage", amount: "Size (USD)", limitPx: "Limit price", reduce: "Reduce only",
-      posSize: "Position size", margin: "Margin required", liq: "Est. liquidation price", fees: "Fees", feeTxt: "Hyperliquid 0.045% + Sectora 0.05%",
+      posSize: "Position size", margin: "Margin required", liq: "Est. liquidation price", fees: "Fees", feeTxt: "Execution 0.045% + Sectora 0.05%",
       connect: "Connect wallet", enable: "Enable trading", deposit: "Deposit USDC", openLong: "Open long", openShort: "Open short",
       account: "Account", equity: "Account value", avail: "Available", used: "Margin used", depositBtn: "Deposit", withdrawBtn: "Withdraw",
       positions: "Positions", orders: "Open orders", noPos: "No open positions.", noOrd: "No open orders.",
@@ -23,12 +23,12 @@
       risk: "Trading perpetuals with leverage can lose all your margin. Sectora never holds your funds.",
       min10: "Minimum order value is $10.", filled: "Filled", resting: "Order placed", sent: "Order sent", disconnect: "Disconnect",
       signing: "Confirm in your wallet…", working: "Sending…", done: "Trading enabled", err: "Error", closing: "Closing position…", lev: "lev.",
-      depTitle: "Deposit USDC", depNet: "Network: Arbitrum · native USDC only · minimum 5 USDC · arrives in about 1 minute", yourBal: "Your USDC on Arbitrum", amountUsdc: "Amount (USDC)", max: "Max", depGo: "Deposit", switching: "Switching your wallet to Arbitrum…", needGas: "You need a little ETH on Arbitrum to pay the network fee.", noArbUsdc: "No USDC on Arbitrum? Move it from any network with the Sectora wallet:", depSent: "Deposit sent. Your balance updates in about 1 minute.", min5: "Minimum deposit is 5 USDC.", waitTx: "Waiting for confirmation…", wdTitle: "Withdraw USDC", wdInfo: "Sent to this same wallet on Arbitrum within a few minutes. Network fee: 1 USDC.", wdGo: "Withdraw", wdSent: "Withdrawal sent. It arrives in your wallet on Arbitrum within a few minutes.", wdMin: "Enter more than 1 USDC and no more than your available balance.", venue: "Liquidity & execution: Hyperliquid", tradeFee: "Trading fee" },
+      depTitle: "Deposit USDC", depNet: "Network: Arbitrum · native USDC only · minimum 5 USDC · arrives in about 1 minute", yourBal: "Your USDC on Arbitrum", amountUsdc: "Amount (USDC)", max: "Max", depGo: "Deposit", switching: "Switching your wallet to Arbitrum…", needGas: "You need a little ETH on Arbitrum to pay the network fee.", noArbUsdc: "No USDC on Arbitrum? Move it from any network with the Sectora wallet:", depSent: "Deposit sent. Your balance updates in about 1 minute.", min5: "Minimum deposit is 5 USDC.", waitTx: "Waiting for confirmation…", wdTitle: "Withdraw USDC", wdInfo: "Sent to this same wallet on Arbitrum within a few minutes. Network fee: 1 USDC.", wdGo: "Withdraw", wdSent: "Withdrawal sent. It arrives in your wallet on Arbitrum within a few minutes.", wdMin: "Enter more than 1 USDC and no more than your available balance.", venue: "Liquidity & execution: on-chain order book", tradeFee: "Trading fee" },
     es: { banner: "Perpetuos en vivo · Sin custodia: operas desde tu propia wallet · Operar con apalancamiento tiene alto riesgo de pérdida",
       markets: "Mercados", search: "Buscar mercado", mark: "Marca", oracle: "Oráculo", chg: "Cambio 24h", vol: "Volumen 24h", funding: "Funding / 1h", oi: "Interés abierto",
       book: "Libro de órdenes", price: "Precio", size: "Tamaño", total: "Total", long: "Long", short: "Short", market: "Mercado", limit: "Límite",
       cross: "Cruzado", isolated: "Aislado", leverage: "Apalancamiento", amount: "Tamaño (USD)", limitPx: "Precio límite", reduce: "Solo reducir",
-      posSize: "Tamaño de la posición", margin: "Margen necesario", liq: "Precio de liquidación aprox.", fees: "Comisiones", feeTxt: "Hyperliquid 0,045 % + Sectora 0,05 %",
+      posSize: "Tamaño de la posición", margin: "Margen necesario", liq: "Precio de liquidación aprox.", fees: "Comisiones", feeTxt: "Ejecución 0,045 % + Sectora 0,05 %",
       connect: "Conectar wallet", enable: "Activar trading", deposit: "Depositar USDC", openLong: "Abrir long", openShort: "Abrir short",
       account: "Cuenta", equity: "Valor de la cuenta", avail: "Disponible", used: "Margen usado", depositBtn: "Depositar", withdrawBtn: "Retirar",
       positions: "Posiciones", orders: "Órdenes abiertas", noPos: "Sin posiciones abiertas.", noOrd: "Sin órdenes abiertas.",
@@ -39,12 +39,12 @@
       risk: "Operar perpetuos con apalancamiento puede hacerte perder todo el margen. Sectora nunca custodia tus fondos.",
       min10: "El valor mínimo de una orden es de $10.", filled: "Ejecutada", resting: "Orden colocada", sent: "Orden enviada", disconnect: "Desconectar",
       signing: "Confirma en tu wallet…", working: "Enviando…", done: "Trading activado", err: "Error", closing: "Cerrando posición…", lev: "apal.",
-      depTitle: "Depositar USDC", depNet: "Red: Arbitrum · solo USDC nativo · mínimo 5 USDC · llega en ~1 minuto", yourBal: "Tus USDC en Arbitrum", amountUsdc: "Monto (USDC)", max: "Máx.", depGo: "Depositar", switching: "Cambiando tu wallet a Arbitrum…", needGas: "Necesitas un poco de ETH en Arbitrum para pagar la comisión de red.", noArbUsdc: "¿No tienes USDC en Arbitrum? Pásalos desde cualquier red con la wallet de Sectora:", depSent: "Depósito enviado. Tu saldo se actualiza en ~1 minuto.", min5: "El depósito mínimo es de 5 USDC.", waitTx: "Esperando confirmación…", wdTitle: "Retirar USDC", wdInfo: "Llega a esta misma wallet en Arbitrum en pocos minutos. Comisión de red: 1 USDC.", wdGo: "Retirar", wdSent: "Retiro enviado. Llega a tu wallet en Arbitrum en pocos minutos.", wdMin: "Pon más de 1 USDC y no más que tu saldo disponible.", venue: "Liquidez y ejecución: Hyperliquid", tradeFee: "Comisión de trading" },
+      depTitle: "Depositar USDC", depNet: "Red: Arbitrum · solo USDC nativo · mínimo 5 USDC · llega en ~1 minuto", yourBal: "Tus USDC en Arbitrum", amountUsdc: "Monto (USDC)", max: "Máx.", depGo: "Depositar", switching: "Cambiando tu wallet a Arbitrum…", needGas: "Necesitas un poco de ETH en Arbitrum para pagar la comisión de red.", noArbUsdc: "¿No tienes USDC en Arbitrum? Pásalos desde cualquier red con la wallet de Sectora:", depSent: "Depósito enviado. Tu saldo se actualiza en ~1 minuto.", min5: "El depósito mínimo es de 5 USDC.", waitTx: "Esperando confirmación…", wdTitle: "Retirar USDC", wdInfo: "Llega a esta misma wallet en Arbitrum en pocos minutos. Comisión de red: 1 USDC.", wdGo: "Retirar", wdSent: "Retiro enviado. Llega a tu wallet en Arbitrum en pocos minutos.", wdMin: "Pon más de 1 USDC y no más que tu saldo disponible.", venue: "Liquidez y ejecución: libro de órdenes on-chain", tradeFee: "Comisión de trading" },
     pt: { banner: "Perpétuos ao vivo · Sem custódia: você opera da sua própria carteira · Operar com alavancagem tem alto risco de perda",
       markets: "Mercados", search: "Buscar mercado", mark: "Marca", oracle: "Oráculo", chg: "Variação 24h", vol: "Volume 24h", funding: "Funding / 1h", oi: "Interesse aberto",
       book: "Livro de ofertas", price: "Preço", size: "Tamanho", total: "Total", long: "Long", short: "Short", market: "Mercado", limit: "Limite",
       cross: "Cruzada", isolated: "Isolada", leverage: "Alavancagem", amount: "Tamanho (USD)", limitPx: "Preço limite", reduce: "Só reduzir",
-      posSize: "Tamanho da posição", margin: "Margem necessária", liq: "Preço de liquidação aprox.", fees: "Taxas", feeTxt: "Hyperliquid 0,045 % + Sectora 0,05 %",
+      posSize: "Tamanho da posição", margin: "Margem necessária", liq: "Preço de liquidação aprox.", fees: "Taxas", feeTxt: "Execução 0,045 % + Sectora 0,05 %",
       connect: "Conectar carteira", enable: "Ativar trading", deposit: "Depositar USDC", openLong: "Abrir long", openShort: "Abrir short",
       account: "Conta", equity: "Valor da conta", avail: "Disponível", used: "Margem usada", depositBtn: "Depositar", withdrawBtn: "Sacar",
       positions: "Posições", orders: "Ordens abertas", noPos: "Sem posições abertas.", noOrd: "Sem ordens abertas.",
@@ -55,12 +55,12 @@
       risk: "Operar perpétuos com alavancagem pode fazer você perder toda a margem. A Sectora nunca guarda seus fundos.",
       min10: "O valor mínimo de uma ordem é $10.", filled: "Executada", resting: "Ordem colocada", sent: "Ordem enviada", disconnect: "Desconectar",
       signing: "Confirme na sua carteira…", working: "Enviando…", done: "Trading ativado", err: "Erro", closing: "Fechando posição…", lev: "alav.",
-      depTitle: "Depositar USDC", depNet: "Rede: Arbitrum · só USDC nativo · mínimo 5 USDC · chega em ~1 minuto", yourBal: "Seus USDC na Arbitrum", amountUsdc: "Valor (USDC)", max: "Máx.", depGo: "Depositar", switching: "Mudando sua carteira para Arbitrum…", needGas: "Você precisa de um pouco de ETH na Arbitrum para a taxa de rede.", noArbUsdc: "Sem USDC na Arbitrum? Traga de qualquer rede com a carteira Sectora:", depSent: "Depósito enviado. Seu saldo atualiza em ~1 minuto.", min5: "O depósito mínimo é 5 USDC.", waitTx: "Aguardando confirmação…", wdTitle: "Sacar USDC", wdInfo: "Chega nesta mesma carteira na Arbitrum em poucos minutos. Taxa de rede: 1 USDC.", wdGo: "Sacar", wdSent: "Saque enviado. Chega na sua carteira na Arbitrum em poucos minutos.", wdMin: "Informe mais de 1 USDC e no máximo seu saldo disponível.", venue: "Liquidez e execução: Hyperliquid", tradeFee: "Taxa de trading" },
+      depTitle: "Depositar USDC", depNet: "Rede: Arbitrum · só USDC nativo · mínimo 5 USDC · chega em ~1 minuto", yourBal: "Seus USDC na Arbitrum", amountUsdc: "Valor (USDC)", max: "Máx.", depGo: "Depositar", switching: "Mudando sua carteira para Arbitrum…", needGas: "Você precisa de um pouco de ETH na Arbitrum para a taxa de rede.", noArbUsdc: "Sem USDC na Arbitrum? Traga de qualquer rede com a carteira Sectora:", depSent: "Depósito enviado. Seu saldo atualiza em ~1 minuto.", min5: "O depósito mínimo é 5 USDC.", waitTx: "Aguardando confirmação…", wdTitle: "Sacar USDC", wdInfo: "Chega nesta mesma carteira na Arbitrum em poucos minutos. Taxa de rede: 1 USDC.", wdGo: "Sacar", wdSent: "Saque enviado. Chega na sua carteira na Arbitrum em poucos minutos.", wdMin: "Informe mais de 1 USDC e no máximo seu saldo disponível.", venue: "Liquidez e execução: livro de ofertas on-chain", tradeFee: "Taxa de trading" },
     zh: { banner: "永续合约已上线 · 非托管：用你自己的钱包交易 · 杠杆交易有很高的亏损风险",
       markets: "市场", search: "搜索市场", mark: "标记价", oracle: "预言机价", chg: "24小时涨跌", vol: "24小时成交额", funding: "资金费率 / 1小时", oi: "未平仓量",
       book: "订单簿", price: "价格", size: "数量", total: "累计", long: "做多", short: "做空", market: "市价", limit: "限价",
       cross: "全仓", isolated: "逐仓", leverage: "杠杆", amount: "仓位 (USD)", limitPx: "限价", reduce: "只减仓",
-      posSize: "仓位大小", margin: "所需保证金", liq: "预估强平价", fees: "手续费", feeTxt: "Hyperliquid 0.045% + Sectora 0.05%",
+      posSize: "仓位大小", margin: "所需保证金", liq: "预估强平价", fees: "手续费", feeTxt: "执行 0.045% + Sectora 0.05%",
       connect: "连接钱包", enable: "启用交易", deposit: "充值 USDC", openLong: "开多", openShort: "开空",
       account: "账户", equity: "账户价值", avail: "可用", used: "已用保证金", depositBtn: "充值", withdrawBtn: "提现",
       positions: "持仓", orders: "当前委托", noPos: "暂无持仓。", noOrd: "暂无委托。",
@@ -71,7 +71,7 @@
       risk: "杠杆永续交易可能损失全部保证金。Sectora 从不托管你的资金。",
       min10: "最小下单金额为 $10。", filled: "已成交", resting: "已挂单", sent: "已发送", disconnect: "断开",
       signing: "请在钱包中确认…", working: "发送中…", done: "交易已启用", err: "错误", closing: "正在平仓…", lev: "倍",
-      depTitle: "充值 USDC", depNet: "网络：Arbitrum · 仅限原生 USDC · 最少 5 USDC · 约 1 分钟到账", yourBal: "你在 Arbitrum 的 USDC", amountUsdc: "金额 (USDC)", max: "最大", depGo: "充值", switching: "正在把钱包切换到 Arbitrum…", needGas: "你需要少量 Arbitrum 上的 ETH 支付网络费。", noArbUsdc: "Arbitrum 上没有 USDC？用 Sectora 钱包从任意网络转入：", depSent: "充值已发送，余额约 1 分钟后更新。", min5: "最低充值 5 USDC。", waitTx: "等待确认…", wdTitle: "提现 USDC", wdInfo: "几分钟内到账至同一钱包（Arbitrum）。网络费：1 USDC。", wdGo: "提现", wdSent: "提现已发送，几分钟内到账（Arbitrum）。", wdMin: "请输入大于 1 USDC 且不超过可用余额的金额。", venue: "流动性与执行：Hyperliquid", tradeFee: "交易手续费" }
+      depTitle: "充值 USDC", depNet: "网络：Arbitrum · 仅限原生 USDC · 最少 5 USDC · 约 1 分钟到账", yourBal: "你在 Arbitrum 的 USDC", amountUsdc: "金额 (USDC)", max: "最大", depGo: "充值", switching: "正在把钱包切换到 Arbitrum…", needGas: "你需要少量 Arbitrum 上的 ETH 支付网络费。", noArbUsdc: "Arbitrum 上没有 USDC？用 Sectora 钱包从任意网络转入：", depSent: "充值已发送，余额约 1 分钟后更新。", min5: "最低充值 5 USDC。", waitTx: "等待确认…", wdTitle: "提现 USDC", wdInfo: "几分钟内到账至同一钱包（Arbitrum）。网络费：1 USDC。", wdGo: "提现", wdSent: "提现已发送，几分钟内到账（Arbitrum）。", wdMin: "请输入大于 1 USDC 且不超过可用余额的金额。", venue: "流动性与执行：链上订单簿", tradeFee: "交易手续费" }
   };
   function L() { var l = (document.documentElement.getAttribute("lang") || "en").slice(0, 2); return TXT[l] ? l : "en"; }
   function t(k) { return (TXT[L()][k] != null ? TXT[L()][k] : TXT.en[k]) || k; }
@@ -126,6 +126,9 @@
       feesLbl: "手续费", acctTitle: "账户", startTrading: "从 Arbitrum 充值 USDC，约一分钟即可开始交易。", depth: "深度" }
   };
   Object.keys(MORE2).forEach(function (l) { Object.assign(TXT[l], MORE2[l]); });
+  /* los demas idiomas del selector (dex-perps-i18n.js, se carga antes) */
+  var XTXT = window.SX_PERPS_TXT || {};
+  Object.keys(XTXT).forEach(function (l) { TXT[l] = Object.assign({}, TXT[l] || {}, XTXT[l]); });
 
   /* ---------- estado ---------- */
   var TFS = { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1D", "1w": "1W" };

@@ -43,7 +43,7 @@
     ["bitcoin", "BTC", "Bitcoin", 1, 65000], ["ethereum", "ETH", "Ethereum", 2, 1900],
     ["bitcoin-cash", "BCH", "Bitcoin Cash", 18, 220], ["solana", "SOL", "Solana", 5, 75],
     ["litecoin", "LTC", "Litecoin", 21, 46], ["ripple", "XRP", "XRP", 6, 2.9],
-    ["sui", "SUI", "Sui", 24, 3.5], ["hyperliquid", "HYPE", "Hyperliquid", 30, 29],
+    ["sui", "SUI", "Sui", 24, 3.5],
   ];
   const METAL_DEFS = [
     ["pax-gold", "PAXG", "Gold", 2650],
@@ -69,7 +69,7 @@
     ["BTCUSDT", "bitcoin", "Bitcoin", 1], ["ETHUSDT", "ethereum", "Ethereum", 2],
     ["BCHUSDT", "bitcoin-cash", "Bitcoin Cash", 18], ["SOLUSDT", "solana", "Solana", 5],
     ["LTCUSDT", "litecoin", "Litecoin", 21], ["XRPUSDT", "ripple", "XRP", 6],
-    ["SUIUSDT", "sui", "Sui", 24], ["HYPEUSDT", "hyperliquid", "Hyperliquid", 30],
+    ["SUIUSDT", "sui", "Sui", 24],
   ];
 
   // Real DEX/exchange screens don't poll — they hold one socket open and
@@ -84,7 +84,7 @@
   const BINANCE_WS_SYMBOLS = [
     ["btcusdt", "bitcoin"], ["ethusdt", "ethereum"], ["bchusdt", "bitcoin-cash"],
     ["solusdt", "solana"], ["ltcusdt", "litecoin"], ["xrpusdt", "ripple"],
-    ["suiusdt", "sui"], ["hypeusdt", "hyperliquid"], ["paxgusdt", "pax-gold"],
+    ["suiusdt", "sui"], ["paxgusdt", "pax-gold"],
   ];
   const WS_ID_BY_STREAM = {};
   BINANCE_WS_SYMBOLS.forEach(([stream, id]) => { WS_ID_BY_STREAM[stream + "@ticker"] = id; });
