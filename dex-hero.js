@@ -424,6 +424,7 @@
      Solo se pide cuando la seccion esta cerca y se refresca cada 10 s mientras se ve. */
   var mkBox = $("[data-mk]"), mkSec = document.getElementById("sxMk"), MK = [], mkTab = "vol", mkVis = false, mkLast = {}, mkSpark = {}, mkTimer = 0;
   var ICONS = "aave ada algo atom avax bch bnb bsv btc comp crv dash doge dot etc eth fil icp link ltc neo paxg sand snx sol stx sushi trx uma uni xlm xmr xrp zec zen".split(" ");
+  var ICONP = "0g 2z ace aero aixbt alt anime ape apt ar arb aster avnt axs aztec baby banana bera bigtime bio blur bome bonk brett cake cashcat cc celo cfx chip dydx dym eigen ena ens ethfi fartcoin fet floki fogo gala gas gmt gmx goat gram grass griffain hbar hemi hmstr hype hyper imx init inj io iota jto jup kaito kas layer ldo linea lit lunc manta me mega melania meme merl met mina mnt mon moodeng morpho move near neiro nil not nxpc ondo op ordi pendle pengu people pepe pol polyx pons popcat prove pump purr pyth render resolv rez rsr rune s saga sei shib skr sky soph spx stable stbl strk sui super syrup tao tia tnsr trb trump turbo useless usual virtual vvv w wct wif wld wlfi xai xpl xten ygg zeta zk zora zro".split(" ");
   function fpx(p) { if (!isFinite(p)) return "—"; if (p >= 10000) return p.toLocaleString("en-US", { maximumFractionDigits: 0 }); if (p >= 100) return p.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); if (p >= 1) return p.toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 4 }); return p.toLocaleString("en-US", { maximumSignificantDigits: 5 }); }
   function fvol(v) { return "$" + (v >= 1e9 ? (v / 1e9).toFixed(2) + "B" : v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : (v / 1e3).toFixed(0) + "K"); }
   function mkLoad() {
@@ -448,7 +449,8 @@
     if (mkBox.getAttribute("data-key") !== key) {
       mkBox.setAttribute("data-key", key);
       mkBox.innerHTML = rows.map(function (x, i) {
-        var ic = ICONS.indexOf(x.n.toLowerCase()) >= 0 ? '<img src="dex-icons/' + x.n.toLowerCase() + '.svg" alt="" loading="lazy">' : '<span class="lt">' + x.n.replace(/^k/, "").slice(0, 3) + "</span>";
+        var lo = x.n.replace(/^k(?=[A-Z])/, "").toLowerCase();
+        var ic = ICONS.indexOf(lo) >= 0 ? '<img src="dex-icons/' + lo + '.svg" alt="" loading="lazy">' : ICONP.indexOf(lo) >= 0 ? '<img src="dex-icons/' + lo + '.png" alt="" loading="lazy">' : '<span class="lt">' + x.n.replace(/^k/, "").slice(0, 3) + "</span>";
         return '<div class="sxl-tr" role="row" data-sxh="perps" data-c="' + x.n + '"><span class="r">' + (i + 1) + '</span><span class="sxl-mk">' + ic + "<span><b>" + x.n + "-USDC</b><small>Perp · " + x.lev + 'x</small></span></span><span class="px"></span><span class="ch"></span><span class="vo"></span><canvas aria-hidden="true"></canvas><button class="go" type="button" tabindex="-1">Trade</button></div>';
       }).join("");
       mkLast = {};

@@ -161,9 +161,12 @@
 
   /* iconos de monedas (CC0, servidos desde este mismo sitio); el resto lleva su inicial */
   var ICONS = "aave ada algo atom avax bch bnb bsv btc comp crv dash doge dot etc eth fil icp link ltc neo paxg sand snx sol stx sushi trx uma uni xlm xmr xrp zec zen".split(" ");
+  // logos oficiales de cada mercado, guardados en dex-icons (no dependen de ningun servicio externo)
+  var ICONP = "0g 2z ace aero aixbt alt anime ape apt ar arb aster avnt axs aztec baby banana bera bigtime bio blur bome bonk brett cake cashcat cc celo cfx chip dydx dym eigen ena ens ethfi fartcoin fet floki fogo gala gas gmt gmx goat gram grass griffain hbar hemi hmstr hype hyper imx init inj io iota jto jup kaito kas layer ldo linea lit lunc manta me mega melania meme merl met mina mnt mon moodeng morpho move near neiro nil not nxpc ondo op ordi pendle pengu people pepe pol polyx pons popcat prove pump purr pyth render resolv rez rsr rune s saga sei shib skr sky soph spx stable stbl strk sui super syrup tao tia tnsr trb trump turbo useless usual virtual vvv w wct wif wld wlfi xai xpl xten ygg zeta zk zora zro".split(" ");
   function icon(coin) {
     var b = String(coin).replace(/^k(?=[A-Z])/, "").toLowerCase();
     if (ICONS.indexOf(b) >= 0) return '<img class="hx-ic" alt="" src="dex-icons/' + b + '.svg">';
+    if (ICONP.indexOf(b) >= 0) return '<img class="hx-ic" alt="" loading="lazy" src="dex-icons/' + b + '.png">';
     var h = 0; for (var i = 0; i < b.length; i++) h = (h * 31 + b.charCodeAt(i)) % 360;
     return '<span class="hx-ic hx-ic-l" style="background:hsl(' + h + ',32%,28%)">' + esc(b.charAt(0).toUpperCase()) + "</span>";
   }
@@ -1088,12 +1091,9 @@
       vi: { title: "Thị trường vĩnh cửu", sub: "{n} thị trường · giá trực tiếp · tới 40x", trade: "Giao dịch", sect: "Giao ngay · Uniswap V3", buy: "Mua $SECT" }
     };
     function mt(k) { var l = L(); return (MKT[l] || MKT.en)[k] || MKT.en[k]; }
-    var SLOGO = '<svg class="hx-ic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="50" fill="#1569ff"/><circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="8"/></svg>';
     var box = document.createElement("div"); box.className = "hx hm"; MK.appendChild(box);
     box.innerHTML = '<div class="hm-top"><div class="hm-ttl"><h1 id="hmT"></h1><p id="hmS"></p></div><label class="hx-pk-search hm-q">' + I_SEARCH +
       '<input id="hmQ" type="text" autocomplete="off" spellcheck="false"></label></div>' +
-      '<button type="button" class="hm-sect" id="hmSect">' + SLOGO + '<span class="hm-sn"><b>SECT-USDT</b><small id="hmSectSub"></small></span>' +
-      '<span class="hm-sp" id="hmSectPx">—</span><span class="hm-sc" id="hmSectCh"></span><span class="hm-go" id="hmSectGo"></span></button>' +
       '<div class="hm-head" id="hmHead"></div><div class="hm-list" id="hmList"><div class="hx-bk-load"></div></div>';
     var q = "", sk = "vol", sd = -1, rt = 0, midsAt = 0, on = false;
     function px(m) { return isFinite(m.mid) ? m.mid : m.mark; }
@@ -1104,7 +1104,6 @@
     }
     function texts() {
       $("hmT").textContent = mt("title"); $("hmQ").placeholder = t("search");
-      $("hmSectSub").textContent = mt("sect"); $("hmSectGo").textContent = mt("buy") + " →";
       var cols = [["coin", t("symbol")], ["px", t("lastPx")], ["chg", t("chg")], ["vol", t("vol")], ["oi", t("oi")]];
       $("hmHead").innerHTML = cols.map(function (c) { return '<button type="button" data-ms="' + c[0] + '" class="' + (sk === c[0] ? "is-on" : "") + '">' + esc(c[1]) + (sk === c[0] ? (sd < 0 ? " ↓" : " ↑") : "") + "</button>"; }).join("") + "<span></span>";
     }
@@ -1123,11 +1122,6 @@
       }).join("");
     }
     function soon() { if (!rt) rt = setTimeout(render, 900); }
-    function sect() {
-      var lb = document.querySelector("#hsLast b"), ch = $("hsPairChg");
-      if (lb && lb.textContent) $("hmSectPx").textContent = lb.textContent;
-      if (ch) { $("hmSectCh").textContent = ch.textContent; $("hmSectCh").className = "hm-sc " + (ch.className || ""); }
-    }
     MKH = function () { midsAt = Date.now(); if (on) soon(); };
     function load(n) { loadMarkets().then(function () { S.mkAt = Date.now(); render(); }).catch(function () { if (on && n < 30) setTimeout(function () { load(n + 1); }, Math.min(8000, 1200 * (n + 1))); }); }
     // solo con la pestana a la vista (no mientras la portada la tapa ni con la pagina en segundo plano)
@@ -1135,7 +1129,7 @@
       var v = !MK.hidden && document.visibilityState === "visible" && !document.documentElement.classList.contains("sxh-on");
       if (v === on) return; on = v;
       if (!on) { wsUnsub("mids"); return; }
-      texts(); sect(); if (!S.markets.length) load(0); else render();
+      texts(); if (!S.markets.length) load(0); else render();
       wsOpen(); wsSub("mids", { type: "allMids" });
     }
     new MutationObserver(show).observe(MK, { attributes: true, attributeFilter: ["hidden"] });
@@ -1143,7 +1137,7 @@
     new MutationObserver(function () { if (on) { texts(); render(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     document.addEventListener("visibilitychange", show);
     // volumen e interes abierto cada 30 s; si los precios en vivo no llegan, la lista se pide cada 10 s
-    setInterval(function () { if (!on) return; sect(); var stale = Date.now() - midsAt > 8000; if (Date.now() - (S.mkAt || 0) > (stale ? 10000 : 30000)) { S.mkAt = Date.now(); loadMarkets().then(render).catch(function () {}); } }, 2000);
+    setInterval(function () { if (!on) return; var stale = Date.now() - midsAt > 8000; if (Date.now() - (S.mkAt || 0) > (stale ? 10000 : 30000)) { S.mkAt = Date.now(); loadMarkets().then(render).catch(function () {}); } }, 2000);
     $("hmQ").addEventListener("input", function (e) { q = e.target.value; render(); });
     $("hmHead").addEventListener("click", function (e) { var b = e.target.closest("[data-ms]"); if (!b) return; var k = b.dataset.ms; if (sk === k) sd = -sd; else { sk = k; sd = k === "coin" ? 1 : -1; } texts(); render(); });
     function tab(n) { var b = document.querySelector('#dexTabs [data-tab="' + n + '"]'); if (b) b.click(); try { window.scrollTo(0, 0); } catch (e) {} }
@@ -1152,7 +1146,6 @@
       if (started) setCoin(c); else if (S.byCoin[c]) { S.coin = c; saveUi(); }
       tab("perps");
     });
-    $("hmSect").addEventListener("click", function () { tab("trade"); });
     if (location.hash === "#trade" || location.hash === "#sect") setTimeout(function () { tab("trade"); }, 50);
     if (!/^#(perps|trade|sect)$/.test(location.hash)) show();
   })();

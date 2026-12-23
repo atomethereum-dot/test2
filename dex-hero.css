@@ -606,3 +606,4 @@ html.hx-on .dx-lang .dxl-b:hover,html.hx-on .dx-lang.on .dxl-b{border-color:#3a3
 .sxf-mail>div{min-width:0}
 .sxf-mail a{overflow-wrap:anywhere}
 @media (max-width:420px){.sxf-mail{flex-wrap:wrap;row-gap:10px}}
+.sxl-mk img{object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.1)}

@@ -570,3 +570,5 @@ html:has(#sxCk.on:not([hidden])) .hx .hp-toast{bottom:auto;top:calc(env(safe-are
   .hm-row{height:56px;font-size:13.5px}
 }
 @media (max-width:340px){.hm-sym em{display:none}.hm-row{font-size:12.5px}}
+/* logos de mercado: aro fino para que los logos oscuros se distingan sobre el fondo negro */
+img.hx-ic{object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
