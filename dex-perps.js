@@ -129,6 +129,9 @@
   /* los demas idiomas del selector (dex-perps-i18n.js, se carga antes) */
   var XTXT = window.SX_PERPS_TXT || {};
   Object.keys(XTXT).forEach(function (l) { TXT[l] = Object.assign({}, TXT[l] || {}, XTXT[l]); });
+  /* TP/SL, cierre parcial o limite y cancelar todas (14 idiomas) */
+  var TPX = {en:{tpsl:"TP/SL",tpPx:"TP price",slPx:"SL price",tpslTitle:"Take profit / Stop loss",tpslNote:"Executes at market when the trigger price is reached.",closeTitle:"Close position",cancelAll:"Cancel all",tpMkt:"Take profit",slMkt:"Stop loss",trigger:"Trigger",estPnl:"Est. PnL",badTpsl:"Check TP/SL: on a long, TP above and SL below the price; on a short, the reverse.",tpslOk:"TP/SL placed",remove:"Remove",confirm:"Confirm",whole:"Entire position"},es:{tpsl:"TP/SL",tpPx:"Precio TP",slPx:"Precio SL",tpslTitle:"Take profit / Stop loss",tpslNote:"Se ejecuta a mercado al tocar el precio de activación.",closeTitle:"Cerrar posición",cancelAll:"Cancelar todas",tpMkt:"Take profit",slMkt:"Stop loss",trigger:"Activación",estPnl:"PnL estimado",badTpsl:"Revisa TP/SL: en long, TP arriba y SL abajo del precio; en short, al revés.",tpslOk:"TP/SL colocado",remove:"Quitar",confirm:"Confirmar",whole:"Toda la posición"},pt:{tpsl:"TP/SL",tpPx:"Preço TP",slPx:"Preço SL",tpslTitle:"Take profit / Stop loss",tpslNote:"Executa a mercado ao atingir o preço de ativação.",closeTitle:"Fechar posição",cancelAll:"Cancelar todas",tpMkt:"Take profit",slMkt:"Stop loss",trigger:"Ativação",estPnl:"PnL estimado",badTpsl:"Revise TP/SL: no long, TP acima e SL abaixo do preço; no short, o inverso.",tpslOk:"TP/SL colocado",remove:"Remover",confirm:"Confirmar",whole:"Posição inteira"},zh:{tpsl:"止盈/止损",tpPx:"止盈价",slPx:"止损价",tpslTitle:"止盈 / 止损",tpslNote:"触发价到达时以市价执行。",closeTitle:"平仓",cancelAll:"全部撤单",tpMkt:"止盈",slMkt:"止损",trigger:"触发价",estPnl:"预估盈亏",badTpsl:"请检查止盈/止损：做多时止盈高于价格、止损低于价格；做空相反。",tpslOk:"止盈/止损已设置",remove:"移除",confirm:"确认",whole:"全部仓位"},hi:{tpsl:"TP/SL",tpPx:"TP कीमत",slPx:"SL कीमत",tpslTitle:"टेक प्रॉफिट / स्टॉप लॉस",tpslNote:"ट्रिगर कीमत पहुँचने पर मार्केट पर निष्पादित होता है।",closeTitle:"पोज़िशन बंद करें",cancelAll:"सभी रद्द करें",tpMkt:"टेक प्रॉफिट",slMkt:"स्टॉप लॉस",trigger:"ट्रिगर",estPnl:"अनुमानित PnL",badTpsl:"TP/SL जाँचें: लॉन्ग में TP कीमत से ऊपर और SL नीचे; शॉर्ट में उल्टा।",tpslOk:"TP/SL लगाया गया",remove:"हटाएँ",confirm:"पुष्टि करें",whole:"पूरी पोज़िशन"},ar:{tpsl:"TP/SL",tpPx:"سعر جني الربح",slPx:"سعر وقف الخسارة",tpslTitle:"جني الربح / وقف الخسارة",tpslNote:"يُنفَّذ بسعر السوق عند بلوغ سعر التفعيل.",closeTitle:"إغلاق المركز",cancelAll:"إلغاء الكل",tpMkt:"جني الربح",slMkt:"وقف الخسارة",trigger:"التفعيل",estPnl:"الربح/الخسارة المتوقع",badTpsl:"تحقق من TP/SL: في الشراء يكون جني الربح أعلى من السعر ووقف الخسارة أدنى منه، وفي البيع العكس.",tpslOk:"تم وضع TP/SL",remove:"إزالة",confirm:"تأكيد",whole:"المركز بالكامل"},fr:{tpsl:"TP/SL",tpPx:"Prix TP",slPx:"Prix SL",tpslTitle:"Take profit / Stop loss",tpslNote:"S'exécute au marché quand le prix de déclenchement est atteint.",closeTitle:"Fermer la position",cancelAll:"Tout annuler",tpMkt:"Take profit",slMkt:"Stop loss",trigger:"Déclenchement",estPnl:"PnL estimé",badTpsl:"Vérifiez TP/SL : en long, TP au-dessus et SL en dessous du prix ; en short, l'inverse.",tpslOk:"TP/SL placé",remove:"Retirer",confirm:"Confirmer",whole:"Position entière"},ru:{tpsl:"TP/SL",tpPx:"Цена TP",slPx:"Цена SL",tpslTitle:"Тейк-профит / Стоп-лосс",tpslNote:"Исполняется по рынку при достижении цены срабатывания.",closeTitle:"Закрыть позицию",cancelAll:"Отменить все",tpMkt:"Тейк-профит",slMkt:"Стоп-лосс",trigger:"Срабатывание",estPnl:"Оценка PnL",badTpsl:"Проверьте TP/SL: в лонге TP выше цены, а SL ниже; в шорте наоборот.",tpslOk:"TP/SL установлен",remove:"Убрать",confirm:"Подтвердить",whole:"Вся позиция"},de:{tpsl:"TP/SL",tpPx:"TP-Preis",slPx:"SL-Preis",tpslTitle:"Take-Profit / Stop-Loss",tpslNote:"Wird bei Erreichen des Auslösepreises zum Marktpreis ausgeführt.",closeTitle:"Position schließen",cancelAll:"Alle stornieren",tpMkt:"Take-Profit",slMkt:"Stop-Loss",trigger:"Auslöser",estPnl:"Gesch. PnL",badTpsl:"TP/SL prüfen: bei Long TP über und SL unter dem Preis, bei Short umgekehrt.",tpslOk:"TP/SL gesetzt",remove:"Entfernen",confirm:"Bestätigen",whole:"Gesamte Position"},ja:{tpsl:"TP/SL",tpPx:"利確価格",slPx:"損切り価格",tpslTitle:"利確 / 損切り",tpslNote:"トリガー価格に達すると成行で執行されます。",closeTitle:"ポジションを決済",cancelAll:"すべてキャンセル",tpMkt:"利確",slMkt:"損切り",trigger:"トリガー",estPnl:"推定損益",badTpsl:"TP/SLを確認してください：ロングは利確が価格より上、損切りが下。ショートは逆です。",tpslOk:"TP/SLを設定しました",remove:"削除",confirm:"確認",whole:"全ポジション"},ko:{tpsl:"TP/SL",tpPx:"익절가",slPx:"손절가",tpslTitle:"익절 / 손절",tpslNote:"트리거 가격에 도달하면 시장가로 체결됩니다.",closeTitle:"포지션 종료",cancelAll:"모두 취소",tpMkt:"익절",slMkt:"손절",trigger:"트리거",estPnl:"예상 손익",badTpsl:"TP/SL을 확인하세요: 롱은 익절가가 가격보다 위, 손절가가 아래이며 숏은 반대입니다.",tpslOk:"TP/SL 설정 완료",remove:"제거",confirm:"확인",whole:"전체 포지션"},it:{tpsl:"TP/SL",tpPx:"Prezzo TP",slPx:"Prezzo SL",tpslTitle:"Take profit / Stop loss",tpslNote:"Si esegue a mercato al raggiungimento del prezzo di attivazione.",closeTitle:"Chiudi posizione",cancelAll:"Annulla tutti",tpMkt:"Take profit",slMkt:"Stop loss",trigger:"Attivazione",estPnl:"PnL stimato",badTpsl:"Controlla TP/SL: in long, TP sopra e SL sotto il prezzo; in short, il contrario.",tpslOk:"TP/SL impostato",remove:"Rimuovi",confirm:"Conferma",whole:"Intera posizione"},tr:{tpsl:"TP/SL",tpPx:"TP fiyatı",slPx:"SL fiyatı",tpslTitle:"Kâr al / Zarar durdur",tpslNote:"Tetik fiyatına ulaşıldığında piyasa fiyatından gerçekleşir.",closeTitle:"Pozisyonu kapat",cancelAll:"Tümünü iptal et",tpMkt:"Kâr al",slMkt:"Zarar durdur",trigger:"Tetik",estPnl:"Tahmini PnL",badTpsl:"TP/SL'yi kontrol edin: long'da TP fiyatın üstünde, SL altında; short'ta tersi.",tpslOk:"TP/SL ayarlandı",remove:"Kaldır",confirm:"Onayla",whole:"Tüm pozisyon"},vi:{tpsl:"TP/SL",tpPx:"Giá TP",slPx:"Giá SL",tpslTitle:"Chốt lời / Cắt lỗ",tpslNote:"Khớp theo giá thị trường khi chạm giá kích hoạt.",closeTitle:"Đóng vị thế",cancelAll:"Hủy tất cả",tpMkt:"Chốt lời",slMkt:"Cắt lỗ",trigger:"Kích hoạt",estPnl:"PnL ước tính",badTpsl:"Kiểm tra TP/SL: với long, TP trên giá và SL dưới giá; với short thì ngược lại.",tpslOk:"Đã đặt TP/SL",remove:"Gỡ",confirm:"Xác nhận",whole:"Toàn bộ vị thế"}};
+  Object.keys(TPX).forEach(function (l) { TXT[l] = Object.assign({}, TXT[l] || {}, TPX[l]); });
 
   /* ---------- estado ---------- */
   var TFS = { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1D", "1w": "1W" };
@@ -207,7 +210,7 @@
     clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, bad ? 9000 : 4500);
   }
   // con una ventana abierta el aviso de cookies se aparta (en telefono tapaba el boton de confirmar) y vuelve al cerrarla
-  function modal(html) { $("hpModalBody").innerHTML = html; $("hpModal").hidden = !html; if (!html) $("hpModalBody").onclick = null; document.documentElement.classList.toggle("hp-mod-on", !!html); }
+  function modal(html) { $("hpModalBody").oninput = null; $("hpModalBody").innerHTML = html; $("hpModal").hidden = !html; if (!html) $("hpModalBody").onclick = null; document.documentElement.classList.toggle("hp-mod-on", !!html); }
   $("hpModalX").addEventListener("click", function () { modal(""); });
   $("hpModal").addEventListener("click", function (e) { if (e.target.id === "hpModal") modal(""); });
 
@@ -285,7 +288,7 @@
       if (visible() && Date.now() - S.lastBookAt > 2000 && Date.now() - (S.bookAskAt || 0) > 2000) loadBook();
     }
     else if (ch === "clearinghouseState") { if (!mine(d) || (d.dex && d.dex !== "") || !d.clearinghouseState) return; S.acct = d.clearinghouseState; S.wsAcctAt = Date.now(); renderTable(); renderAcct(); updateSubmit(); }
-    else if (ch === "openOrders") { if (!mine(d) || (d.dex && d.dex !== "")) return; S.orders = d.orders || []; renderTable(); updateSubmit(); }
+    else if (ch === "openOrders") { if (!mine(d) || (d.dex && d.dex !== "")) return; setOrders(d.orders || [], false); renderTable(); updateSubmit(); }
     else if (ch === "userFills") {
       if (!mine(d) || d.isSnapshot || !d.fills || !d.fills.length) return;
       var seen = {}; S.fills.forEach(function (f) { seen[f.tid + ":" + f.oid] = 1; });
@@ -540,6 +543,7 @@
   function renderForm() {
     var m = cur(); if (!m) return;
     var amt = $("hpAmt") ? $("hpAmt").value : "", px = $("hpPx") ? $("hpPx").value : "", red = $("hpReduce") ? $("hpReduce").checked : false;
+    var tpv = $("hpTp") ? $("hpTp").value : "", slv = $("hpSl") ? $("hpSl").value : "", tps = S.tpsl && !red;
     if (m.onlyIsolated) S.cross = false;
     S.lev = Math.min(Math.max(1, S.lev), m.maxLev);
     var lim = S.type === "limit", unit = S.unit === "usd" ? "USDC" : esc(m.coin);
@@ -558,9 +562,17 @@
       '<div class="hx-opts"><label class="hx-check"><input type="checkbox" id="hpReduce"' + (red ? " checked" : "") + "><span>" + t("reduce") + "</span></label>" +
         (lim ? '<label class="hx-tif"><select id="hpTif"><option value="Gtc"' + (S.tif === "Gtc" ? " selected" : "") + '>GTC</option><option value="Ioc"' + (S.tif === "Ioc" ? " selected" : "") + '>IOC</option><option value="Alo"' + (S.tif === "Alo" ? " selected" : "") + ">" + t("postOnly") + "</option></select>" + CARET + "</label>" : "") +
       "</div>" +
+      '<div class="hx-opts hx-opts2"><label class="hx-check"><input type="checkbox" id="hpTpslC"' + (tps ? " checked" : "") + (red ? " disabled" : "") + "><span>" + t("tpsl") + "</span></label></div>" +
+      (tps ? '<div class="hx-tpsl"><div class="hx-in hx-in-s" data-focus="hpTp"><span class="hx-in-l">TP</span><input id="hpTp" inputmode="decimal" autocomplete="off" value="' + esc(tpv) + '"><span class="hx-in-u" id="hpTpP"></span></div>' +
+        '<div class="hx-in hx-in-s" data-focus="hpSl"><span class="hx-in-l">SL</span><input id="hpSl" inputmode="decimal" autocomplete="off" value="' + esc(slv) + '"><span class="hx-in-u" id="hpSlP"></span></div></div>' : "") +
       '<div class="hx-acts" id="hpActs"></div>' +
       '<div class="hx-feeln" id="hpFee"></div>';
-    updateSubmit();
+    updateSubmit(); tpslHint();
+  }
+  // TP/SL del formulario: muestra la distancia en % desde el precio de la orden
+  function tpslHint() {
+    var a = $("hpTpP"), b = $("hpSlP"); if (!a || !b) return; var ref = S.type === "market" ? lastPx() : orderPx();
+    [[a, num($("hpTp").value)], [b, num($("hpSl").value)]].forEach(function (x) { x[0].textContent = x[1] > 0 && ref > 0 ? fmtPct((x[1] / ref - 1) * 100) : "%"; });
   }
   function setPct(v) {
     S.pct = Math.max(0, Math.min(100, Math.round(v)));
@@ -589,9 +601,9 @@
   $("hpForm").addEventListener("input", function (e) {
     if (e.target.id === "hpPct") return setPct(+e.target.value);
     if (e.target.id === "hpAmt") { S.pct = 0; paintPct(); }
-    calc();
+    calc(); tpslHint();
   });
-  $("hpForm").addEventListener("change", function (e) { if (e.target.id === "hpTif") S.tif = e.target.value; else if (e.target.id === "hpReduce") calc(); });
+  $("hpForm").addEventListener("change", function (e) { if (e.target.id === "hpTif") S.tif = e.target.value; else if (e.target.id === "hpReduce") { if (S.tpsl) renderForm(); else calc(); } else if (e.target.id === "hpTpslC") { S.tpsl = e.target.checked; renderForm(); } });
   var LEVQ = [1, 2, 3, 5, 10, 15, 20, 25, 40, 50]; // botones rapidos de apalancamiento (solo los que permite cada mercado)
   function levModal() {
     var m = cur(); if (!m) return;
@@ -684,16 +696,39 @@
     if (!S.user) return;
     var u = S.user;
     try {
-      var q = [HL.info({ type: "clearinghouseState", user: u }), HL.info({ type: "openOrders", user: u })];
+      var q = [HL.info({ type: "clearinghouseState", user: u }), HL.info({ type: "frontendOpenOrders", user: u })];
       if (S.agent) q.push(HL.info({ type: "extraAgents", user: u })); else q.push(Promise.resolve([]));
       if (HL.CFG.builder && S.builderActive) q.push(HL.info({ type: "maxBuilderFee", user: u, builder: HL.CFG.builder.toLowerCase() })); else q.push(Promise.resolve(HL.CFG.builderFee));
       var r = await Promise.all(q); if (u !== S.user) return; S.acctAt = Date.now();
-      S.acct = r[0]; S.orders = r[1] || [];
+      S.acct = r[0]; setOrders(r[1] || [], true);
       if (S.agent) S.agentOk = (r[2] || []).some(function (a) { return a.address && a.address.toLowerCase() === S.agent.address.toLowerCase(); });
       S.builderOk = !(HL.CFG.builder && S.builderActive) || num(r[3]) >= HL.CFG.builderFee;
     } catch (e) {}
     renderTable(); renderAcct(); updateSubmit();
   }
+  // las ordenes llegan por el WebSocket; el detalle (tipo, precio de activacion) se completa con frontendOpenOrders
+  S.ordInfo = {};
+  function setOrders(list, full) {
+    if (full) { S.ordInfo = {}; list.forEach(function (o) { S.ordInfo[o.oid] = o; }); S.orders = list; return; }
+    var miss = false;
+    S.orders = list.map(function (o) { if (o.orderType) { S.ordInfo[o.oid] = o; return o; } var f = S.ordInfo[o.oid]; if (f) return Object.assign({}, f, o); miss = true; return o; });
+    if (miss) { clearTimeout(setOrders.t); setOrders.t = setTimeout(loadOrders, 600); }
+  }
+  async function loadOrders() {
+    if (!S.user) return; var u = S.user;
+    try { var r = await HL.info({ type: "frontendOpenOrders", user: u }); if (u === S.user) { setOrders(r || [], true); renderTable(); updateSubmit(); } } catch (e) {}
+  }
+  function isTrig(o) { return !!(o.isTrigger || (o.orderType && !/^limit$/i.test(o.orderType))); }
+  function isTp(o) { return /take profit/i.test(o.orderType || ""); }
+  function typeLbl(o) { var ty = o.orderType || "Limit"; return /take profit/i.test(ty) ? t("tpMkt") : /stop/i.test(ty) ? t("slMkt") : /market/i.test(ty) ? t("market") : t("limit"); }
+  function trigTxt(o, m) { var sell = o.side === "A", up = isTp(o) ? sell : !sell; return (up ? "≥ " : "≤ ") + fmtPx(o.triggerPx, m); }
+  function posTpsl(coin) {
+    var r = { tp: null, sl: null };
+    S.orders.forEach(function (o) { if (o.coin !== coin || !isTrig(o) || !o.reduceOnly) return; if (isTp(o)) r.tp = r.tp || o; else if (/stop/i.test(o.orderType || "")) r.sl = r.sl || o; });
+    return r;
+  }
+  function tpslTxt(coin, m) { var x = posTpsl(coin); return (x.tp ? fmtPx(x.tp.triggerPx, m) : "—") + " / " + (x.sl ? fmtPx(x.sl.triggerPx, m) : "—"); }
+  function posOf(coin) { return S.acct ? (S.acct.assetPositions || []).map(function (x) { return x.position; }).filter(function (x) { return x.coin === coin; })[0] : null; }
   async function loadFills() {
     if (!S.user) return; var u = S.user;
     try { var f = await HL.info({ type: "userFills", user: u }); if (u === S.user) { S.fills = (f || []).slice(0, 60); if (tableTab === "hist") renderTable(); } } catch (e) {}
@@ -763,16 +798,24 @@
     if (!(px > 0)) return toast(t("priceUsd") + "?", true);
     var refPx = S.type === "market" ? (m.mid || m.mark) : px, sz = orderSz(refPx);
     if (!(sz > 0) || sz * refPx < 10) return toast(t("min10"), true);
+    var tpo = [];
+    if (S.tpsl && !reduce && $("hpTp")) {
+      var tp = num($("hpTp").value), sl = num($("hpSl").value);
+      if ((tp > 0 && (isBuy ? tp <= refPx : tp >= refPx)) || (sl > 0 && (isBuy ? sl >= refPx : sl <= refPx))) return toast(t("badTpsl"), true);
+      if (tp > 0) tpo.push({ asset: m.asset, isBuy: !isBuy, px: HL.triggerLimitPx(tp, !isBuy, m.szDecimals), sz: sz, reduceOnly: true, szDecimals: m.szDecimals, trigger: { px: tp, tpsl: "tp" } });
+      if (sl > 0) tpo.push({ asset: m.asset, isBuy: !isBuy, px: HL.triggerLimitPx(sl, !isBuy, m.szDecimals), sz: sz, reduceOnly: true, szDecimals: m.szDecimals, trigger: { px: sl, tpsl: "sl" } });
+    }
     S.busy = t("working"); S.busySide = side; updateSubmit();
     try {
       if (!reduce) await HL.updateLeverage(S.agent, m.asset, S.cross, S.lev);
-      var r = await HL.placeOrders(S.agent, [{ asset: m.asset, isBuy: isBuy, px: px, sz: sz, reduceOnly: reduce, tif: S.type === "market" ? "Ioc" : S.tif, szDecimals: m.szDecimals }], S.builderActive);
-      var res = r.response && r.response.data && r.response.data.statuses && r.response.data.statuses[0];
+      var r = await HL.placeOrders(S.agent, [{ asset: m.asset, isBuy: isBuy, px: px, sz: sz, reduceOnly: reduce, tif: S.type === "market" ? "Ioc" : S.tif, szDecimals: m.szDecimals }].concat(tpo), S.builderActive, tpo.length ? "normalTpsl" : "na");
+      var sts = (r.response && r.response.data && r.response.data.statuses) || [], res = sts[0];
       if (res && res.error) throw new Error(res.error);
-      if (res && res.filled) toast(t("filled") + ": " + res.filled.totalSz + " " + m.coin + " @ " + fmtPx(res.filled.avgPx));
-      else if (res && res.resting) toast(t("resting") + " #" + res.resting.oid);
-      else toast(t("sent"));
-      $("hpAmt").value = ""; setPct(0);
+      var tbad = sts.slice(1).filter(function (x) { return x && x.error; })[0], tmsg = tpo.length ? (tbad ? " · TP/SL: " + tbad.error : " · " + t("tpslOk")) : "";
+      if (res && res.filled) toast(t("filled") + ": " + res.filled.totalSz + " " + m.coin + " @ " + fmtPx(res.filled.avgPx) + tmsg, !!tbad);
+      else if (res && res.resting) toast(t("resting") + " #" + res.resting.oid + tmsg, !!tbad);
+      else toast(t("sent") + tmsg, !!tbad);
+      $("hpAmt").value = ""; if ($("hpTp")) { $("hpTp").value = ""; $("hpSl").value = ""; } setPct(0);
     } catch (e) {
       var msg = niceErr(e);
       if (/does not exist|not approved|Builder fee has not been approved/i.test(msg)) { S.agentOk = /does not exist/i.test(msg) ? false : S.agentOk; if (/Builder/i.test(msg)) S.builderOk = false; }
@@ -899,34 +942,38 @@
         el.innerHTML = pos.map(function (p) {
           var szi = num(p.szi), m = S.byCoin[p.coin], up = num(p.unrealizedPnl), roe = num(p.returnOnEquity) * 100, Lg = szi > 0;
           return '<div class="hx-pos"><div class="hx-pos-h">' + sideTag(Lg) + "<b>" + esc(p.coin) + '-USDC</b><em>' + (p.leverage && p.leverage.type === "isolated" ? t("isolated") : t("cross")) + " " + (p.leverage ? p.leverage.value + "x" : "") + "</em>" +
-            '<button type="button" data-close="' + esc(p.coin) + '">' + t("close") + "</button></div>" +
+            '<span class="hx-pos-b"><button type="button" data-tpsl="' + esc(p.coin) + '">' + t("tpsl") + '</button><button type="button" data-close="' + esc(p.coin) + '">' + t("close") + "</button></span></div>" +
             '<div class="hx-pos-pnl"><div><span>' + t("pnl") + '</span><b class="' + (up >= 0 ? "up" : "dn") + '">' + (up >= 0 ? "+" : "") + fmtUsd(up) + '</b></div><div><span>ROE</span><b class="' + (up >= 0 ? "up" : "dn") + '">' + fmtPct(roe) + "</b></div></div>" +
             '<div class="hx-pos-g"><div><span>' + t("size") + " (" + esc(p.coin) + ")</span><b>" + fmtSz(Math.abs(szi), m) + "</b></div><div><span>" + t("used") + "</span><b>" + fmtUsd(p.marginUsed) + "</b></div><div><span>" + t("value") + "</span><b>" + fmtUsd(p.positionValue) + "</b></div>" +
-            "<div><span>" + t("entry") + "</span><b>" + fmtPx(p.entryPx, m) + "</b></div><div><span>" + t("markPx") + "</span><b>" + fmtPx(m && m.mark, m) + "</b></div><div><span>" + t("liq") + "</span><b>" + fmtPx(p.liquidationPx, m) + "</b></div></div></div>";
+            "<div><span>" + t("entry") + "</span><b>" + fmtPx(p.entryPx, m) + "</b></div><div><span>" + t("markPx") + "</span><b>" + fmtPx(m && m.mark, m) + "</b></div><div><span>" + t("liq") + "</span><b>" + fmtPx(p.liquidationPx, m) + "</b></div><div class=\"hx-pos-w\"><span>" + t("tpsl") + "</span><b>" + tpslTxt(p.coin, m) + "</b></div></div></div>";
         }).join("");
       } else {
-        el.innerHTML = '<table class="hx-tbl"><thead><tr><th>' + t("symbol") + "</th><th>" + t("size") + "</th><th>" + t("entry") + "</th><th>" + t("markPx") + "</th><th>" + t("liq") + "</th><th>" + t("used") + "</th><th>" + t("pnl") + "</th><th></th></tr></thead><tbody>" +
+        el.innerHTML = '<table class="hx-tbl"><thead><tr><th>' + t("symbol") + "</th><th>" + t("size") + "</th><th>" + t("entry") + "</th><th>" + t("markPx") + "</th><th>" + t("liq") + "</th><th>" + t("used") + "</th><th>" + t("pnl") + "</th><th>" + t("tpsl") + "</th><th></th></tr></thead><tbody>" +
           pos.map(function (p) {
             var szi = num(p.szi), m = S.byCoin[p.coin], up = num(p.unrealizedPnl), roe = num(p.returnOnEquity) * 100, Lg = szi > 0;
             return '<tr><td><span class="hx-sym ' + (Lg ? "l" : "s") + '"><b>' + esc(p.coin) + "-USDC</b><small>" + (Lg ? t("long") : t("short")) + " · " + (p.leverage && p.leverage.type === "isolated" ? t("isolated") : t("cross")) + " " + (p.leverage ? p.leverage.value + "x" : "") + "</small></span></td>" +
               '<td class="' + (Lg ? "up" : "dn") + '">' + fmtSz(szi, m) + " " + esc(p.coin) + "</td><td>" + fmtPx(p.entryPx, m) + "</td><td>" + fmtPx(m && m.mark, m) + "</td><td>" + fmtPx(p.liquidationPx, m) + "</td><td>" + fmtUsd(p.marginUsed) + " USDC</td>" +
-              '<td class="' + (up >= 0 ? "up" : "dn") + '">' + (up >= 0 ? "+" : "") + fmtUsd(up) + " USDC (" + fmtPct(roe) + ')</td><td class="hx-tr"><button type="button" class="hx-tbtn" data-close="' + esc(p.coin) + '">' + t("mktClose") + "</button></td></tr>";
+              '<td class="' + (up >= 0 ? "up" : "dn") + '">' + (up >= 0 ? "+" : "") + fmtUsd(up) + " USDC (" + fmtPct(roe) + ")</td><td>" + tpslTxt(p.coin, m) + '</td><td class="hx-tr"><button type="button" class="hx-tbtn" data-tpsl="' + esc(p.coin) + '">' + t("tpsl") + '</button> <button type="button" class="hx-tbtn" data-close="' + esc(p.coin) + '">' + t("close") + "</button></td></tr>";
           }).join("") + "</tbody></table>";
       }
     } else if (tableTab === "ord") {
       if (!S.orders.length) { el.innerHTML = empty(t("noOrd")); return; }
+      var cAll = S.orders.length > 1 ? '<div class="hx-ordbar"><button type="button" class="hx-tbtn" data-cancelall="1">' + t("cancelAll") + "</button></div>" : "";
+      function oPx(o, m) { return isTrig(o) ? trigTxt(o, m) : fmtPx(o.limitPx, m); }
+      function oSz(o, m) { return num(o.sz) > 0 ? fmtSz(o.sz, m) : t("whole"); }
+      function oVal(o) { return num(o.sz) > 0 && !isTrig(o) ? fmtUsd(num(o.sz) * num(o.limitPx)) : "—"; }
       if (narrow) {
-        el.innerHTML = S.orders.map(function (o) {
+        el.innerHTML = cAll + S.orders.map(function (o) {
           var B = o.side === "B", m = S.byCoin[o.coin];
-          return '<div class="hx-ord"><div class="hx-ord-h">' + sideTag(B, B ? t("long") : t("short")) + "<b>" + esc(o.coin) + "-USDC</b><em>" + t("limit") + " · " + dtm(o.timestamp) + "</em>" +
+          return '<div class="hx-ord"><div class="hx-ord-h">' + sideTag(B, B ? t("long") : t("short")) + "<b>" + esc(o.coin) + "-USDC</b><em>" + typeLbl(o) + " · " + dtm(o.timestamp) + "</em>" +
             '<button type="button" data-cancel="' + o.oid + '" data-ccoin="' + esc(o.coin) + '">' + t("cancel") + "</button></div>" +
-            '<div class="hx-pos-g"><div><span>' + t("price") + "</span><b>" + fmtPx(o.limitPx, m) + "</b></div><div><span>" + t("size") + " (" + esc(o.coin) + ")</span><b>" + fmtSz(o.sz, m) + "</b></div><div><span>" + t("value") + "</span><b>" + fmtUsd(num(o.sz) * num(o.limitPx)) + "</b></div></div></div>";
+            '<div class="hx-pos-g"><div><span>' + (isTrig(o) ? t("trigger") : t("price")) + "</span><b>" + oPx(o, m) + "</b></div><div><span>" + t("size") + " (" + esc(o.coin) + ")</span><b>" + oSz(o, m) + "</b></div><div><span>" + t("value") + "</span><b>" + oVal(o) + "</b></div></div></div>";
         }).join("");
       } else {
-        el.innerHTML = '<table class="hx-tbl"><thead><tr><th>' + t("time") + "</th><th>" + t("symbol") + "</th><th>" + t("typeCol") + "</th><th>" + t("side") + "</th><th>" + t("price") + "</th><th>" + t("size") + "</th><th>" + t("value") + "</th><th>" + t("reduceCol") + "</th><th></th></tr></thead><tbody>" +
+        el.innerHTML = cAll + '<table class="hx-tbl"><thead><tr><th>' + t("time") + "</th><th>" + t("symbol") + "</th><th>" + t("typeCol") + "</th><th>" + t("side") + "</th><th>" + t("price") + "</th><th>" + t("size") + "</th><th>" + t("value") + "</th><th>" + t("reduceCol") + "</th><th></th></tr></thead><tbody>" +
           S.orders.map(function (o) {
             var B = o.side === "B", m = S.byCoin[o.coin];
-            return "<tr><td>" + dtm(o.timestamp) + "</td><td><b>" + esc(o.coin) + "-USDC</b></td><td>" + t("limit") + '</td><td class="' + (B ? "up" : "dn") + '">' + (B ? t("long") : t("short")) + "</td><td>" + fmtPx(o.limitPx, m) + "</td><td>" + fmtSz(o.sz, m) + " " + esc(o.coin) + "</td><td>" + fmtUsd(num(o.sz) * num(o.limitPx)) + " USDC</td><td>" + (o.reduceOnly ? t("yes") : t("no")) +
+            return "<tr><td>" + dtm(o.timestamp) + "</td><td><b>" + esc(o.coin) + "-USDC</b></td><td>" + typeLbl(o) + '</td><td class="' + (B ? "up" : "dn") + '">' + (B ? t("long") : t("short")) + "</td><td>" + oPx(o, m) + "</td><td>" + oSz(o, m) + (num(o.sz) > 0 ? " " + esc(o.coin) : "") + "</td><td>" + oVal(o) + (oVal(o) !== "—" ? " USDC" : "") + "</td><td>" + (o.reduceOnly ? t("yes") : t("no")) +
               '</td><td class="hx-tr"><button type="button" class="hx-tbtn" data-cancel="' + o.oid + '" data-ccoin="' + esc(o.coin) + '">' + t("cancel") + "</button></td></tr>";
           }).join("") + "</tbody></table>";
       }
@@ -947,20 +994,87 @@
         '<div class="hx-assets-btns"><button type="button" class="hx-btn hx-btn-w" data-acct="dep">' + t("depositBtn") + '</button><button type="button" class="hx-btn hx-btn-g" data-acct="wd">' + t("withdrawBtn") + "</button></div>";
     }
   }
+  function signPnl(x) { return isFinite(x) ? '<b class="' + (x >= 0 ? "up" : "dn") + '">' + (x >= 0 ? "+" : "") + fmtUsd(x) + " USDC</b>" : "<b>—</b>"; }
+  function closeModal(coin) {
+    var p = posOf(coin), m = S.byCoin[coin]; if (!p || !m) return;
+    var szi = num(p.szi), abs = Math.abs(szi), Lg = szi > 0, ent = num(p.entryPx), ty = "market";
+    modal("<h3>" + t("closeTitle") + '</h3><div class="hx-mrow"><span>' + esc(coin) + '-USDC</span><b class="' + (Lg ? "up" : "dn") + '">' + (Lg ? t("long") : t("short")) + " · " + fmtSz(abs, m) + " " + esc(coin) + "</b></div>" +
+      '<div class="hx-otabs hx-mtabs"><button type="button" data-ct="market" class="is-on">' + t("market") + '</button><button type="button" data-ct="limit">' + t("limit") + "</button></div>" +
+      '<div class="hx-in" id="hpClPxW" hidden><span class="hx-in-l">' + t("priceLbl") + '</span><input id="hpClPx" inputmode="decimal" autocomplete="off" value="' + HL.roundPx(m.mid || m.mark, m.szDecimals) + '"><span class="hx-in-u">USDC</span></div>' +
+      '<div class="hx-in"><span class="hx-in-l">' + t("sizeLbl") + '</span><input id="hpClSz" inputmode="decimal" autocomplete="off" value="' + HL.roundSz(abs, m.szDecimals) + '"><span class="hx-in-u">' + esc(coin) + "</span></div>" +
+      '<div class="hx-levq hx-mpct">' + [25, 50, 75, 100].map(function (v) { return '<button type="button" data-cp="' + v + '" class="' + (v === 100 ? "on" : "") + '">' + v + "%</button>"; }).join("") + "</div>" +
+      '<div class="hx-mrow"><span>' + t("estPnl") + '</span><span id="hpClPnl"></span></div>' +
+      '<button type="button" class="hx-btn hx-btn-w hx-mbtn" id="hpClGo">' + t("confirm") + "</button>");
+    function exitPx() { return ty === "market" ? (m.mid || m.mark) : num($("hpClPx").value); }
+    function upd() { var sz = Math.min(abs, num($("hpClSz").value)); $("hpClPnl").innerHTML = signPnl(sz > 0 ? (exitPx() - ent) * sz * (Lg ? 1 : -1) : NaN); }
+    upd(); $("hpModalBody").oninput = upd;
+    $("hpModalBody").onclick = async function (e) {
+      var c = e.target.closest("button"); if (!c) return;
+      if (c.dataset.ct) { ty = c.dataset.ct; [].forEach.call($("hpModalBody").querySelectorAll("[data-ct]"), function (x) { x.classList.toggle("is-on", x === c); }); $("hpClPxW").hidden = ty !== "limit"; upd(); return; }
+      if (c.dataset.cp) { $("hpClSz").value = HL.roundSz(abs * +c.dataset.cp / 100, m.szDecimals); [].forEach.call($("hpModalBody").querySelectorAll("[data-cp]"), function (x) { x.classList.toggle("on", x === c); }); upd(); return; }
+      if (c.id !== "hpClGo" || S.busy) return;
+      var sz = Math.min(abs, num($("hpClSz").value)), isBuy = !Lg, px = ty === "market" ? HL.marketPx(m.mid || m.mark, isBuy, m.szDecimals) : num($("hpClPx").value);
+      if (!(sz > 0)) return toast(t("sizeLbl") + "?", true); if (!(px > 0)) return toast(t("priceLbl") + "?", true);
+      modal(""); S.busy = t("closing"); updateSubmit();
+      try {
+        var r = await HL.placeOrders(S.agent, [{ asset: m.asset, isBuy: isBuy, px: px, sz: sz, reduceOnly: true, tif: ty === "market" ? "Ioc" : "Gtc", szDecimals: m.szDecimals }], S.builderActive);
+        var res = r.response && r.response.data && r.response.data.statuses && r.response.data.statuses[0];
+        if (res && res.resting) toast(t("resting") + " #" + res.resting.oid); else toast(t("close") + " " + coin + " ✓");
+      } catch (err) { toast(t("err") + ": " + niceErr(err), true); }
+      S.busy = false; updateSubmit(); refreshAcct();
+    };
+  }
+  function tpslModal(coin) {
+    var p = posOf(coin), m = S.byCoin[coin]; if (!p || !m) return;
+    var szi = num(p.szi), abs = Math.abs(szi), Lg = szi > 0, ent = num(p.entryPx), old = posTpsl(coin);
+    modal("<h3>" + t("tpslTitle") + '</h3><div class="hx-mrow"><span>' + esc(coin) + '-USDC</span><b class="' + (Lg ? "up" : "dn") + '">' + (Lg ? t("long") : t("short")) + " · " + fmtSz(abs, m) + " " + esc(coin) + "</b></div>" +
+      '<div class="hx-mrow"><span>' + t("entry") + " / " + t("markPx") + "</span><b>" + fmtPx(ent, m) + " / " + fmtPx(m.mark, m) + "</b></div>" +
+      '<div class="hx-in"><span class="hx-in-l">' + t("tpPx") + '</span><input id="hpTpI" inputmode="decimal" autocomplete="off" value="' + (old.tp ? esc(old.tp.triggerPx) : "") + '"><span class="hx-in-u">USDC</span></div>' +
+      '<div class="hx-mrow hx-mrow-s"><span>' + t("estPnl") + '</span><span id="hpTpE"></span></div>' +
+      '<div class="hx-in"><span class="hx-in-l">' + t("slPx") + '</span><input id="hpSlI" inputmode="decimal" autocomplete="off" value="' + (old.sl ? esc(old.sl.triggerPx) : "") + '"><span class="hx-in-u">USDC</span></div>' +
+      '<div class="hx-mrow hx-mrow-s"><span>' + t("estPnl") + '</span><span id="hpSlE"></span></div>' +
+      '<p class="hx-mnote">' + t("tpslNote") + "</p>" +
+      '<button type="button" class="hx-btn hx-btn-w hx-mbtn" id="hpTpGo">' + t("confirm") + "</button>" +
+      (old.tp || old.sl ? '<button type="button" class="hx-btn hx-btn-g hx-mbtn" id="hpTpDel">' + t("remove") + "</button>" : ""));
+    function pnl(x) { return x > 0 ? (x - ent) * abs * (Lg ? 1 : -1) : NaN; }
+    function upd() { $("hpTpE").innerHTML = signPnl(pnl(num($("hpTpI").value))); $("hpSlE").innerHTML = signPnl(pnl(num($("hpSlI").value))); }
+    upd(); $("hpModalBody").oninput = upd;
+    $("hpModalBody").onclick = async function (e) {
+      var c = e.target.closest("button"); if (!c || S.busy || (c.id !== "hpTpGo" && c.id !== "hpTpDel")) return;
+      var del = c.id === "hpTpDel", tp = del ? 0 : num($("hpTpI").value), sl = del ? 0 : num($("hpSlI").value), ref = m.mark || m.mid;
+      if (!del && ((tp > 0 && (Lg ? tp <= ref : tp >= ref)) || (sl > 0 && (Lg ? sl >= ref : sl <= ref)))) return toast(t("badTpsl"), true);
+      var same = function (o, v) { return o && v > 0 && Math.abs(num(o.triggerPx) - HL.roundPx(v, m.szDecimals)) < 1e-12; };
+      var add = [], drop = [];
+      [["tp", tp, old.tp], ["sl", sl, old.sl]].forEach(function (x) {
+        if (same(x[2], x[1])) return;
+        if (x[1] > 0) add.push({ asset: m.asset, isBuy: !Lg, px: HL.triggerLimitPx(x[1], !Lg, m.szDecimals), sz: abs, reduceOnly: true, szDecimals: m.szDecimals, trigger: { px: x[1], tpsl: x[0] } });
+        if (x[2]) drop.push({ asset: m.asset, oid: x[2].oid });
+      });
+      modal(""); if (!add.length && !drop.length) return;
+      S.busy = t("working"); updateSubmit();
+      try {
+        if (add.length) {
+          var r = await HL.placeOrders(S.agent, add, S.builderActive, "positionTpsl");
+          var bad = ((r.response && r.response.data && r.response.data.statuses) || []).filter(function (x) { return x && x.error; })[0];
+          if (bad) throw new Error(bad.error);
+        }
+        if (drop.length) await HL.cancelMany(S.agent, drop);
+        toast(del ? t("remove") + " ✓" : t("tpslOk") + " ✓");
+      } catch (err) { toast(t("err") + ": " + niceErr(err), true); }
+      S.busy = false; updateSubmit(); refreshAcct();
+    };
+  }
   $("hpTable").addEventListener("click", async function (e) {
     var b = e.target.closest("button"); if (!b || S.busy) return;
     if (b.dataset.connect) return pickWallet();
     if (b.dataset.acct) return b.dataset.acct === "dep" ? openDeposit() : openWithdraw();
     if (!S.agent || !S.agentOk) return enableTrading();
     try {
-      if (b.dataset.close) {
-        var coin = b.dataset.close, m = S.byCoin[coin], p = (S.acct.assetPositions || []).map(function (x) { return x.position; }).filter(function (x) { return x.coin === coin; })[0];
-        if (!m || !p) return; var szi = num(p.szi), isBuy = szi < 0;
-        S.busy = t("closing"); updateSubmit();
-        var r = await HL.placeOrders(S.agent, [{ asset: m.asset, isBuy: isBuy, px: HL.marketPx(m.mid || m.mark, isBuy, m.szDecimals), sz: Math.abs(szi), reduceOnly: true, tif: "Ioc", szDecimals: m.szDecimals }], S.builderActive);
-        var res = r.response && r.response.data && r.response.data.statuses && r.response.data.statuses[0];
-        if (res && res.error) throw new Error(res.error);
-        toast(t("close") + " " + coin + " ✓");
+      if (b.dataset.close) return closeModal(b.dataset.close);
+      if (b.dataset.tpsl) return tpslModal(b.dataset.tpsl);
+      if (b.dataset.cancelall) {
+        var list = S.orders.map(function (o) { var mo = S.byCoin[o.coin]; return mo ? { asset: mo.asset, oid: o.oid } : null; }).filter(Boolean); if (!list.length) return;
+        S.busy = t("working"); updateSubmit(); await HL.cancelMany(S.agent, list); toast(t("cancelAll") + " ✓");
       } else if (b.dataset.cancel) {
         var mm = S.byCoin[b.dataset.ccoin]; if (!mm) return;
         await HL.cancel(S.agent, mm.asset, +b.dataset.cancel); toast(t("cancel") + " ✓");
