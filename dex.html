@@ -51,7 +51,7 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
 <script>(function(){var d=document.documentElement;function f(){var z=Math.min(innerWidth/1440,innerHeight/760);z=Math.max(1,Math.min(z,4));d.style.setProperty("--dxz",z.toFixed(4));d.classList.toggle("dx-wide",innerWidth/z>1800);d.classList.toggle("dx-wider",innerWidth/z>2400);}f();addEventListener("resize",f);})();</script>
 <link rel="stylesheet" href="styles.css?v=20260810x" />
 <link rel="stylesheet" href="dex.css?v=20261013p" />
-<link rel="stylesheet" href="dex-perps.css?v=20261223c" />
+<link rel="stylesheet" href="dex-perps.css?v=20261223d" />
 <link rel="stylesheet" href="dex-hero.css?v=20261223c" />
 <script>/* la analitica no se carga dentro de la miniatura de Perps de la portada (iframe) */if(window.self===window.top){(function(){var s=document.createElement("script");s.src="/analytics.js";s.defer=true;document.head.appendChild(s)})()}</script>
 </head>
@@ -113,7 +113,7 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
   <!-- 01 · Mercados en vivo (precios, variacion y volumen de 24 h, mini grafico; datos publicos del libro de ordenes) -->
   <section class="sxl" id="sxMk" aria-labelledby="sxMkH">
     <div class="sxl-w">
-      <header class="sxl-hd"><div><p class="sxl-eb"><i></i>01 · Markets</p><h2><span id="sxMkH">Trade the markets</span><br><span class="b">that move.</span></h2></div><div class="sxl-hr"><p class="sxl-lead">Perpetual futures on <b data-k="nmk3">170+</b> markets, priced live from the order book. Ranked by 24-hour volume.</p><button class="sxl-link" type="button" data-sxh="perps">View all markets<span class="arrow">→</span></button></div></header>
+      <header class="sxl-hd"><div><p class="sxl-eb"><i></i>01 · Markets</p><h2><span id="sxMkH">Trade the markets</span><br><span class="b">that move.</span></h2></div><div class="sxl-hr"><p class="sxl-lead">Perpetual futures on <b data-k="nmk3">170+</b> markets, priced live from the order book. Ranked by 24-hour volume.</p><button class="sxl-link" type="button" data-sxh="markets">View all markets<span class="arrow">→</span></button></div></header>
       <div class="sxl-tabs" role="tablist"><button type="button" class="on" data-mt="vol">Top volume</button><button type="button" data-mt="up">Top gainers</button><button type="button" data-mt="dn">Top losers</button><span class="sxl-live"><i></i>Live</span></div>
       <div class="sxl-tbl" role="table" aria-label="Live markets">
         <div class="sxl-th" role="row"><span>#</span><span>Market</span><span>Last price</span><span>24h change</span><span class="v">24h volume</span><span class="g">24h</span><span class="t"></span></div>
@@ -153,7 +153,7 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
         <li><span class="sxl-sn">02</span><h3>Deposit USDC</h3><p>Send USDC on Arbitrum, from 5 USDC. Your balance is ready in about a minute.</p></li>
         <li><span class="sxl-sn">03</span><h3>Trade</h3><p>Sign each order with your wallet. Your trading key can trade, but it can never withdraw.</p></li>
       </ol>
-      <div class="sxl-cta"><button class="sxh-b sxh-b1 sxh-neon" type="button" data-sxh="perps"><span>Start trading</span><span class="arrow">→</span></button><button class="sxh-b sxh-b2 sxh-neon" type="button" data-sxh="trade"><span>Buy $SECT</span><span class="arrow">→</span></button></div>
+      <div class="sxl-cta"><button class="sxh-b sxh-b1 sxh-neon" type="button" data-sxh="perps"><span>Start trading</span><span class="arrow">→</span></button><button class="sxh-b sxh-b2 sxh-neon" type="button" data-sxh="sect"><span>Buy $SECT</span><span class="arrow">→</span></button></div>
     </div>
   </section>
 
@@ -251,7 +251,7 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
           <a href="https://sectoraorg.com/dex-document" data-doclink>Official document <em>&#8599;</em></a>
           <a href="https://sectoraorg.com/dex-media/Sectora-DEX-Official-Document-EN.pdf" data-docpdf download>Download PDF <em>&#8595;</em></a></div>
         <div class="sxf-col"><h4>Trade</h4>
-          <button type="button" data-sxh="trade"><b>01</b>$SECT spot</button>
+          <button type="button" data-sxh="sect"><b>01</b>$SECT spot</button>
           <button type="button" data-sxh="perps"><b>02</b>Perpetuals</button>
           <a href="#sxMk" data-go="sxMk"><b>03</b>Markets</a>
           <a href="#sxFees" data-go="sxFees"><b>04</b>Fees &amp; buyback</a>
@@ -297,7 +297,7 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
     <button type="button" class="sxck-btn sxck-no" id="sxCkNo"><span>Reject non-essential</span></button>
   </div>
 </aside>
-<script src="dex-hero.js?v=20261223a" async></script>
+<script src="dex-hero.js?v=20261223b" async></script>
 <!-- Aviso de Perps (modelo 19): una vez por persona, despues de la intro (dex-pop.js) -->
 <script src="dex-pop.js?v=20261223g" defer></script>
 
@@ -320,9 +320,17 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
       </a>
 
       <nav class="dx-tabs" id="dexTabs">
-        <button class="dx-tab is-active" type="button" data-tab="trade" aria-selected="true">
+        <button class="dx-tab is-active" type="button" data-tab="markets" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+          <span data-i18n="dex.tabs.markets">Markets</span>
+        </button>
+        <button class="dx-tab" type="button" data-tab="perps" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+          <span data-i18n="dex.tabs.perps">Perps</span>
+        </button>
+        <button class="dx-tab" type="button" data-tab="trade" aria-selected="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
-          <span data-i18n="dex.tabs.trade">Trade</span>
+          <span dir="ltr">$SECT</span>
         </button>
         <button class="dx-tab" type="button" data-tab="p2p" aria-selected="false" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -331,10 +339,6 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
         <button class="dx-tab" type="button" data-tab="swap" aria-selected="false" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
           <span data-i18n="dex.tabs.swap">Swap</span>
-        </button>
-        <button class="dx-tab" type="button" data-tab="perps" aria-selected="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
-          <span data-i18n="dex.tabs.perps">Perps</span>
         </button>
         <button class="dx-tab" type="button" data-tab="futures" aria-selected="false" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
@@ -366,7 +370,9 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
   <main class="dx-main">
 
     <!-- ================= TRADE ================= -->
-    <section class="dx-panel is-active" id="dexTrade" data-panel="trade">
+    <section class="dx-panel is-active" id="dexMarkets" data-panel="markets"></section>
+
+    <section class="dx-panel" id="dexTrade" data-panel="trade" hidden>
       <div class="dx-trade-grid">
 
         <div class="dx-trade-main">
@@ -1173,7 +1179,7 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
 
 <script src="translations.js?v=20260821a"></script>
 <script src="dex-i18n-sect.js?v=20261013c"></script>
-<script src="dex-i18n-x.js?v=20261223b"></script>
+<script src="dex-i18n-x.js?v=20261223c"></script>
 <script src="dex-i18n.js?v=20261223a"></script>
 <script src="dex-i18n-land.js?v=20261223b"></script>
 <script src="dex.js?v=20261223a"></script>
@@ -1183,6 +1189,6 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
 <script src="dex-ethers-6.13.4.umd.min.js"></script>
 <script src="dex-perps-core.js?v=20261223a"></script>
 <script src="dex-perps-i18n.js?v=20261223a"></script>
-<script src="dex-perps.js?v=20261223d"></script>
+<script src="dex-perps.js?v=20261223e"></script>
 </body>
 </html>

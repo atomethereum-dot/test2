@@ -531,3 +531,42 @@ html:has(#sxCk.on:not([hidden])) .hx .hp-toast{bottom:auto;top:calc(env(safe-are
 .hx-levq button.on{border-color:#fff;background:#fff;color:#000}
 /* los avisos no tapan toques: en telefono quedaban encima del boton de confirmar de la ventana siguiente */
 .hx .hp-toast,.hp-toast{pointer-events:none}
+
+/* pestana Mercados (primera al abrir el DEX) */
+.hm{padding:18px 16px 48px;max-width:1320px;margin:0 auto;color:var(--tx);font-family:"IBM Plex Sans",system-ui,sans-serif}
+.hm-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.hm-ttl h1{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--tx)}
+.hm-ttl p{margin:4px 0 0;font-size:13px;color:var(--t2)}
+.hm .hm-q{flex:0 1 320px;max-width:100%}
+.hm-sect{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;gap:14px;width:100%;margin:0 0 14px;padding:14px 16px;border:1px solid var(--ln2);border-radius:10px;background:linear-gradient(90deg,rgba(21,105,255,.13),rgba(21,105,255,0) 62%),var(--p);color:var(--tx);font:inherit;text-align:start;cursor:pointer}
+.hm-sect:hover{border-color:#3d4450}
+.hm-sect .hx-ic{width:32px;height:32px}
+.hm-sn{min-width:0}.hm-sn b{display:block;font-size:15px;font-weight:600}.hm-sn small{display:block;margin-top:2px;font-size:12px;color:var(--t2)}
+.hm-sp{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.hm-sc{font-size:13px;font-variant-numeric:tabular-nums}
+.hm-go{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;border-radius:6px;background:#1569ff;color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.hm-head,.hm-row{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr .8fr .9fr .9fr 96px;gap:10px;align-items:center;padding:0 12px}
+.hm-head{height:34px;border-bottom:1px solid var(--ln)}
+.hm-head button{padding:0;border:0;background:none;color:var(--t3);font:inherit;font-size:12px;text-align:end;cursor:pointer;white-space:nowrap}
+.hm-head button:first-child{text-align:start}.hm-head button.is-on{color:var(--t2)}
+.hm-row{height:52px;border-bottom:1px solid var(--ln);font-size:14px;font-variant-numeric:tabular-nums;cursor:pointer}
+.hm-row:hover{background:rgba(255,255,255,.035)}
+.hm-row>span:not(:first-child){text-align:end;white-space:nowrap}
+.hm-b button{height:30px;padding:0 14px;border:1px solid var(--ln2);border-radius:6px;background:none;color:var(--tx);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.hm-row:hover .hm-b button{background:#fff;border-color:#fff;color:#000}
+.hm-sym{display:flex;align-items:center;gap:10px;min-width:0}
+.hm-sym .hx-ic{flex:none;width:24px;height:24px;font-size:11px}
+.hm-sym b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hm-sym b small{color:var(--t2);font-weight:400}
+.hm-sym em{flex:none;font-style:normal;font-size:11px;color:var(--t2);background:var(--p3);border-radius:3px;padding:0 5px;line-height:18px}
+.hm .up{color:var(--up)}.hm .dn{color:var(--dn)}
+.hm-empty{padding:40px 0;text-align:center;color:var(--t2)}
+@media (max-width:760px){
+  .hm{padding:12px 12px 32px}
+  .hm .hm-q{flex:1 1 100%}
+  .hm-sect{grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px}
+  .hm-sect .hm-sc{display:none}.hm-sect .hm-go{grid-column:1/-1}
+  .hm-head,.hm-row{grid-template-columns:minmax(0,1.5fr) 1fr .9fr;padding:0 4px}
+  .hm-head>:nth-child(n+4),.hm-row>:nth-child(n+4){display:none}
+  .hm-row{height:56px;font-size:13.5px}
+}
+@media (max-width:340px){.hm-sym em{display:none}.hm-row{font-size:12.5px}}

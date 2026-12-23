@@ -276,6 +276,7 @@
     else if (ch === "candle") { if (d.s !== S.coin || d.i !== S.tf) return; liveCandle(d); }
     // el mejor precio llega varias veces por segundo: se pinta al instante arriba del libro; si el libro completo tiene
     // mas de 2 s se pide de nuevo (una consulta a la vez, como mucho cada 2 s)
+    else if (ch === "allMids") { var md = d.mids || {}; Object.keys(md).forEach(function (c) { var m = S.byCoin[c]; if (m) m.mid = num(md[c]); }); if (MKH) MKH(); }
     else if (ch === "bbo") {
       if (d.coin !== S.coin || !d.bbo) return; S.bbo = d; patchBbo();
       if (visible() && Date.now() - S.lastBookAt > 2000 && Date.now() - (S.bookAskAt || 0) > 2000) loadBook();
@@ -1065,6 +1066,96 @@
     loadMarkets().then(function () { renderBookFrame(); loadCandles(true); loadBook(); load24h(); })
       .catch(function () { if (n < 30) setTimeout(function () { boot(n + 1); }, Math.min(8000, 1200 * (n + 1))); });
   }
+
+  /* ---------- pestana Mercados: la lista de perpetuos en vivo es lo primero al abrir el DEX; luego Perps y $SECT ---------- */
+  var MKH = null;
+  (function () {
+    var MK = document.getElementById("dexMarkets"); if (!MK) return;
+    var MKT = {
+      en: { title: "Perpetual markets", sub: "{n} markets · live prices · up to 40x", trade: "Trade", sect: "Spot · Uniswap V3", buy: "Buy $SECT" },
+      es: { title: "Mercados perpetuos", sub: "{n} mercados · precios en vivo · hasta 40x", trade: "Operar", sect: "Spot · Uniswap V3", buy: "Comprar $SECT" },
+      zh: { title: "永续合约市场", sub: "{n} 个市场 · 实时价格 · 最高 40 倍", trade: "交易", sect: "现货 · Uniswap V3", buy: "购买 $SECT" },
+      hi: { title: "परपेचुअल मार्केट्स", sub: "{n} मार्केट · लाइव कीमतें · 40x तक", trade: "ट्रेड", sect: "स्पॉट · Uniswap V3", buy: "$SECT खरीदें" },
+      ar: { title: "أسواق العقود الدائمة", sub: "{n} سوقًا · أسعار مباشرة · حتى 40x", trade: "تداول", sect: "فوري · Uniswap V3", buy: "اشترِ \u2066$SECT\u2069" },
+      pt: { title: "Mercados perpétuos", sub: "{n} mercados · preços ao vivo · até 40x", trade: "Negociar", sect: "Spot · Uniswap V3", buy: "Comprar $SECT" },
+      fr: { title: "Marchés perpétuels", sub: "{n} marchés · prix en direct · jusqu'à 40x", trade: "Trader", sect: "Spot · Uniswap V3", buy: "Acheter $SECT" },
+      ru: { title: "Бессрочные рынки", sub: "{n} рынков · цены в реальном времени · до 40x", trade: "Торговать", sect: "Спот · Uniswap V3", buy: "Купить $SECT" },
+      de: { title: "Perpetual-Märkte", sub: "{n} Märkte · Live-Preise · bis zu 40x", trade: "Handeln", sect: "Spot · Uniswap V3", buy: "$SECT kaufen" },
+      ja: { title: "無期限先物マーケット", sub: "{n} マーケット · リアルタイム価格 · 最大40倍", trade: "取引", sect: "現物 · Uniswap V3", buy: "$SECT を購入" },
+      ko: { title: "무기한 선물 마켓", sub: "{n}개 마켓 · 실시간 가격 · 최대 40배", trade: "거래", sect: "현물 · Uniswap V3", buy: "$SECT 구매" },
+      it: { title: "Mercati perpetui", sub: "{n} mercati · prezzi in tempo reale · fino a 40x", trade: "Negozia", sect: "Spot · Uniswap V3", buy: "Acquista $SECT" },
+      tr: { title: "Sürekli vadeli piyasalar", sub: "{n} piyasa · canlı fiyatlar · 40x'e kadar", trade: "İşlem yap", sect: "Spot · Uniswap V3", buy: "$SECT al" },
+      vi: { title: "Thị trường vĩnh cửu", sub: "{n} thị trường · giá trực tiếp · tới 40x", trade: "Giao dịch", sect: "Giao ngay · Uniswap V3", buy: "Mua $SECT" }
+    };
+    function mt(k) { var l = L(); return (MKT[l] || MKT.en)[k] || MKT.en[k]; }
+    var SLOGO = '<svg class="hx-ic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="50" fill="#1569ff"/><circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="8"/></svg>';
+    var box = document.createElement("div"); box.className = "hx hm"; MK.appendChild(box);
+    box.innerHTML = '<div class="hm-top"><div class="hm-ttl"><h1 id="hmT"></h1><p id="hmS"></p></div><label class="hx-pk-search hm-q">' + I_SEARCH +
+      '<input id="hmQ" type="text" autocomplete="off" spellcheck="false"></label></div>' +
+      '<button type="button" class="hm-sect" id="hmSect">' + SLOGO + '<span class="hm-sn"><b>SECT-USDT</b><small id="hmSectSub"></small></span>' +
+      '<span class="hm-sp" id="hmSectPx">—</span><span class="hm-sc" id="hmSectCh"></span><span class="hm-go" id="hmSectGo"></span></button>' +
+      '<div class="hm-head" id="hmHead"></div><div class="hm-list" id="hmList"><div class="hx-bk-load"></div></div>';
+    var q = "", sk = "vol", sd = -1, rt = 0, midsAt = 0, on = false;
+    function px(m) { return isFinite(m.mid) ? m.mid : m.mark; }
+    function chg(m) { return m.prev ? (px(m) / m.prev - 1) * 100 : 0; }
+    function list() {
+      var u = q.trim().toUpperCase();
+      return S.markets.filter(function (m) { return m.coin !== "HYPE" && (!u || m.coin.toUpperCase().indexOf(u) >= 0); });
+    }
+    function texts() {
+      $("hmT").textContent = mt("title"); $("hmQ").placeholder = t("search");
+      $("hmSectSub").textContent = mt("sect"); $("hmSectGo").textContent = mt("buy") + " →";
+      var cols = [["coin", t("symbol")], ["px", t("lastPx")], ["chg", t("chg")], ["vol", t("vol")], ["oi", t("oi")]];
+      $("hmHead").innerHTML = cols.map(function (c) { return '<button type="button" data-ms="' + c[0] + '" class="' + (sk === c[0] ? "is-on" : "") + '">' + esc(c[1]) + (sk === c[0] ? (sd < 0 ? " ↓" : " ↑") : "") + "</button>"; }).join("") + "<span></span>";
+    }
+    function render() {
+      rt = 0; if (!on || !S.markets.length) return;
+      var all = list(), key = { coin: function (m) { return m.coin; }, px: px, chg: chg, vol: function (m) { return m.vol; }, oi: function (m) { return m.oi; } }[sk];
+      all.sort(function (a, b) { var x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * sd; });
+      $("hmS").textContent = mt("sub").replace("{n}", S.markets.filter(function (m) { return m.coin !== "HYPE"; }).length);
+      if (!all.length) { $("hmList").innerHTML = '<p class="hm-empty">' + esc(t("noMarkets")) + "</p>"; return; }
+      var tr = esc(mt("trade"));
+      $("hmList").innerHTML = all.map(function (m) {
+        var c = chg(m);
+        return '<div class="hm-row" data-mk="' + esc(m.coin) + '"><span class="hm-sym">' + icon(m.coin) + "<b>" + esc(m.coin) + "<small>-USDC</small></b><em>" + m.maxLev + "x</em></span>" +
+          "<span>" + fmtPx(px(m), m) + '</span><span class="' + (c >= 0 ? "up" : "dn") + '">' + fmtPct(c) + "</span><span>" + fmtBig(m.vol) + "</span><span>" + fmtBig(m.oi) + "</span>" +
+          '<span class="hm-b"><button type="button" tabindex="-1">' + tr + "</button></span></div>";
+      }).join("");
+    }
+    function soon() { if (!rt) rt = setTimeout(render, 900); }
+    function sect() {
+      var lb = document.querySelector("#hsLast b"), ch = $("hsPairChg");
+      if (lb && lb.textContent) $("hmSectPx").textContent = lb.textContent;
+      if (ch) { $("hmSectCh").textContent = ch.textContent; $("hmSectCh").className = "hm-sc " + (ch.className || ""); }
+    }
+    MKH = function () { midsAt = Date.now(); if (on) soon(); };
+    function load(n) { loadMarkets().then(function () { S.mkAt = Date.now(); render(); }).catch(function () { if (on && n < 30) setTimeout(function () { load(n + 1); }, Math.min(8000, 1200 * (n + 1))); }); }
+    // solo con la pestana a la vista (no mientras la portada la tapa ni con la pagina en segundo plano)
+    function show() {
+      var v = !MK.hidden && document.visibilityState === "visible" && !document.documentElement.classList.contains("sxh-on");
+      if (v === on) return; on = v;
+      if (!on) { wsUnsub("mids"); return; }
+      texts(); sect(); if (!S.markets.length) load(0); else render();
+      wsOpen(); wsSub("mids", { type: "allMids" });
+    }
+    new MutationObserver(show).observe(MK, { attributes: true, attributeFilter: ["hidden"] });
+    new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(function () { if (on) { texts(); render(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    document.addEventListener("visibilitychange", show);
+    // volumen e interes abierto cada 30 s; si los precios en vivo no llegan, la lista se pide cada 10 s
+    setInterval(function () { if (!on) return; sect(); var stale = Date.now() - midsAt > 8000; if (Date.now() - (S.mkAt || 0) > (stale ? 10000 : 30000)) { S.mkAt = Date.now(); loadMarkets().then(render).catch(function () {}); } }, 2000);
+    $("hmQ").addEventListener("input", function (e) { q = e.target.value; render(); });
+    $("hmHead").addEventListener("click", function (e) { var b = e.target.closest("[data-ms]"); if (!b) return; var k = b.dataset.ms; if (sk === k) sd = -sd; else { sk = k; sd = k === "coin" ? 1 : -1; } texts(); render(); });
+    function tab(n) { var b = document.querySelector('#dexTabs [data-tab="' + n + '"]'); if (b) b.click(); try { window.scrollTo(0, 0); } catch (e) {} }
+    $("hmList").addEventListener("click", function (e) {
+      var r = e.target.closest("[data-mk]"); if (!r) return; var c = r.dataset.mk;
+      if (started) setCoin(c); else if (S.byCoin[c]) { S.coin = c; saveUi(); }
+      tab("perps");
+    });
+    $("hmSect").addEventListener("click", function () { tab("trade"); });
+    if (location.hash === "#trade" || location.hash === "#sect") setTimeout(function () { tab("trade"); }, 50);
+    if (!/^#(perps|trade|sect)$/.test(location.hash)) show();
+  })();
   initChart(); paintStatic();
   if (!panel.hidden) startPerps();
   try {

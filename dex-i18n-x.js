@@ -131,5 +131,9 @@
   var DOCS = { en: "DEX documents", es: "Documentos del DEX", zh: "DEX 文件", hi: "DEX दस्तावेज़", ar: "مستندات DEX", pt: "Documentos da DEX", fr: "Documents du DEX",
     ru: "Документы DEX", de: "DEX-Dokumente", ja: "DEX ドキュメント", ko: "DEX 문서", it: "Documenti del DEX", tr: "DEX belgeleri", vi: "Tài liệu DEX" };
   Object.keys(DOCS).forEach(function (l) { X[l] = X[l] || {}; X[l]["dex.footer.docs"] = DOCS[l]; });
+  /* pestana "Markets" (primera al abrir el DEX), en los 14 idiomas */
+  var MKS = { en: "Markets", es: "Mercados", zh: "市场", hi: "मार्केट्स", ar: "الأسواق", pt: "Mercados", fr: "Marchés",
+    ru: "Рынки", de: "Märkte", ja: "マーケット", ko: "마켓", it: "Mercati", tr: "Piyasalar", vi: "Thị trường" };
+  Object.keys(MKS).forEach(function (l) { X[l] = X[l] || {}; X[l]["dex.tabs.markets"] = MKS[l]; });
   window.SECTORA_I18N_EXTRA = X;
 })();

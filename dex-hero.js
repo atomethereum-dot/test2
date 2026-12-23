@@ -57,7 +57,7 @@
     setTimeout(function () { html.classList.remove("sxh-on"); root.setAttribute("aria-hidden", "true"); }, 460);
     if (tab) { var b = document.querySelector('#dexTabs [data-tab="' + tab + '"]'); if (b) setTimeout(function () { b.click(); }, 80); }
   }
-  root.addEventListener("click", function (e) { var t = e.target.closest("[data-sxh]"); if (!t) return; e.preventDefault(); enter(t.getAttribute("data-sxh") === "perps" ? "perps" : null); });
+  root.addEventListener("click", function (e) { var t = e.target.closest("[data-sxh]"); if (!t) return; e.preventDefault(); var v = t.getAttribute("data-sxh"); enter(v === "perps" || v === "markets" ? v : v === "sect" ? "trade" : null); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && html.classList.contains("sxh-on")) enter(null); });
   if (!html.classList.contains("sxh-on")) return;
 
