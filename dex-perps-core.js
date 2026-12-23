@@ -139,10 +139,16 @@
   function roundSz(sz, szDecimals) { var f = Math.pow(10, szDecimals); return Math.floor(sz * f + 1e-9) / f; }
 
   /* ---------- API ---------- */
-  async function info(body) {
-    var r = await fetch(CFG.api + "/info", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-    if (!r.ok) throw new Error("Hyperliquid " + r.status);
-    return r.json();
+  // consultas de solo lectura: si la red falla o el servidor pide esperar (429/5xx) se reintenta 2 veces con pausa corta
+  async function info(body, tries) {
+    var max = tries == null ? 2 : tries;
+    for (var k = 0; ; k++) {
+      var r = null, err = null;
+      try { r = await fetch(CFG.api + "/info", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); } catch (e) { err = e; }
+      if (r && r.ok) return r.json();
+      if ((r && r.status !== 429 && r.status < 500) || k >= max) throw err || new Error("Hyperliquid " + r.status);
+      await new Promise(function (res) { setTimeout(res, 500 * Math.pow(2, k) * (0.75 + Math.random() * 0.5)); });
+    }
   }
   async function exchange(action, nonce, signature) {
     var r = await fetch(CFG.api + "/exchange", { method: "POST", headers: { "content-type": "application/json" },

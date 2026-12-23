@@ -1030,7 +1030,7 @@
   function visible() { return !panel.hidden && document.visibilityState === "visible"; }
   setInterval(function () { if (started && visible() && (!$("hpPicker").hidden || Date.now() - (S.mkAt || 0) > 30000)) { S.mkAt = Date.now(); loadMarkets().catch(function () {}); } }, 10000);
   setInterval(function () { if (visible() && (!S.wsOk || (Date.now() - S.lastBookAt > 4000 && Date.now() - (S.bookAskAt || 0) > 4000))) loadBook(); }, 2000);
-  setInterval(function () { if (visible() && !S.wsOk) loadCandles(false); }, 15000);
+  setInterval(function () { if (!visible() || !S.markets.length) return; if (!S.wsOk || S.candles.length < 2) loadCandles(S.candles.length < 2); if (!isFinite(S.hi24)) load24h(); }, 15000);
   setInterval(function () { if (visible()) load24h(); }, 120000);
   // cuenta: cada 5 s solo si el WebSocket de cuenta no esta dando datos; si lo esta, una consulta completa cada 30 s
   // (menos consultas por persona: varias personas detras de la misma red movil no chocan con el limite del exchange)
@@ -1058,7 +1058,12 @@
   function startPerps() {
     if (started) return; started = true;
     wsOpen(); subCoin(); checkBuilder();
-    loadMarkets().then(function () { renderBookFrame(); loadCandles(true); loadBook(); load24h(); }).catch(function () {});
+    boot(0);
+  }
+  // si la primera carga falla (red movil, demasiadas consultas), se reintenta en segundos en vez de dejar el terminal vacio
+  function boot(n) {
+    loadMarkets().then(function () { renderBookFrame(); loadCandles(true); loadBook(); load24h(); })
+      .catch(function () { if (n < 30) setTimeout(function () { boot(n + 1); }, Math.min(8000, 1200 * (n + 1))); });
   }
   initChart(); paintStatic();
   if (!panel.hidden) startPerps();

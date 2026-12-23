@@ -19,8 +19,9 @@
     "#sxPop .im{position:relative;height:280px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08);background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/24px 24px,radial-gradient(80% 90% at 30% 20%,rgba(21,105,255,.22),transparent 70%),#05070b}" +
     "#sxPop .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity .45s ease}" +
     "#sxPop .im img.on.ld{opacity:1}" +
+    "#sxPop .im:after{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(rgba(7,9,13,0),#07090d);pointer-events:none;z-index:1}" +
     "#sxPop .pg{position:absolute;right:14px;bottom:12px;z-index:2;font:500 10.5px 'SxH Mono','IBM Plex Mono',monospace;letter-spacing:.16em;color:#fff;background:rgba(0,0,0,.62);padding:5px 9px}" +
-    "#sxPop .x{position:absolute;top:14px;right:14px;z-index:3;width:34px;height:34px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.14);background:rgba(7,9,13,.88);color:#c6ccd8;font-size:18px;line-height:1;cursor:pointer}" +
+    "#sxPop .x{position:absolute;top:14px;right:14px;z-index:3;width:34px;height:34px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.14);background:#07090d;color:#c6ccd8;font-size:18px;line-height:1;cursor:pointer}" +
     "#sxPop .x:hover{color:#fff;border-color:rgba(255,255,255,.35)}" +
     "#sxPop .tx{position:relative;padding:22px 26px 24px}" +
     "#sxPop .sls{display:grid}#sxPop .sl{grid-area:1/1;display:grid;align-content:start;gap:14px;min-width:0;visibility:hidden;opacity:0}#sxPop .sl.on{visibility:visible;opacity:1;animation:sxPopIn .4s ease}" +
@@ -45,7 +46,7 @@
     "#sxPop .b2{background:transparent;color:#c6ccd8;border:1px solid rgba(255,255,255,.1)}#sxPop .b2:hover{color:#fff;border-color:rgba(255,255,255,.3)}" +
     "@media (max-width:640px){#sxPop{padding:14px}#sxPop .im{height:150px}#sxPop .tx{padding:18px 18px 20px}#sxPop h2{font-size:26px}#sxPop .lead{font-size:14px;line-height:1.55}" +
     "#sxPop .chips{gap:6px}#sxPop .chips span{height:27px;padding:0 9px;font-size:9.5px;letter-spacing:.1em}#sxPop .row{gap:4px}#sxPop .row .b1{flex:1 1 100%}#sxPop .row .b2{flex:1 1 100%;height:36px;border:0;color:#7c8496}}" +
-    "@media (max-width:640px){#sxPop .nx .nl,#sxPop .pg{display:none}#sxPop .im img.m{object-position:0 28%}}" +
+    "@media (max-width:640px){#sxPop .nx .nl,#sxPop .pg{display:none}#sxPop .im img.m{inset:0 auto auto 0;height:auto;object-fit:fill;margin-top:-24.2%}#sxPop .im img.f{inset:0 auto auto -9.4%;width:109.4%;height:auto;object-fit:fill}}" +
     "@media (max-height:700px){#sxPop .im{height:120px}}" +
     "@media (max-width:380px){#sxPop .tx{padding:16px 15px 18px}#sxPop h2{font-size:24px}#sxPop .lead{font-size:13.5px}#sxPop .sl{gap:12px}#sxPop .chips span{height:26px;padding:0 8px;font-size:9px;letter-spacing:.08em;gap:6px}#sxPop .nx{font-size:9.5px;letter-spacing:.1em}#sxPop .b1{font-size:10.5px;letter-spacing:.12em;padding:0 12px}#sxPop .x{top:10px;right:10px;width:30px;height:30px}#sxPop .pg{font-size:9.5px}}" +
     "@media (max-width:300px){#sxPop h2{font-size:21px}#sxPop .lead{font-size:13px}#sxPop .chips span{font-size:8.5px;padding:0 6px}#sxPop .b1{font-size:9.5px;letter-spacing:.08em}}" +
@@ -149,7 +150,7 @@
     var IM = { ui: mob ? "dex-media/perps-ui-mobile.jpg" : "dex-media/perps-ui-desktop.jpg", form: "dex-media/perps-ui-form.jpg", chart: "dex-media/perps-ui-chart.jpg" };
     var root = d.createElement("div"); root.id = "sxPop"; root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", P.aria); if (de.getAttribute("dir") === "rtl") root.setAttribute("dir", "rtl");
     root.innerHTML = '<div class="pc"><button class="x" type="button" aria-label="' + P.cl + '">×</button>' +
-      '<div class="im">' + S.map(function (s, i) { return '<img src="' + IM[s.img] + '" alt="' + P.alt + '" decoding="async" class="' + (i ? "" : "on") + (mob && s.img === "ui" ? " m" : "") + '">'; }).join("") + '<span class="pg">01 / 03</span></div>' +
+      '<div class="im">' + S.map(function (s, i) { return '<img src="' + IM[s.img] + '" alt="' + P.alt + '" decoding="async" class="' + (i ? "" : "on") + (mob && s.img === "ui" ? " m" : mob && s.img === "form" ? " f" : "") + '">'; }).join("") + '<span class="pg">01 / 03</span></div>' +
       '<div class="tx"><div class="sls">' + S.map(function (s, i) { return '<div class="sl' + (i ? "" : " on") + '"' + (i ? ' aria-hidden="true"' : "") + ">" + s.html + "</div>"; }).join("") + "</div>" +
       '<div class="ft"><div class="dots">' + S.map(function (s, i) { return '<button type="button" aria-label="' + P.sl + ' ' + (i + 1) + '"' + (i ? "" : ' class="on"') + "></button>"; }).join("") + '</div><button class="nx" type="button">' + S[0].next + "</button></div>" +
       '<div class="row"><button class="b1" type="button">' + P.cta + ' <span aria-hidden="true">→</span></button><button class="b2" type="button">' + P.no + '</button></div></div></div>';
