@@ -591,3 +591,11 @@ img.hx-ic{object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
 .hx .hx-mpct{margin:10px 0 4px}
 .hx .hx-mnote{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--t2)}
 .hx .hx-mbtn{width:100%;height:44px;margin-top:12px}
+
+/* Pro (stop y escalonadas), margen aislado */
+.hx .hx-otabs .hx-pro{position:relative;display:inline-flex;align-items:center;gap:2px;margin-inline-start:auto;color:var(--t2);font-size:13.5px;font-weight:500;cursor:pointer}
+.hx .hx-otabs .hx-pro.is-on{color:var(--tx);font-weight:600}
+.hx .hx-otabs .hx-pro select{appearance:none;-webkit-appearance:none;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0 2px;max-width:120px;text-overflow:ellipsis}
+.hx .hx-otabs .hx-pro select option{background:#16181c;color:#eaecef}
+.hx .hx-mgb{display:inline-grid;place-items:center;width:20px;height:20px;margin-inline-start:6px;padding:0;border:1px solid var(--ln2);border-radius:4px;background:none;color:var(--tx);font-size:12px;line-height:1;cursor:pointer;vertical-align:middle}
+.hx .hx-mgb:hover{border-color:#7d8594}

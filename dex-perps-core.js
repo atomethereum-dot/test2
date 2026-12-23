@@ -206,6 +206,11 @@
     var n = nonce(), action = { type: "cancel", cancels: list.map(function (c) { return { a: c.asset, o: c.oid }; }) };
     return exchange(action, n, await signL1(agent, action, n));
   }
+  // anadir (+) o quitar (-) margen de una posicion aislada, en USDC (mismo formato que update_isolated_margin del SDK)
+  async function updateIsolatedMargin(agent, asset, usd) {
+    var n = nonce(), action = { type: "updateIsolatedMargin", asset: asset, isBuy: true, ntli: Math.round(usd * 1e6) };
+    return exchange(action, n, await signL1(agent, action, n));
+  }
   // TP/SL a mercado: al dispararse se ejecuta a mercado; el precio limite deja 10 % de margen
   function triggerLimitPx(trig, isBuy, szDecimals) { return roundPx(trig * (isBuy ? 1.1 : 0.9), szDecimals); }
   function marketPx(mid, isBuy, szDecimals) { return roundPx(mid * (isBuy ? 1 + CFG.slippage : 1 - CFG.slippage), szDecimals); }
@@ -213,5 +218,5 @@
   return { CFG: CFG, packb: packb, actionHash: actionHash, signL1: signL1, signUser: signUser, userTyped: userTyped,
     wire: wire, roundPx: roundPx, roundSz: roundSz, info: info, exchange: exchange, nonce: nonce,
     approveAgent: approveAgent, approveBuilderFee: approveBuilderFee, withdraw: withdraw, updateLeverage: updateLeverage,
-    orderWire: orderWire, orderAction: orderAction, placeOrders: placeOrders, cancel: cancel, cancelMany: cancelMany, marketPx: marketPx, triggerLimitPx: triggerLimitPx };
+    orderWire: orderWire, orderAction: orderAction, placeOrders: placeOrders, cancel: cancel, cancelMany: cancelMany, marketPx: marketPx, triggerLimitPx: triggerLimitPx, updateIsolatedMargin: updateIsolatedMargin };
 });
