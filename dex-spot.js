@@ -266,6 +266,8 @@
     var tr = H.trades.map(function (x) { return [x.t, x.px]; });
     all = all.concat(tr);
     if (isFinite(H.price)) all.push([Date.now(), H.price]);
+    // un punto sin precio (una fuente que fallo) rompe el grafico de velas ("Value is null"): se descarta
+    all = all.filter(function (p) { return p && typeof p[0] === "number" && isFinite(p[0]) && typeof p[1] === "number" && isFinite(p[1]) && p[1] > 0; });
     return all.sort(function (a, b) { return a[0] - b[0]; });
   }
   function stats() {
@@ -335,7 +337,7 @@
     if (!hovering) legend();
   }
   function liveCandle() {
-    if (!chart || !C.length || !isFinite(H.price)) return;
+    if (!chart || !C.length || typeof H.price !== "number" || !isFinite(H.price) || H.price <= 0) return;
     var iv = TFS[H.tf], b = Math.floor(Date.now() / iv) * iv, last = C[C.length - 1], p = H.price;
     if (b === last.t) { last.h = Math.max(last.h, p); last.l = Math.min(last.l, p); last.c = p; }
     else if (b > last.t) { last = { t: b, o: last.c, h: Math.max(last.c, p), l: Math.min(last.c, p), c: p }; C.push(last); cIdx[tLocal(b)] = C.length - 1; }

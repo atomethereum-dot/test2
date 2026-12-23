@@ -517,3 +517,17 @@ html.hx-on .dx-footer .dx-store-badges{display:none}
    y en 300 px o menos el par deja fuera la etiqueta "Perpetual · 40x" para que el cambio de 24 h no salga de la pantalla */
 @media (max-width:420px){.hx-buy,.hx-sell,.hx-main{white-space:normal;line-height:1.15;height:auto;min-height:40px;padding:5px 6px;text-overflow:clip}}
 @media (max-width:300px){.hx-pair .hx-pair-t small{display:none!important}.hx-pair{gap:7px}}
+/* las ventanas del terminal (activar trading, depositar, retirar, elegir wallet) y sus avisos van por encima del aviso de cookies:
+   en telefono el aviso tapaba el boton de confirmar */
+.hp-modal{z-index:10010}
+.hp-toast{z-index:10011}
+html.hp-mod-on #sxCk{visibility:hidden!important;pointer-events:none!important}
+/* si el aviso de cookies esta abierto, los avisos del terminal salen arriba para que se lean */
+html:has(#sxCk.on:not([hidden])) .hx .hp-toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 76px)}
+/* botones rapidos de apalancamiento */
+.hx-levq{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.hx-levq button{min-width:46px;height:32px;padding:0 10px;border:1px solid #2a2e35;border-radius:6px;background:#15171b;color:#eaecef;font:500 13px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
+.hx-levq button:hover{border-color:#4a505a}
+.hx-levq button.on{border-color:#fff;background:#fff;color:#000}
+/* los avisos no tapan toques: en telefono quedaban encima del boton de confirmar de la ventana siguiente */
+.hx .hp-toast,.hp-toast{pointer-events:none}

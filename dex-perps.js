@@ -203,7 +203,8 @@
     var el = $("hpToast"); el.textContent = msg; el.className = "hp-toast" + (bad ? " is-bad" : ""); el.hidden = false;
     clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, bad ? 9000 : 4500);
   }
-  function modal(html) { $("hpModalBody").innerHTML = html; $("hpModal").hidden = !html; if (!html) $("hpModalBody").onclick = null; }
+  // con una ventana abierta el aviso de cookies se aparta (en telefono tapaba el boton de confirmar) y vuelve al cerrarla
+  function modal(html) { $("hpModalBody").innerHTML = html; $("hpModal").hidden = !html; if (!html) $("hpModalBody").onclick = null; document.documentElement.classList.toggle("hp-mod-on", !!html); }
   $("hpModalX").addEventListener("click", function () { modal(""); });
   $("hpModal").addEventListener("click", function (e) { if (e.target.id === "hpModal") modal(""); });
 
@@ -224,26 +225,69 @@
     if (old) wsSend({ method: "unsubscribe", subscription: old });
     W.subs[key] = sub; wsSend({ method: "subscribe", subscription: sub });
   }
+  function wsUnsub(key) { var o = W.subs[key]; if (!o) return; delete W.subs[key]; wsSend({ method: "unsubscribe", subscription: o }); }
+  /* cuenta en tiempo real: saldo, posiciones, ordenes abiertas y ejecuciones llegan por el WebSocket en cuanto cambian
+     (la consulta cada 5 s sigue como respaldo y para la clave de trading y la comision) */
+  function subUser() {
+    if (!S.user) { wsUnsub("uch"); wsUnsub("uoo"); wsUnsub("ufl"); return; }
+    var u = S.user.toLowerCase();
+    wsSub("uch", { type: "clearinghouseState", user: u }); wsSub("uoo", { type: "openOrders", user: u }); wsSub("ufl", { type: "userFills", user: u });
+  }
+  function mine(d) { return d && S.user && String(d.user || "").toLowerCase() === S.user.toLowerCase(); }
   function wsOpen() {
     if (!("WebSocket" in window)) return;
-    try { W.ws = new WebSocket(WSURL); } catch (e) { return; }
-    W.ws.onopen = function () { S.wsOk = true; W.retry = 0; Object.keys(W.subs).forEach(function (k) { wsSend({ method: "subscribe", subscription: W.subs[k] }); }); };
-    W.ws.onclose = function () { S.wsOk = false; W.ws = null; setTimeout(wsOpen, Math.min(15000, 1000 * Math.pow(2, W.retry++))); };
-    W.ws.onerror = function () { try { W.ws.close(); } catch (e) {} };
-    W.ws.onmessage = function (ev) { var d; try { d = JSON.parse(ev.data); } catch (e) { return; } onWs(d.channel, d.data); };
+    if (W.ws && W.ws.readyState <= 1) return; // ya hay una conexion abierta o abriendose
+    var ws; try { ws = new WebSocket(WSURL); } catch (e) { return; }
+    W.ws = ws; W.lastMsg = Date.now(); clearTimeout(W.t);
+    ws.onopen = function () { if (W.ws !== ws) return; S.wsOk = true; W.retry = 0; W.lastMsg = Date.now(); Object.keys(W.subs).forEach(function (k) { wsSend({ method: "subscribe", subscription: W.subs[k] }); }); };
+    ws.onclose = function () { if (W.ws !== ws) return; S.wsOk = false; W.ws = null; clearTimeout(W.t); W.t = setTimeout(wsOpen, Math.min(15000, 1000 * Math.pow(2, W.retry++))); };
+    ws.onerror = function () { try { ws.close(); } catch (e) {} };
+    ws.onmessage = function (ev) { W.lastMsg = Date.now(); var d; try { d = JSON.parse(ev.data); } catch (e) { return; } onWs(d.channel, d.data); };
   }
-  setInterval(function () { wsSend({ method: "ping" }); }, 45000);
+  // reconectar ya (sin esperar el reintento): al volver a la pestana, al desbloquear el telefono o al recuperar internet
+  function wsNow() { clearTimeout(W.t); W.retry = 0; if (W.ws && W.ws.readyState !== 1) { var o = W.ws; W.ws = null; S.wsOk = false; try { o.close(); } catch (e) {} } wsOpen(); }
+  setInterval(function () { wsSend({ method: "ping" }); }, 10000);
+  // libro completo (WebSocket o consulta): se guarda y se le aplica encima el mejor precio si es mas reciente
+  function setBook(b) {
+    if (!b || !b.levels || b.coin !== S.coin) return;
+    var key = JSON.stringify(bookSub()); if (S.book && S.bookKey === key && S.book.time > b.time) return;
+    S.book = { coin: b.coin, time: b.time, levels: [b.levels[0] || [], b.levels[1] || []] }; S.bookKey = key; S.lastBookAt = Date.now();
+    if (!patchBbo()) schedule("book");
+  }
+  function patchBbo() {
+    var d = S.bbo, bk = S.book; if (!d || !bk || d.coin !== S.coin || bk.coin !== S.coin || groupOpt().ns || !(d.time > bk.time)) return false;
+    var b = d.bbo[0], a = d.bbo[1], bids = bk.levels[0], asks = bk.levels[1];
+    if (b) { var bp = +b.px; bids = [{ px: b.px, sz: b.sz, n: b.n }].concat(bids.filter(function (x) { return +x.px < bp; })); }
+    if (a) { var ap = +a.px; asks = [{ px: a.px, sz: a.sz, n: a.n }].concat(asks.filter(function (x) { return +x.px > ap; })); }
+    if (bids[0] && asks[0] && +bids[0].px >= +asks[0].px) return false;
+    bk.levels = [bids, asks]; schedule("book"); return true;
+  }
   function bookSub() { var g = groupOpt(), s = { type: "l2Book", coin: S.coin }; if (g.ns) s.nSigFigs = g.ns; if (g.mant) s.mantissa = g.mant; return s; }
   function subCoin() {
     wsSub("book", bookSub()); wsSub("trades", { type: "trades", coin: S.coin });
     wsSub("ctx", { type: "activeAssetCtx", coin: S.coin }); wsSub("candle", { type: "candle", coin: S.coin, interval: S.tf });
+    wsSub("bbo", { type: "bbo", coin: S.coin });
   }
   function onWs(ch, d) {
     if (!d) return;
-    if (ch === "l2Book") { if (d.coin !== S.coin) return; S.book = d; S.lastBookAt = Date.now(); schedule("book"); }
+    if (ch === "l2Book") { if (d.coin !== S.coin) return; setBook(d); }
     else if (ch === "trades") { if (!d.length || d[0].coin !== S.coin) return; addTrades(d); }
     else if (ch === "activeAssetCtx") { var m = S.byCoin[d.coin]; if (!m || !d.ctx) return; applyCtx(m, d.ctx); if (d.coin === S.coin) { schedule("head"); schedule("calc"); } }
     else if (ch === "candle") { if (d.s !== S.coin || d.i !== S.tf) return; liveCandle(d); }
+    // el mejor precio llega varias veces por segundo: se pinta al instante arriba del libro; si el libro completo tiene
+    // mas de 2 s se pide de nuevo (una consulta a la vez, como mucho cada 2 s)
+    else if (ch === "bbo") {
+      if (d.coin !== S.coin || !d.bbo) return; S.bbo = d; patchBbo();
+      if (visible() && Date.now() - S.lastBookAt > 2000 && Date.now() - (S.bookAskAt || 0) > 2000) loadBook();
+    }
+    else if (ch === "clearinghouseState") { if (!mine(d) || (d.dex && d.dex !== "") || !d.clearinghouseState) return; S.acct = d.clearinghouseState; S.wsAcctAt = Date.now(); renderTable(); renderAcct(); updateSubmit(); }
+    else if (ch === "openOrders") { if (!mine(d) || (d.dex && d.dex !== "")) return; S.orders = d.orders || []; renderTable(); updateSubmit(); }
+    else if (ch === "userFills") {
+      if (!mine(d) || d.isSnapshot || !d.fills || !d.fills.length) return;
+      var seen = {}; S.fills.forEach(function (f) { seen[f.tid + ":" + f.oid] = 1; });
+      S.fills = d.fills.filter(function (f) { return !seen[f.tid + ":" + f.oid]; }).concat(S.fills).sort(function (a, b) { return b.time - a.time; }).slice(0, 60);
+      if (tableTab === "hist") renderTable();
+    }
   }
   function applyCtx(m, c) {
     m.mark = num(c.markPx); if (isFinite(num(c.midPx))) m.mid = num(c.midPx); m.oracle = num(c.oraclePx); m.prev = num(c.prevDayPx);
@@ -331,7 +375,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { openPicker(false); if (!$("hpModal").hidden) modal(""); } });
   function setCoin(c) {
     openPicker(false); if (!S.byCoin[c]) return;
-    S.coin = c; saveUi(); S.book = null; S.trades = []; S.candles = []; S.lastPx = NaN; S.lastDir = 1; S.hi24 = S.lo24 = NaN; S.pct = 0; S.group = 0;
+    S.coin = c; saveUi(); S.book = null; S.bbo = null; S.trades = []; S.candles = []; S.lastPx = NaN; S.lastDir = 1; S.hi24 = S.lo24 = NaN; S.pct = 0; S.group = 0;
     var px = $("hpPx"); if (px) px.value = "";
     var am = $("hpAmt"); if (am) am.value = "";
     renderHead(); renderBookFrame(); renderBook(); renderForm(); loadCandles(true); loadBook(); load24h(); subCoin();
@@ -452,8 +496,10 @@
   });
   $("hpBookSec").addEventListener("change", function (e) { if (e.target.id === "hpGroup") { S.group = +e.target.value; S.book = null; renderBook(); wsSub("book", bookSub()); loadBook(); } });
   async function loadBook() {
+    if (S.bookBusy) return; S.bookBusy = true; S.bookAskAt = Date.now();
     var coin = S.coin, s = bookSub();
-    try { var b = await HL.info(s); if (coin === S.coin && JSON.stringify(s) === JSON.stringify(bookSub())) { S.book = b; renderBook(); } } catch (e) {}
+    try { var b = await HL.info(s); if (coin === S.coin && JSON.stringify(s) === JSON.stringify(bookSub())) setBook(b); } catch (e) {}
+    S.bookBusy = false;
   }
   var I_UP = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
   var I_DN = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>';
@@ -542,12 +588,15 @@
     calc();
   });
   $("hpForm").addEventListener("change", function (e) { if (e.target.id === "hpTif") S.tif = e.target.value; else if (e.target.id === "hpReduce") calc(); });
+  var LEVQ = [1, 2, 3, 5, 10, 15, 20, 25, 40, 50]; // botones rapidos de apalancamiento (solo los que permite cada mercado)
   function levModal() {
     var m = cur(); if (!m) return;
     modal("<h3>" + t("setLev") + '</h3><div class="hx-levbig"><button type="button" id="hpLevMinus">−</button><b id="hpLevV">' + S.lev + 'x</b><button type="button" id="hpLevPlus">+</button></div>' +
       '<input type="range" id="hpLev" min="1" max="' + m.maxLev + '" value="' + S.lev + '" class="hx-levrange"><div class="hx-ticks"><span>1x</span><span>' + Math.round(m.maxLev / 4) + "x</span><span>" + Math.round(m.maxLev / 2) + "x</span><span>" + Math.round(m.maxLev * 3 / 4) + "x</span><span>" + m.maxLev + "x</span></div>" +
+      '<div class="hx-levq">' + LEVQ.filter(function (x) { return x <= m.maxLev; }).concat(LEVQ.indexOf(m.maxLev) < 0 ? [m.maxLev] : []).map(function (x) { return '<button type="button" data-lq="' + x + '" class="' + (x === S.lev ? "on" : "") + '">' + x + "x</button>"; }).join("") + "</div>" +
       '<button type="button" class="hp-submit" id="hpLevOk">' + t("confirm") + "</button>");
-    var v = S.lev, paint = function () { $("hpLevV").textContent = v + "x"; $("hpLev").value = v; };
+    var v = S.lev, paint = function () { $("hpLevV").textContent = v + "x"; $("hpLev").value = v; [].forEach.call(document.querySelectorAll("#hpModalBody [data-lq]"), function (b) { b.classList.toggle("on", +b.dataset.lq === v); }); };
+    $("hpModalBody").onclick = function (e) { var q = e.target.closest("[data-lq]"); if (q) { v = Math.min(m.maxLev, +q.dataset.lq); paint(); } };
     $("hpLev").oninput = function (e) { v = +e.target.value; paint(); };
     $("hpLevMinus").onclick = function () { v = Math.max(1, v - 1); paint(); };
     $("hpLevPlus").onclick = function () { v = Math.min(m.maxLev, v + 1); paint(); };
@@ -603,13 +652,13 @@
       S.provider = provider; S.user = E.getAddress(acc[0]); S.chainId = await provider.request({ method: "eth_chainId" });
       try { localStorage.setItem("sx:hl:last", "1"); } catch (e) {}
       if (provider.on) {
-        provider.on("accountsChanged", function (a) { if (!a || !a[0]) disconnect(); else { S.user = E.getAddress(a[0]); loadAgent(); paintConnect(); refreshAcct(); } });
+        provider.on("accountsChanged", function (a) { if (!a || !a[0]) disconnect(); else { S.user = E.getAddress(a[0]); S.acct = null; S.orders = []; S.fills = []; loadAgent(); paintConnect(); subUser(); refreshAcct(); } });
         provider.on("chainChanged", function (c) { S.chainId = c; });
       }
-      loadAgent(); paintConnect(); renderAcct(); updateSubmit(); await refreshAcct();
+      loadAgent(); paintConnect(); renderAcct(); updateSubmit(); subUser(); await refreshAcct();
     } catch (e) { toast(t("err") + ": " + (e.shortMessage || e.message || e), true); }
   }
-  function disconnect() { S.user = S.provider = S.agent = S.acct = null; S.orders = []; S.fills = []; S.agentOk = S.builderOk = false; paintConnect(); renderTable(); renderAcct(); updateSubmit(); }
+  function disconnect() { S.user = S.provider = S.agent = S.acct = null; S.orders = []; S.fills = []; S.agentOk = S.builderOk = false; subUser(); paintConnect(); renderTable(); renderAcct(); updateSubmit(); }
   // la pestana Trade usa la misma wallet conectada en la cabecera
   window.SectoraWallet = { connect: function () { pickWallet(); }, get user() { return S.user; }, get provider() { return S.provider; } };
   var walletSent = null;
@@ -634,7 +683,7 @@
       var q = [HL.info({ type: "clearinghouseState", user: u }), HL.info({ type: "openOrders", user: u })];
       if (S.agent) q.push(HL.info({ type: "extraAgents", user: u })); else q.push(Promise.resolve([]));
       if (HL.CFG.builder && S.builderActive) q.push(HL.info({ type: "maxBuilderFee", user: u, builder: HL.CFG.builder.toLowerCase() })); else q.push(Promise.resolve(HL.CFG.builderFee));
-      var r = await Promise.all(q); if (u !== S.user) return;
+      var r = await Promise.all(q); if (u !== S.user) return; S.acctAt = Date.now();
       S.acct = r[0]; S.orders = r[1] || [];
       if (S.agent) S.agentOk = (r[2] || []).some(function (a) { return a.address && a.address.toLowerCase() === S.agent.address.toLowerCase(); });
       S.builderOk = !(HL.CFG.builder && S.builderActive) || num(r[3]) >= HL.CFG.builderFee;
@@ -696,7 +745,10 @@
       S.busy = false; updateSubmit(); refreshAcct();
     };
   }
-  function niceErr(e) { var m = (e && (e.shortMessage || e.message)) || String(e); if (/user rejected|denied|4001/i.test(m)) return "cancelado"; return m.slice(0, 220); }
+  var CANC = { en: "cancelled in the wallet", es: "cancelado en la wallet", pt: "cancelado na carteira", zh: "已在钱包中取消", hi: "वॉलेट में रद्द किया गया", ar: "أُلغي في المحفظة",
+    fr: "annulé dans le portefeuille", ru: "отменено в кошельке", de: "in der Wallet abgebrochen", ja: "ウォレットでキャンセルされました", ko: "지갑에서 취소됨", it: "annullato nel wallet",
+    tr: "cüzdanda iptal edildi", vi: "đã hủy trong ví" };
+  function niceErr(e) { var m = (e && (e.shortMessage || e.message)) || String(e); if (/user rejected|denied|4001/i.test(m)) return CANC[L()] || CANC.en; return m.slice(0, 220); }
 
   /* ---------- enviar orden ---------- */
   async function submit(side) {
@@ -976,13 +1028,20 @@
     }, 120);
   });
   function visible() { return !panel.hidden && document.visibilityState === "visible"; }
-  setInterval(function () { if (started && visible()) loadMarkets().catch(function () {}); }, 10000);
-  setInterval(function () { if (visible() && (!S.wsOk || Date.now() - S.lastBookAt > 6000)) loadBook(); }, 2000);
+  setInterval(function () { if (started && visible() && (!$("hpPicker").hidden || Date.now() - (S.mkAt || 0) > 30000)) { S.mkAt = Date.now(); loadMarkets().catch(function () {}); } }, 10000);
+  setInterval(function () { if (visible() && (!S.wsOk || (Date.now() - S.lastBookAt > 4000 && Date.now() - (S.bookAskAt || 0) > 4000))) loadBook(); }, 2000);
   setInterval(function () { if (visible() && !S.wsOk) loadCandles(false); }, 15000);
   setInterval(function () { if (visible()) load24h(); }, 120000);
-  setInterval(function () { if (S.user && visible()) refreshAcct(); }, 5000);
+  // cuenta: cada 5 s solo si el WebSocket de cuenta no esta dando datos; si lo esta, una consulta completa cada 30 s
+  // (menos consultas por persona: varias personas detras de la misma red movil no chocan con el limite del exchange)
+  setInterval(function () { if (!S.user || !visible()) return; var ws = Date.now() - (S.wsAcctAt || 0) < 15000; if (!ws || Date.now() - (S.acctAt || 0) > 30000) refreshAcct(); }, 5000);
   setInterval(function () { if (S.user && tableTab === "hist" && visible()) loadFills(); }, 15000);
   setInterval(function () { var c = R.querySelector(".hx-cd"); if (c) c.textContent = countdown(); }, 1000);
+  // una conexion "abierta" pero muda (cambio de red en el telefono) se reemplaza: el libro de BTC manda datos varias veces por segundo
+  setInterval(function () { if (started && visible() && W.ws && W.ws.readyState === 1 && Date.now() - (W.lastMsg || 0) > 14000) { var o = W.ws; W.ws = null; S.wsOk = false; try { o.close(); } catch (e) {} wsOpen(); } }, 3000);
+  function catchUp() { if (!started || !visible()) return; wsNow(); loadBook(); loadMarkets().catch(function () {}); if (S.user) refreshAcct(); }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") catchUp(); });
+  window.addEventListener("online", catchUp);
   if (location.hash === "#perps") { var pb = document.querySelector('#dexTabs [data-tab="perps"]'); if (pb) setTimeout(function () { pb.click(); }, 50); }
 
   async function checkBuilder() {
