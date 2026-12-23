@@ -132,6 +132,8 @@
   /* TP/SL, cierre parcial o limite y cancelar todas (14 idiomas) */
   var TPX = {en:{tpsl:"TP/SL",tpPx:"TP price",slPx:"SL price",tpslTitle:"Take profit / Stop loss",tpslNote:"Executes at market when the trigger price is reached.",closeTitle:"Close position",cancelAll:"Cancel all",tpMkt:"Take profit",slMkt:"Stop loss",trigger:"Trigger",estPnl:"Est. PnL",badTpsl:"Check TP/SL: on a long, TP above and SL below the price; on a short, the reverse.",tpslOk:"TP/SL placed",remove:"Remove",confirm:"Confirm",whole:"Entire position"},es:{tpsl:"TP/SL",tpPx:"Precio TP",slPx:"Precio SL",tpslTitle:"Take profit / Stop loss",tpslNote:"Se ejecuta a mercado al tocar el precio de activación.",closeTitle:"Cerrar posición",cancelAll:"Cancelar todas",tpMkt:"Take profit",slMkt:"Stop loss",trigger:"Activación",estPnl:"PnL estimado",badTpsl:"Revisa TP/SL: en long, TP arriba y SL abajo del precio; en short, al revés.",tpslOk:"TP/SL colocado",remove:"Quitar",confirm:"Confirmar",whole:"Toda la posición"},pt:{tpsl:"TP/SL",tpPx:"Preço TP",slPx:"Preço SL",tpslTitle:"Take profit / Stop loss",tpslNote:"Executa a mercado ao atingir o preço de ativação.",closeTitle:"Fechar posição",cancelAll:"Cancelar todas",tpMkt:"Take profit",slMkt:"Stop loss",trigger:"Ativação",estPnl:"PnL estimado",badTpsl:"Revise TP/SL: no long, TP acima e SL abaixo do preço; no short, o inverso.",tpslOk:"TP/SL colocado",remove:"Remover",confirm:"Confirmar",whole:"Posição inteira"},zh:{tpsl:"止盈/止损",tpPx:"止盈价",slPx:"止损价",tpslTitle:"止盈 / 止损",tpslNote:"触发价到达时以市价执行。",closeTitle:"平仓",cancelAll:"全部撤单",tpMkt:"止盈",slMkt:"止损",trigger:"触发价",estPnl:"预估盈亏",badTpsl:"请检查止盈/止损：做多时止盈高于价格、止损低于价格；做空相反。",tpslOk:"止盈/止损已设置",remove:"移除",confirm:"确认",whole:"全部仓位"},hi:{tpsl:"TP/SL",tpPx:"TP कीमत",slPx:"SL कीमत",tpslTitle:"टेक प्रॉफिट / स्टॉप लॉस",tpslNote:"ट्रिगर कीमत पहुँचने पर मार्केट पर निष्पादित होता है।",closeTitle:"पोज़िशन बंद करें",cancelAll:"सभी रद्द करें",tpMkt:"टेक प्रॉफिट",slMkt:"स्टॉप लॉस",trigger:"ट्रिगर",estPnl:"अनुमानित PnL",badTpsl:"TP/SL जाँचें: लॉन्ग में TP कीमत से ऊपर और SL नीचे; शॉर्ट में उल्टा।",tpslOk:"TP/SL लगाया गया",remove:"हटाएँ",confirm:"पुष्टि करें",whole:"पूरी पोज़िशन"},ar:{tpsl:"TP/SL",tpPx:"سعر جني الربح",slPx:"سعر وقف الخسارة",tpslTitle:"جني الربح / وقف الخسارة",tpslNote:"يُنفَّذ بسعر السوق عند بلوغ سعر التفعيل.",closeTitle:"إغلاق المركز",cancelAll:"إلغاء الكل",tpMkt:"جني الربح",slMkt:"وقف الخسارة",trigger:"التفعيل",estPnl:"الربح/الخسارة المتوقع",badTpsl:"تحقق من TP/SL: في الشراء يكون جني الربح أعلى من السعر ووقف الخسارة أدنى منه، وفي البيع العكس.",tpslOk:"تم وضع TP/SL",remove:"إزالة",confirm:"تأكيد",whole:"المركز بالكامل"},fr:{tpsl:"TP/SL",tpPx:"Prix TP",slPx:"Prix SL",tpslTitle:"Take profit / Stop loss",tpslNote:"S'exécute au marché quand le prix de déclenchement est atteint.",closeTitle:"Fermer la position",cancelAll:"Tout annuler",tpMkt:"Take profit",slMkt:"Stop loss",trigger:"Déclenchement",estPnl:"PnL estimé",badTpsl:"Vérifiez TP/SL : en long, TP au-dessus et SL en dessous du prix ; en short, l'inverse.",tpslOk:"TP/SL placé",remove:"Retirer",confirm:"Confirmer",whole:"Position entière"},ru:{tpsl:"TP/SL",tpPx:"Цена TP",slPx:"Цена SL",tpslTitle:"Тейк-профит / Стоп-лосс",tpslNote:"Исполняется по рынку при достижении цены срабатывания.",closeTitle:"Закрыть позицию",cancelAll:"Отменить все",tpMkt:"Тейк-профит",slMkt:"Стоп-лосс",trigger:"Срабатывание",estPnl:"Оценка PnL",badTpsl:"Проверьте TP/SL: в лонге TP выше цены, а SL ниже; в шорте наоборот.",tpslOk:"TP/SL установлен",remove:"Убрать",confirm:"Подтвердить",whole:"Вся позиция"},de:{tpsl:"TP/SL",tpPx:"TP-Preis",slPx:"SL-Preis",tpslTitle:"Take-Profit / Stop-Loss",tpslNote:"Wird bei Erreichen des Auslösepreises zum Marktpreis ausgeführt.",closeTitle:"Position schließen",cancelAll:"Alle stornieren",tpMkt:"Take-Profit",slMkt:"Stop-Loss",trigger:"Auslöser",estPnl:"Gesch. PnL",badTpsl:"TP/SL prüfen: bei Long TP über und SL unter dem Preis, bei Short umgekehrt.",tpslOk:"TP/SL gesetzt",remove:"Entfernen",confirm:"Bestätigen",whole:"Gesamte Position"},ja:{tpsl:"TP/SL",tpPx:"利確価格",slPx:"損切り価格",tpslTitle:"利確 / 損切り",tpslNote:"トリガー価格に達すると成行で執行されます。",closeTitle:"ポジションを決済",cancelAll:"すべてキャンセル",tpMkt:"利確",slMkt:"損切り",trigger:"トリガー",estPnl:"推定損益",badTpsl:"TP/SLを確認してください：ロングは利確が価格より上、損切りが下。ショートは逆です。",tpslOk:"TP/SLを設定しました",remove:"削除",confirm:"確認",whole:"全ポジション"},ko:{tpsl:"TP/SL",tpPx:"익절가",slPx:"손절가",tpslTitle:"익절 / 손절",tpslNote:"트리거 가격에 도달하면 시장가로 체결됩니다.",closeTitle:"포지션 종료",cancelAll:"모두 취소",tpMkt:"익절",slMkt:"손절",trigger:"트리거",estPnl:"예상 손익",badTpsl:"TP/SL을 확인하세요: 롱은 익절가가 가격보다 위, 손절가가 아래이며 숏은 반대입니다.",tpslOk:"TP/SL 설정 완료",remove:"제거",confirm:"확인",whole:"전체 포지션"},it:{tpsl:"TP/SL",tpPx:"Prezzo TP",slPx:"Prezzo SL",tpslTitle:"Take profit / Stop loss",tpslNote:"Si esegue a mercato al raggiungimento del prezzo di attivazione.",closeTitle:"Chiudi posizione",cancelAll:"Annulla tutti",tpMkt:"Take profit",slMkt:"Stop loss",trigger:"Attivazione",estPnl:"PnL stimato",badTpsl:"Controlla TP/SL: in long, TP sopra e SL sotto il prezzo; in short, il contrario.",tpslOk:"TP/SL impostato",remove:"Rimuovi",confirm:"Conferma",whole:"Intera posizione"},tr:{tpsl:"TP/SL",tpPx:"TP fiyatı",slPx:"SL fiyatı",tpslTitle:"Kâr al / Zarar durdur",tpslNote:"Tetik fiyatına ulaşıldığında piyasa fiyatından gerçekleşir.",closeTitle:"Pozisyonu kapat",cancelAll:"Tümünü iptal et",tpMkt:"Kâr al",slMkt:"Zarar durdur",trigger:"Tetik",estPnl:"Tahmini PnL",badTpsl:"TP/SL'yi kontrol edin: long'da TP fiyatın üstünde, SL altında; short'ta tersi.",tpslOk:"TP/SL ayarlandı",remove:"Kaldır",confirm:"Onayla",whole:"Tüm pozisyon"},vi:{tpsl:"TP/SL",tpPx:"Giá TP",slPx:"Giá SL",tpslTitle:"Chốt lời / Cắt lỗ",tpslNote:"Khớp theo giá thị trường khi chạm giá kích hoạt.",closeTitle:"Đóng vị thế",cancelAll:"Hủy tất cả",tpMkt:"Chốt lời",slMkt:"Cắt lỗ",trigger:"Kích hoạt",estPnl:"PnL ước tính",badTpsl:"Kiểm tra TP/SL: với long, TP trên giá và SL dưới giá; với short thì ngược lại.",tpslOk:"Đã đặt TP/SL",remove:"Gỡ",confirm:"Xác nhận",whole:"Toàn bộ vị thế"}};
   Object.keys(TPX).forEach(function (l) { TXT[l] = Object.assign({}, TXT[l] || {}, TPX[l]); });
+  var CAX = {en:{closeAll:"Close all",closeAllQ:"Close all positions at market price?"},es:{closeAll:"Cerrar todas",closeAllQ:"¿Cerrar todas las posiciones a precio de mercado?"},pt:{closeAll:"Fechar todas",closeAllQ:"Fechar todas as posições a preço de mercado?"},zh:{closeAll:"全部平仓",closeAllQ:"以市价平掉全部仓位？"},hi:{closeAll:"सभी बंद करें",closeAllQ:"सभी पोज़िशन मार्केट कीमत पर बंद करें?"},ar:{closeAll:"إغلاق الكل",closeAllQ:"إغلاق جميع المراكز بسعر السوق؟"},fr:{closeAll:"Tout fermer",closeAllQ:"Fermer toutes les positions au prix du marché ?"},ru:{closeAll:"Закрыть все",closeAllQ:"Закрыть все позиции по рыночной цене?"},de:{closeAll:"Alle schließen",closeAllQ:"Alle Positionen zum Marktpreis schließen?"},ja:{closeAll:"すべて決済",closeAllQ:"すべてのポジションを成行で決済しますか？"},ko:{closeAll:"모두 종료",closeAllQ:"모든 포지션을 시장가로 종료할까요?"},it:{closeAll:"Chiudi tutte",closeAllQ:"Chiudere tutte le posizioni a prezzo di mercato?"},tr:{closeAll:"Tümünü kapat",closeAllQ:"Tüm pozisyonlar piyasa fiyatından kapatılsın mı?"},vi:{closeAll:"Đóng tất cả",closeAllQ:"Đóng tất cả vị thế theo giá thị trường?"}};
+  Object.keys(CAX).forEach(function (l) { Object.assign(TXT[l], CAX[l]); });
 
   /* ---------- estado ---------- */
   var TFS = { "1m": "1m", "5m": "5m", "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1D", "1w": "1W" };
@@ -938,8 +940,9 @@
     if (!S.user && tableTab !== "assets") { el.innerHTML = empty(t("connectToTrade"), cbtn); return; }
     if (tableTab === "pos") {
       if (!pos.length) { el.innerHTML = empty(t("noPos")); return; }
+      var cAllP = '<div class="hx-ordbar"><button type="button" class="hx-tbtn" data-closeall="1">' + t("closeAll") + "</button></div>";
       if (narrow) {
-        el.innerHTML = pos.map(function (p) {
+        el.innerHTML = cAllP + pos.map(function (p) {
           var szi = num(p.szi), m = S.byCoin[p.coin], up = num(p.unrealizedPnl), roe = num(p.returnOnEquity) * 100, Lg = szi > 0;
           return '<div class="hx-pos"><div class="hx-pos-h">' + sideTag(Lg) + "<b>" + esc(p.coin) + '-USDC</b><em>' + (p.leverage && p.leverage.type === "isolated" ? t("isolated") : t("cross")) + " " + (p.leverage ? p.leverage.value + "x" : "") + "</em>" +
             '<span class="hx-pos-b"><button type="button" data-tpsl="' + esc(p.coin) + '">' + t("tpsl") + '</button><button type="button" data-close="' + esc(p.coin) + '">' + t("close") + "</button></span></div>" +
@@ -948,7 +951,7 @@
             "<div><span>" + t("entry") + "</span><b>" + fmtPx(p.entryPx, m) + "</b></div><div><span>" + t("markPx") + "</span><b>" + fmtPx(m && m.mark, m) + "</b></div><div><span>" + t("liq") + "</span><b>" + fmtPx(p.liquidationPx, m) + "</b></div><div class=\"hx-pos-w\"><span>" + t("tpsl") + "</span><b>" + tpslTxt(p.coin, m) + "</b></div></div></div>";
         }).join("");
       } else {
-        el.innerHTML = '<table class="hx-tbl"><thead><tr><th>' + t("symbol") + "</th><th>" + t("size") + "</th><th>" + t("entry") + "</th><th>" + t("markPx") + "</th><th>" + t("liq") + "</th><th>" + t("used") + "</th><th>" + t("pnl") + "</th><th>" + t("tpsl") + "</th><th></th></tr></thead><tbody>" +
+        el.innerHTML = cAllP + '<table class="hx-tbl"><thead><tr><th>' + t("symbol") + "</th><th>" + t("size") + "</th><th>" + t("entry") + "</th><th>" + t("markPx") + "</th><th>" + t("liq") + "</th><th>" + t("used") + "</th><th>" + t("pnl") + "</th><th>" + t("tpsl") + "</th><th></th></tr></thead><tbody>" +
           pos.map(function (p) {
             var szi = num(p.szi), m = S.byCoin[p.coin], up = num(p.unrealizedPnl), roe = num(p.returnOnEquity) * 100, Lg = szi > 0;
             return '<tr><td><span class="hx-sym ' + (Lg ? "l" : "s") + '"><b>' + esc(p.coin) + "-USDC</b><small>" + (Lg ? t("long") : t("short")) + " · " + (p.leverage && p.leverage.type === "isolated" ? t("isolated") : t("cross")) + " " + (p.leverage ? p.leverage.value + "x" : "") + "</small></span></td>" +
@@ -1024,6 +1027,28 @@
       S.busy = false; updateSubmit(); refreshAcct();
     };
   }
+  // cerrar todas las posiciones a mercado en un solo envio (reduce-only)
+  function closeAllModal() {
+    var pos = S.acct ? (S.acct.assetPositions || []).map(function (x) { return x.position; }).filter(function (p) { return num(p.szi) !== 0 && S.byCoin[p.coin]; }) : [];
+    if (!pos.length) return;
+    modal("<h3>" + t("closeAll") + '</h3><p class="hx-mnote">' + t("closeAllQ") + "</p>" + pos.map(function (p) {
+      var szi = num(p.szi), m = S.byCoin[p.coin], up = num(p.unrealizedPnl);
+      return '<div class="hx-mrow"><span>' + esc(p.coin) + "-USDC · " + (szi > 0 ? t("long") : t("short")) + " " + fmtSz(Math.abs(szi), m) + "</span>" + signPnl(up) + "</div>"; }).join("") +
+      '<button type="button" class="hx-btn hx-btn-w hx-mbtn" id="hpCaGo">' + t("confirm") + "</button>");
+    $("hpModalBody").onclick = async function (e) {
+      var c = e.target.closest("button"); if (!c || c.id !== "hpCaGo" || S.busy) return;
+      var orders = pos.map(function (p) { var m = S.byCoin[p.coin], szi = num(p.szi), isBuy = szi < 0;
+        return { asset: m.asset, isBuy: isBuy, px: HL.marketPx(m.mid || m.mark, isBuy, m.szDecimals), sz: Math.abs(szi), reduceOnly: true, tif: "Ioc", szDecimals: m.szDecimals }; });
+      modal(""); S.busy = t("closing"); updateSubmit();
+      try {
+        var r = await HL.placeOrders(S.agent, orders, S.builderActive);
+        var bad = ((r.response && r.response.data && r.response.data.statuses) || []).filter(function (x) { return x && x.error; })[0];
+        if (bad) throw new Error(bad.error);
+        toast(t("closeAll") + " ✓");
+      } catch (err) { toast(t("err") + ": " + niceErr(err), true); }
+      S.busy = false; updateSubmit(); refreshAcct();
+    };
+  }
   function tpslModal(coin) {
     var p = posOf(coin), m = S.byCoin[coin]; if (!p || !m) return;
     var szi = num(p.szi), abs = Math.abs(szi), Lg = szi > 0, ent = num(p.entryPx), old = posTpsl(coin);
@@ -1071,6 +1096,7 @@
     if (!S.agent || !S.agentOk) return enableTrading();
     try {
       if (b.dataset.close) return closeModal(b.dataset.close);
+      if (b.dataset.closeall) return closeAllModal();
       if (b.dataset.tpsl) return tpslModal(b.dataset.tpsl);
       if (b.dataset.cancelall) {
         var list = S.orders.map(function (o) { var mo = S.byCoin[o.coin]; return mo ? { asset: mo.asset, oid: o.oid } : null; }).filter(Boolean); if (!list.length) return;
