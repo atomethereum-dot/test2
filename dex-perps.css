@@ -599,3 +599,6 @@ img.hx-ic{object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
 .hx .hx-otabs .hx-pro select option{background:#16181c;color:#eaecef}
 .hx .hx-mgb{display:inline-grid;place-items:center;width:20px;height:20px;margin-inline-start:6px;padding:0;border:1px solid var(--ln2);border-radius:4px;background:none;color:var(--tx);font-size:12px;line-height:1;cursor:pointer;vertical-align:middle}
 .hx .hx-mgb:hover{border-color:#7d8594}
+
+/* TWAP: opcion aleatorio bajo la duracion */
+.hx .hx-twr{margin:2px 0 6px}

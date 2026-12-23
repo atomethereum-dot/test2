@@ -134,6 +134,8 @@
   Object.keys(TPX).forEach(function (l) { TXT[l] = Object.assign({}, TXT[l] || {}, TPX[l]); });
   var PRX = {en:{stopMkt:"Stop Market",stopLim:"Stop Limit",scale:"Scale",pro:"Pro",trigPx:"Trigger price",limPx:"Limit price",startPx:"Start price",endPx:"End price",nOrders:"Orders",margin:"Margin",addM:"Add",remM:"Remove",amount:"Amount",fundHist:"Funding",payment:"Payment",rate:"Rate",placedN:"{n} orders placed",minEach:"Each order must be at least 10 USDC",stopOk:"Stop order placed",noFund:"No funding payments in the last 7 days."},es:{stopMkt:"Stop Market",stopLim:"Stop Límite",scale:"Escalonada",pro:"Pro",trigPx:"Precio de activación",limPx:"Precio límite",startPx:"Precio inicial",endPx:"Precio final",nOrders:"Órdenes",margin:"Margen",addM:"Añadir",remM:"Quitar",amount:"Cantidad",fundHist:"Funding",payment:"Pago",rate:"Tasa",placedN:"{n} órdenes colocadas",minEach:"Cada orden debe ser de al menos 10 USDC",stopOk:"Orden stop colocada",noFund:"Sin pagos de funding en los últimos 7 días."},pt:{stopMkt:"Stop Market",stopLim:"Stop Limit",scale:"Escalonada",pro:"Pro",trigPx:"Preço de ativação",limPx:"Preço limite",startPx:"Preço inicial",endPx:"Preço final",nOrders:"Ordens",margin:"Margem",addM:"Adicionar",remM:"Remover",amount:"Quantia",fundHist:"Funding",payment:"Pagamento",rate:"Taxa",placedN:"{n} ordens colocadas",minEach:"Cada ordem deve ter pelo menos 10 USDC",stopOk:"Ordem stop colocada",noFund:"Sem pagamentos de funding nos últimos 7 dias."},zh:{stopMkt:"止损市价",stopLim:"止损限价",scale:"分批下单",pro:"高级",trigPx:"触发价",limPx:"限价",startPx:"起始价",endPx:"结束价",nOrders:"订单数",margin:"保证金",addM:"增加",remM:"减少",amount:"金额",fundHist:"资金费",payment:"支付",rate:"费率",placedN:"已下 {n} 笔订单",minEach:"每笔订单至少 10 USDC",stopOk:"止损单已下",noFund:"近 7 天没有资金费记录。"},hi:{stopMkt:"स्टॉप मार्केट",stopLim:"स्टॉप लिमिट",scale:"स्केल",pro:"प्रो",trigPx:"ट्रिगर कीमत",limPx:"लिमिट कीमत",startPx:"शुरुआती कीमत",endPx:"अंतिम कीमत",nOrders:"ऑर्डर",margin:"मार्जिन",addM:"जोड़ें",remM:"हटाएँ",amount:"राशि",fundHist:"फंडिंग",payment:"भुगतान",rate:"दर",placedN:"{n} ऑर्डर लगाए गए",minEach:"हर ऑर्डर कम से कम 10 USDC का होना चाहिए",stopOk:"स्टॉप ऑर्डर लगाया गया",noFund:"पिछले 7 दिनों में कोई फंडिंग भुगतान नहीं।"},ar:{stopMkt:"إيقاف بسعر السوق",stopLim:"إيقاف محدد",scale:"أوامر متدرجة",pro:"متقدم",trigPx:"سعر التفعيل",limPx:"السعر المحدد",startPx:"سعر البداية",endPx:"سعر النهاية",nOrders:"الأوامر",margin:"الهامش",addM:"إضافة",remM:"سحب",amount:"المبلغ",fundHist:"التمويل",payment:"الدفعة",rate:"المعدل",placedN:"تم وضع {n} أوامر",minEach:"يجب ألا يقل كل أمر عن 10 USDC",stopOk:"تم وضع أمر الإيقاف",noFund:"لا توجد دفعات تمويل في آخر 7 أيام."},fr:{stopMkt:"Stop marché",stopLim:"Stop limite",scale:"Échelonné",pro:"Pro",trigPx:"Prix de déclenchement",limPx:"Prix limite",startPx:"Prix de départ",endPx:"Prix final",nOrders:"Ordres",margin:"Marge",addM:"Ajouter",remM:"Retirer",amount:"Montant",fundHist:"Funding",payment:"Paiement",rate:"Taux",placedN:"{n} ordres placés",minEach:"Chaque ordre doit faire au moins 10 USDC",stopOk:"Ordre stop placé",noFund:"Aucun paiement de funding ces 7 derniers jours."},ru:{stopMkt:"Стоп-рыночный",stopLim:"Стоп-лимит",scale:"Сетка",pro:"Про",trigPx:"Цена срабатывания",limPx:"Лимитная цена",startPx:"Начальная цена",endPx:"Конечная цена",nOrders:"Ордера",margin:"Маржа",addM:"Добавить",remM:"Вывести",amount:"Сумма",fundHist:"Фандинг",payment:"Платёж",rate:"Ставка",placedN:"Размещено ордеров: {n}",minEach:"Каждый ордер должен быть не меньше 10 USDC",stopOk:"Стоп-ордер размещён",noFund:"За последние 7 дней выплат фандинга нет."},de:{stopMkt:"Stop-Market",stopLim:"Stop-Limit",scale:"Gestaffelt",pro:"Pro",trigPx:"Auslösepreis",limPx:"Limitpreis",startPx:"Startpreis",endPx:"Endpreis",nOrders:"Orders",margin:"Margin",addM:"Hinzufügen",remM:"Entfernen",amount:"Betrag",fundHist:"Funding",payment:"Zahlung",rate:"Rate",placedN:"{n} Orders platziert",minEach:"Jede Order muss mindestens 10 USDC betragen",stopOk:"Stop-Order platziert",noFund:"Keine Funding-Zahlungen in den letzten 7 Tagen."},ja:{stopMkt:"ストップ成行",stopLim:"ストップ指値",scale:"分割注文",pro:"プロ",trigPx:"トリガー価格",limPx:"指値価格",startPx:"開始価格",endPx:"終了価格",nOrders:"注文数",margin:"証拠金",addM:"追加",remM:"削除",amount:"数量",fundHist:"ファンディング",payment:"支払い",rate:"レート",placedN:"{n}件の注文を発注しました",minEach:"各注文は10 USDC以上が必要です",stopOk:"ストップ注文を発注しました",noFund:"過去7日間のファンディング支払いはありません。"},ko:{stopMkt:"스탑 마켓",stopLim:"스탑 리밋",scale:"분할 주문",pro:"프로",trigPx:"트리거 가격",limPx:"지정가",startPx:"시작 가격",endPx:"종료 가격",nOrders:"주문 수",margin:"증거금",addM:"추가",remM:"제거",amount:"금액",fundHist:"펀딩",payment:"지급",rate:"비율",placedN:"{n}건 주문 완료",minEach:"각 주문은 최소 10 USDC여야 합니다",stopOk:"스탑 주문 완료",noFund:"최근 7일간 펀딩 지급 내역이 없습니다."},it:{stopMkt:"Stop a mercato",stopLim:"Stop limite",scale:"Scaglionato",pro:"Pro",trigPx:"Prezzo di attivazione",limPx:"Prezzo limite",startPx:"Prezzo iniziale",endPx:"Prezzo finale",nOrders:"Ordini",margin:"Margine",addM:"Aggiungi",remM:"Rimuovi",amount:"Importo",fundHist:"Funding",payment:"Pagamento",rate:"Tasso",placedN:"{n} ordini inseriti",minEach:"Ogni ordine deve essere di almeno 10 USDC",stopOk:"Ordine stop inserito",noFund:"Nessun pagamento di funding negli ultimi 7 giorni."},tr:{stopMkt:"Stop Market",stopLim:"Stop Limit",scale:"Kademeli",pro:"Pro",trigPx:"Tetik fiyatı",limPx:"Limit fiyatı",startPx:"Başlangıç fiyatı",endPx:"Bitiş fiyatı",nOrders:"Emir sayısı",margin:"Teminat",addM:"Ekle",remM:"Çıkar",amount:"Tutar",fundHist:"Fonlama",payment:"Ödeme",rate:"Oran",placedN:"{n} emir verildi",minEach:"Her emir en az 10 USDC olmalı",stopOk:"Stop emri verildi",noFund:"Son 7 günde fonlama ödemesi yok."},vi:{stopMkt:"Stop thị trường",stopLim:"Stop giới hạn",scale:"Chia lệnh",pro:"Pro",trigPx:"Giá kích hoạt",limPx:"Giá giới hạn",startPx:"Giá bắt đầu",endPx:"Giá kết thúc",nOrders:"Số lệnh",margin:"Ký quỹ",addM:"Thêm",remM:"Rút",amount:"Số tiền",fundHist:"Funding",payment:"Thanh toán",rate:"Tỷ lệ",placedN:"Đã đặt {n} lệnh",minEach:"Mỗi lệnh phải tối thiểu 10 USDC",stopOk:"Đã đặt lệnh stop",noFund:"Không có khoản funding nào trong 7 ngày qua."}};
   Object.keys(PRX).forEach(function (l) { Object.assign(TXT[l], PRX[l]); });
+  var TWX = {en:{twap:"TWAP",minutes:"Minutes",runTime:"Running time",randomize:"Randomize",twapOk:"TWAP started",twapTab:"TWAP",executed:"Executed",avgPx:"Avg. price",ordHist:"Order history",status:"Status",stFilled:"Filled",stCanceled:"Canceled",stOpen:"Open",stTriggered:"Triggered",stRejected:"Rejected",modify:"Edit",modifyTitle:"Edit order",noTwap:"No TWAP orders yet.",noHistOrd:"No orders yet.",stFinished:"Finished",stActive:"Running",stTerminated:"Stopped"},es:{twap:"TWAP",minutes:"Minutos",runTime:"Duración",randomize:"Aleatorio",twapOk:"TWAP iniciado",twapTab:"TWAP",executed:"Ejecutado",avgPx:"Precio medio",ordHist:"Historial de órdenes",status:"Estado",stFilled:"Ejecutada",stCanceled:"Cancelada",stOpen:"Abierta",stTriggered:"Activada",stRejected:"Rechazada",modify:"Editar",modifyTitle:"Editar orden",noTwap:"Aún no hay órdenes TWAP.",noHistOrd:"Aún no hay órdenes.",stFinished:"Terminado",stActive:"En curso",stTerminated:"Detenido"},pt:{twap:"TWAP",minutes:"Minutos",runTime:"Duração",randomize:"Aleatório",twapOk:"TWAP iniciado",twapTab:"TWAP",executed:"Executado",avgPx:"Preço médio",ordHist:"Histórico de ordens",status:"Status",stFilled:"Executada",stCanceled:"Cancelada",stOpen:"Aberta",stTriggered:"Ativada",stRejected:"Rejeitada",modify:"Editar",modifyTitle:"Editar ordem",noTwap:"Ainda não há ordens TWAP.",noHistOrd:"Ainda não há ordens.",stFinished:"Concluído",stActive:"Em andamento",stTerminated:"Interrompido"},zh:{twap:"TWAP",minutes:"分钟",runTime:"执行时长",randomize:"随机化",twapOk:"TWAP 已启动",twapTab:"TWAP",executed:"已成交",avgPx:"均价",ordHist:"历史委托",status:"状态",stFilled:"已成交",stCanceled:"已撤销",stOpen:"未成交",stTriggered:"已触发",stRejected:"已拒绝",modify:"修改",modifyTitle:"修改订单",noTwap:"暂无 TWAP 订单。",noHistOrd:"暂无订单。",stFinished:"已完成",stActive:"进行中",stTerminated:"已停止"},hi:{twap:"TWAP",minutes:"मिनट",runTime:"अवधि",randomize:"रैंडम",twapOk:"TWAP शुरू हुआ",twapTab:"TWAP",executed:"निष्पादित",avgPx:"औसत कीमत",ordHist:"ऑर्डर इतिहास",status:"स्थिति",stFilled:"भरा गया",stCanceled:"रद्द",stOpen:"खुला",stTriggered:"ट्रिगर हुआ",stRejected:"अस्वीकृत",modify:"बदलें",modifyTitle:"ऑर्डर बदलें",noTwap:"अभी कोई TWAP ऑर्डर नहीं।",noHistOrd:"अभी कोई ऑर्डर नहीं।",stFinished:"पूरा",stActive:"चल रहा है",stTerminated:"रुका"},ar:{twap:"TWAP",minutes:"دقائق",runTime:"المدة",randomize:"عشوائي",twapOk:"بدأ أمر TWAP",twapTab:"TWAP",executed:"المنفَّذ",avgPx:"متوسط السعر",ordHist:"سجل الأوامر",status:"الحالة",stFilled:"منفَّذ",stCanceled:"ملغى",stOpen:"مفتوح",stTriggered:"مُفعَّل",stRejected:"مرفوض",modify:"تعديل",modifyTitle:"تعديل الأمر",noTwap:"لا توجد أوامر TWAP بعد.",noHistOrd:"لا توجد أوامر بعد.",stFinished:"منتهٍ",stActive:"قيد التنفيذ",stTerminated:"متوقف"},fr:{twap:"TWAP",minutes:"Minutes",runTime:"Durée",randomize:"Aléatoire",twapOk:"TWAP lancé",twapTab:"TWAP",executed:"Exécuté",avgPx:"Prix moyen",ordHist:"Historique des ordres",status:"Statut",stFilled:"Exécuté",stCanceled:"Annulé",stOpen:"Ouvert",stTriggered:"Déclenché",stRejected:"Rejeté",modify:"Modifier",modifyTitle:"Modifier l'ordre",noTwap:"Aucun ordre TWAP pour l'instant.",noHistOrd:"Aucun ordre pour l'instant.",stFinished:"Terminé",stActive:"En cours",stTerminated:"Arrêté"},ru:{twap:"TWAP",minutes:"Минуты",runTime:"Длительность",randomize:"Случайно",twapOk:"TWAP запущен",twapTab:"TWAP",executed:"Исполнено",avgPx:"Средняя цена",ordHist:"История ордеров",status:"Статус",stFilled:"Исполнен",stCanceled:"Отменён",stOpen:"Открыт",stTriggered:"Сработал",stRejected:"Отклонён",modify:"Изменить",modifyTitle:"Изменить ордер",noTwap:"TWAP-ордеров пока нет.",noHistOrd:"Ордеров пока нет.",stFinished:"Завершён",stActive:"Выполняется",stTerminated:"Остановлен"},de:{twap:"TWAP",minutes:"Minuten",runTime:"Laufzeit",randomize:"Zufällig",twapOk:"TWAP gestartet",twapTab:"TWAP",executed:"Ausgeführt",avgPx:"Durchschnittspreis",ordHist:"Orderverlauf",status:"Status",stFilled:"Ausgeführt",stCanceled:"Storniert",stOpen:"Offen",stTriggered:"Ausgelöst",stRejected:"Abgelehnt",modify:"Bearbeiten",modifyTitle:"Order bearbeiten",noTwap:"Noch keine TWAP-Orders.",noHistOrd:"Noch keine Orders.",stFinished:"Beendet",stActive:"Läuft",stTerminated:"Gestoppt"},ja:{twap:"TWAP",minutes:"分",runTime:"実行時間",randomize:"ランダム化",twapOk:"TWAPを開始しました",twapTab:"TWAP",executed:"約定済み",avgPx:"平均価格",ordHist:"注文履歴",status:"ステータス",stFilled:"約定",stCanceled:"キャンセル",stOpen:"未約定",stTriggered:"発動",stRejected:"拒否",modify:"編集",modifyTitle:"注文を編集",noTwap:"TWAP注文はまだありません。",noHistOrd:"注文はまだありません。",stFinished:"完了",stActive:"実行中",stTerminated:"停止"},ko:{twap:"TWAP",minutes:"분",runTime:"실행 시간",randomize:"랜덤화",twapOk:"TWAP 시작됨",twapTab:"TWAP",executed:"체결됨",avgPx:"평균가",ordHist:"주문 내역",status:"상태",stFilled:"체결",stCanceled:"취소됨",stOpen:"미체결",stTriggered:"트리거됨",stRejected:"거부됨",modify:"수정",modifyTitle:"주문 수정",noTwap:"아직 TWAP 주문이 없습니다.",noHistOrd:"아직 주문이 없습니다.",stFinished:"완료",stActive:"진행 중",stTerminated:"중지됨"},it:{twap:"TWAP",minutes:"Minuti",runTime:"Durata",randomize:"Casuale",twapOk:"TWAP avviato",twapTab:"TWAP",executed:"Eseguito",avgPx:"Prezzo medio",ordHist:"Storico ordini",status:"Stato",stFilled:"Eseguito",stCanceled:"Annullato",stOpen:"Aperto",stTriggered:"Attivato",stRejected:"Rifiutato",modify:"Modifica",modifyTitle:"Modifica ordine",noTwap:"Ancora nessun ordine TWAP.",noHistOrd:"Ancora nessun ordine.",stFinished:"Terminato",stActive:"In corso",stTerminated:"Interrotto"},tr:{twap:"TWAP",minutes:"Dakika",runTime:"Süre",randomize:"Rastgele",twapOk:"TWAP başladı",twapTab:"TWAP",executed:"Gerçekleşen",avgPx:"Ort. fiyat",ordHist:"Emir geçmişi",status:"Durum",stFilled:"Gerçekleşti",stCanceled:"İptal edildi",stOpen:"Açık",stTriggered:"Tetiklendi",stRejected:"Reddedildi",modify:"Düzenle",modifyTitle:"Emri düzenle",noTwap:"Henüz TWAP emri yok.",noHistOrd:"Henüz emir yok.",stFinished:"Bitti",stActive:"Sürüyor",stTerminated:"Durduruldu"},vi:{twap:"TWAP",minutes:"Phút",runTime:"Thời gian chạy",randomize:"Ngẫu nhiên",twapOk:"Đã bắt đầu TWAP",twapTab:"TWAP",executed:"Đã khớp",avgPx:"Giá TB",ordHist:"Lịch sử lệnh",status:"Trạng thái",stFilled:"Đã khớp",stCanceled:"Đã hủy",stOpen:"Đang mở",stTriggered:"Đã kích hoạt",stRejected:"Bị từ chối",modify:"Sửa",modifyTitle:"Sửa lệnh",noTwap:"Chưa có lệnh TWAP.",noHistOrd:"Chưa có lệnh.",stFinished:"Hoàn tất",stActive:"Đang chạy",stTerminated:"Đã dừng"}};
+  Object.keys(TWX).forEach(function (l) { Object.assign(TXT[l], TWX[l]); });
   var CAX = {en:{closeAll:"Close all",closeAllQ:"Close all positions at market price?"},es:{closeAll:"Cerrar todas",closeAllQ:"¿Cerrar todas las posiciones a precio de mercado?"},pt:{closeAll:"Fechar todas",closeAllQ:"Fechar todas as posições a preço de mercado?"},zh:{closeAll:"全部平仓",closeAllQ:"以市价平掉全部仓位？"},hi:{closeAll:"सभी बंद करें",closeAllQ:"सभी पोज़िशन मार्केट कीमत पर बंद करें?"},ar:{closeAll:"إغلاق الكل",closeAllQ:"إغلاق جميع المراكز بسعر السوق؟"},fr:{closeAll:"Tout fermer",closeAllQ:"Fermer toutes les positions au prix du marché ?"},ru:{closeAll:"Закрыть все",closeAllQ:"Закрыть все позиции по рыночной цене?"},de:{closeAll:"Alle schließen",closeAllQ:"Alle Positionen zum Marktpreis schließen?"},ja:{closeAll:"すべて決済",closeAllQ:"すべてのポジションを成行で決済しますか？"},ko:{closeAll:"모두 종료",closeAllQ:"모든 포지션을 시장가로 종료할까요?"},it:{closeAll:"Chiudi tutte",closeAllQ:"Chiudere tutte le posizioni a prezzo di mercato?"},tr:{closeAll:"Tümünü kapat",closeAllQ:"Tüm pozisyonlar piyasa fiyatından kapatılsın mı?"},vi:{closeAll:"Đóng tất cả",closeAllQ:"Đóng tất cả vị thế theo giá thị trường?"}};
   Object.keys(CAX).forEach(function (l) { Object.assign(TXT[l], CAX[l]); });
 
@@ -550,19 +552,21 @@
     var tpv = $("hpTp") ? $("hpTp").value : "", slv = $("hpSl") ? $("hpSl").value : "", tps = S.tpsl && !red && (S.type === "limit" || S.type === "market");
     if (m.onlyIsolated) S.cross = false;
     S.lev = Math.min(Math.max(1, S.lev), m.maxLev);
-    var lim = S.type === "limit", pro = /^(stopMkt|stopLim|scale)$/.test(S.type), unit = S.unit === "usd" ? "USDC" : esc(m.coin);
+    var lim = S.type === "limit", pro = /^(stopMkt|stopLim|scale|twap)$/.test(S.type), unit = S.unit === "usd" ? "USDC" : esc(m.coin);
     var trv = $("hpTrig") ? $("hpTrig").value : "", scs = $("hpScS") ? $("hpScS").value : "", sce = $("hpScE") ? $("hpScE").value : "", scn = $("hpScN") ? $("hpScN").value : "5";
     function inp(id, lbl, v, u) { return '<div class="hx-in" data-focus="' + id + '"><span class="hx-in-l">' + lbl + '</span><input id="' + id + '" inputmode="decimal" autocomplete="off" value="' + esc(v) + '"><span class="hx-in-u">' + (u == null ? "USDC" : u) + "</span></div>"; }
     var pxBlock = S.type === "stopMkt" ? inp("hpTrig", t("trigPx"), trv)
       : S.type === "stopLim" ? inp("hpTrig", t("trigPx"), trv) + inp("hpPx", t("limPx"), px)
       : S.type === "scale" ? inp("hpScS", t("startPx"), scs) + inp("hpScE", t("endPx"), sce) + inp("hpScN", t("nOrders"), scn, "")
+      : S.type === "twap" ? inp("hpTwM", t("runTime"), $("hpTwM") ? $("hpTwM").value : "30", t("minutes")) +
+        '<div class="hx-opts hx-twr"><label class="hx-check"><input type="checkbox" id="hpTwR"' + ($("hpTwR") && $("hpTwR").checked ? " checked" : "") + "><span>" + t("randomize") + "</span></label></div>"
       : null;
     if (lim && !px && isFinite(lastPx())) px = String(HL.roundPx(lastPx(), m.szDecimals));
     $("hpForm").innerHTML =
       '<div class="hx-chips"><button type="button" data-chip="mg">' + (S.cross ? t("cross") : t("isolated")) + CARET + '</button><button type="button" data-chip="lev">' + S.lev + "x" + CARET + "</button></div>" +
       '<div class="hx-otabs"><button type="button" data-type="limit" class="' + (S.type === "limit" ? "is-on" : "") + '">' + t("limit") + '</button><button type="button" data-type="market" class="' + (S.type === "market" ? "is-on" : "") + '">' + t("market") + "</button>" +
         '<label class="hx-pro' + (pro ? " is-on" : "") + '"><select id="hpPro" aria-label="' + t("pro") + '"><option value="">' + t("pro") + "</option>" +
-        [["stopMkt", t("stopMkt")], ["stopLim", t("stopLim")], ["scale", t("scale")]].map(function (o) { return '<option value="' + o[0] + '"' + (S.type === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>" + CARET + "</label></div>" +
+        [["stopMkt", t("stopMkt")], ["stopLim", t("stopLim")], ["scale", t("scale")], ["twap", t("twap")]].map(function (o) { return '<option value="' + o[0] + '"' + (S.type === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>" + CARET + "</label></div>" +
       '<div class="hx-avbl"><span>' + t("avbl") + '</span><b id="hpAvbl">— USDC</b><button type="button" class="hx-plus" data-dep="1" aria-label="' + t("depositBtn") + '"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>' +
       (pxBlock ? pxBlock : lim
         ? '<div class="hx-in" data-focus="hpPx"><span class="hx-in-l">' + t("priceLbl") + '</span><input id="hpPx" inputmode="decimal" autocomplete="off" value="' + esc(px) + '"><button type="button" class="hx-in-b" data-bbo="1">' + t("bbo") + '</button><span class="hx-in-u">USDC</span></div>'
@@ -821,7 +825,7 @@
     if (S.busy) return;
     var st = stage(); if (st !== "trade") return act(st);
     var m = cur(), isBuy = side === "long", reduce = $("hpReduce").checked;
-    if (/^(stopMkt|stopLim|scale)$/.test(S.type)) return submitPro(m, isBuy, reduce, side);
+    if (/^(stopMkt|stopLim|scale|twap)$/.test(S.type)) return submitPro(m, isBuy, reduce, side);
     var px = S.type === "market" ? HL.marketPx(m.mid || m.mark, isBuy, m.szDecimals) : orderPx();
     if (!(px > 0)) return toast(t("priceUsd") + "?", true);
     var refPx = S.type === "market" ? (m.mid || m.mark) : px, sz = orderSz(refPx);
@@ -854,6 +858,18 @@
   // ordenes avanzadas: stop a mercado, stop limite (se activan al tocar el precio) y escalonadas (varias limite repartidas)
   async function submitPro(m, isBuy, reduce, side) {
     var orders = [], ty = S.type, mk = m.mark || m.mid;
+    if (ty === "twap") {
+      var mins = Math.round(num($("hpTwM").value)); if (!(mins >= 5 && mins <= 1440)) return toast(t("runTime") + ": 5-1440 " + t("minutes"), true);
+      var tsz = orderSz(m.mid || m.mark); if (!(tsz > 0) || tsz * (m.mid || m.mark) < 10) return toast(t("min10"), true);
+      S.busy = t("working"); S.busySide = side; updateSubmit();
+      try {
+        if (!reduce) await HL.updateLeverage(S.agent, m.asset, S.cross, S.lev);
+        var tr = await HL.twapOrder(S.agent, { asset: m.asset, isBuy: isBuy, sz: tsz, reduceOnly: reduce, minutes: mins, randomize: $("hpTwR").checked, szDecimals: m.szDecimals });
+        var run = tr.response && tr.response.data && tr.response.data.status && tr.response.data.status.running;
+        toast(t("twapOk") + (run ? " #" + run.twapId : "")); $("hpAmt").value = ""; setPct(0); loadTwaps();
+      } catch (e) { toast(t("err") + ": " + niceErr(e), true); }
+      S.busy = false; S.busySide = null; updateSubmit(); refreshAcct(); return;
+    }
     if (ty === "scale") {
       var a = num($("hpScS").value), z = num($("hpScE").value), n = Math.round(num($("hpScN").value));
       if (!(a > 0) || !(z > 0)) return toast(t("startPx") + " / " + t("endPx") + "?", true);
@@ -984,7 +1000,17 @@
 
   /* ---------- posiciones, ordenes, historial y activos ---------- */
   var tableTab = "pos";
-  $("hpTabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tt]"); if (!b) return; tableTab = b.dataset.tt; renderTable(); if (tableTab === "hist") loadFills(); if (tableTab === "fund") loadFunding(); });
+  $("hpTabs").addEventListener("click", function (e) { var b = e.target.closest("[data-tt]"); if (!b) return; tableTab = b.dataset.tt; renderTable(); if (tableTab === "hist") loadFills(); if (tableTab === "fund") loadFunding(); if (tableTab === "twap") loadTwaps(); if (tableTab === "ohist") loadOrdHist(); });
+  async function loadTwaps() {
+    if (!S.user) return; var u = S.user;
+    try { var f = await HL.info({ type: "twapHistory", user: u }); if (u === S.user) { S.twaps = (f || []).slice().sort(function (a, b) { return (b.time || 0) - (a.time || 0); }).slice(0, 50); if (tableTab === "twap") renderTable(); } } catch (e) {}
+  }
+  async function loadOrdHist() {
+    if (!S.user) return; var u = S.user;
+    try { var f = await HL.info({ type: "historicalOrders", user: u }); if (u === S.user) { S.ohist = (f || []).slice(0, 100); if (tableTab === "ohist") renderTable(); } } catch (e) {}
+  }
+  // con la pestana TWAP abierta, su avance se actualiza cada 10 s
+  setInterval(function () { if (S.user && tableTab === "twap" && visible()) loadTwaps(); }, 10000);
   async function loadFunding() {
     if (!S.user) return; var u = S.user;
     try { var f = await HL.info({ type: "userFunding", user: u, startTime: Date.now() - 7 * 864e5 }); if (u === S.user) { S.funding = (f || []).slice().reverse().slice(0, 100); if (tableTab === "fund") renderTable(); } } catch (e) {}
@@ -993,7 +1019,7 @@
   function sideTag(isLong, txt) { return '<span class="hx-side-t ' + (isLong ? "up" : "dn") + '">' + (txt || (isLong ? t("long") : t("short"))) + "</span>"; }
   function renderTable() {
     var pos = S.acct ? (S.acct.assetPositions || []).map(function (p) { return p.position; }) : [], narrow = isNarrow();
-    $("hpTabs").innerHTML = [["pos", t("positions") + " (" + pos.length + ")"], ["ord", t("orders") + " (" + S.orders.length + ")"], ["hist", t("history")], ["fund", t("fundHist")], ["assets", t("assets")]].map(function (x) {
+    $("hpTabs").innerHTML = [["pos", t("positions") + " (" + pos.length + ")"], ["ord", t("orders") + " (" + S.orders.length + ")"], ["twap", t("twapTab")], ["hist", t("history")], ["ohist", t("ordHist")], ["fund", t("fundHist")], ["assets", t("assets")]].map(function (x) {
       return '<button type="button" data-tt="' + x[0] + '" class="' + (tableTab === x[0] ? "is-on" : "") + '">' + x[1] + "</button>"; }).join("");
     var el = $("hpTable"), cbtn = '<button type="button" class="hx-btn hx-btn-w hx-btn-s" data-connect="1">' + t("connect") + "</button>";
     if (!S.user && tableTab !== "assets") { el.innerHTML = empty(t("connectToTrade"), cbtn); return; }
@@ -1028,7 +1054,7 @@
         el.innerHTML = cAll + S.orders.map(function (o) {
           var B = o.side === "B", m = S.byCoin[o.coin];
           return '<div class="hx-ord"><div class="hx-ord-h">' + sideTag(B, B ? t("long") : t("short")) + "<b>" + esc(o.coin) + "-USDC</b><em>" + typeLbl(o) + " · " + dtm(o.timestamp) + "</em>" +
-            '<button type="button" data-cancel="' + o.oid + '" data-ccoin="' + esc(o.coin) + '">' + t("cancel") + "</button></div>" +
+            '<span class="hx-pos-b">' + (isTrig(o) ? "" : '<button type="button" data-edit="' + o.oid + '">' + t("modify") + "</button>") + '<button type="button" data-cancel="' + o.oid + '" data-ccoin="' + esc(o.coin) + '">' + t("cancel") + "</button></span></div>" +
             '<div class="hx-pos-g"><div><span>' + (isTrig(o) ? t("trigger") : t("price")) + "</span><b>" + oPx(o, m) + "</b></div><div><span>" + t("size") + " (" + esc(o.coin) + ")</span><b>" + oSz(o, m) + "</b></div><div><span>" + t("value") + "</span><b>" + oVal(o) + "</b></div></div></div>";
         }).join("");
       } else {
@@ -1036,9 +1062,24 @@
           S.orders.map(function (o) {
             var B = o.side === "B", m = S.byCoin[o.coin];
             return "<tr><td>" + dtm(o.timestamp) + "</td><td><b>" + esc(o.coin) + "-USDC</b></td><td>" + typeLbl(o) + '</td><td class="' + (B ? "up" : "dn") + '">' + (B ? t("long") : t("short")) + "</td><td>" + oPx(o, m) + "</td><td>" + oSz(o, m) + (num(o.sz) > 0 ? " " + esc(o.coin) : "") + "</td><td>" + oVal(o) + (oVal(o) !== "—" ? " USDC" : "") + "</td><td>" + (o.reduceOnly ? t("yes") : t("no")) +
-              '</td><td class="hx-tr"><button type="button" class="hx-tbtn" data-cancel="' + o.oid + '" data-ccoin="' + esc(o.coin) + '">' + t("cancel") + "</button></td></tr>";
+              '</td><td class="hx-tr">' + (isTrig(o) ? "" : '<button type="button" class="hx-tbtn" data-edit="' + o.oid + '">' + t("modify") + "</button> ") + '<button type="button" class="hx-tbtn" data-cancel="' + o.oid + '" data-ccoin="' + esc(o.coin) + '">' + t("cancel") + "</button></td></tr>";
           }).join("") + "</tbody></table>";
       }
+    } else if (tableTab === "twap") {
+      if (!S.twaps || !S.twaps.length) { el.innerHTML = empty(t("noTwap")); return; }
+      var stl = { activated: t("stActive"), finished: t("stFinished"), terminated: t("stTerminated") };
+      el.innerHTML = '<table class="hx-tbl' + (narrow ? " hx-tbl-n" : "") + '"><thead><tr><th>' + t("time") + "</th><th>" + t("symbol") + "</th><th>" + t("side") + "</th><th>" + t("size") + "</th><th>" + t("executed") + "</th>" + (narrow ? "" : "<th>" + t("avgPx") + "</th><th>" + t("runTime") + "</th>") + "<th>" + t("status") + "</th><th></th></tr></thead><tbody>" +
+        S.twaps.map(function (x) { var s2 = x.state || {}, m = S.byCoin[s2.coin], B = s2.side === "B", st = (x.status && (x.status.status || x.status)) || "", ex = num(s2.executedSz), act = st === "activated";
+          return "<tr><td>" + (narrow ? hms(s2.timestamp || x.time) : dtm(s2.timestamp || x.time)) + "</td><td><b>" + esc(s2.coin) + '</b></td><td class="' + (B ? "up" : "dn") + '">' + (B ? t("long") : t("short")) + "</td><td>" + fmtSz(s2.sz, m) + "</td><td>" + fmtSz(ex, m) + "</td>" +
+            (narrow ? "" : "<td>" + (ex > 0 ? fmtPx(num(s2.executedNtl) / ex, m) : "—") + "</td><td>" + esc(s2.minutes) + " " + t("minutes") + "</td>") + "<td>" + esc(stl[st] || st) + '</td><td class="hx-tr">' +
+            (act ? '<button type="button" class="hx-tbtn" data-twapc="' + esc(x.twapId) + '" data-tcoin="' + esc(s2.coin) + '">' + t("cancel") + "</button>" : "") + "</td></tr>"; }).join("") + "</tbody></table>";
+    } else if (tableTab === "ohist") {
+      if (!S.ohist || !S.ohist.length) { el.innerHTML = empty(t("noHistOrd")); return; }
+      var sth = { filled: t("stFilled"), canceled: t("stCanceled"), open: t("stOpen"), triggered: t("stTriggered"), rejected: t("stRejected"), marginCanceled: t("stCanceled"), reduceOnlyCanceled: t("stCanceled") };
+      el.innerHTML = '<table class="hx-tbl' + (narrow ? " hx-tbl-n" : "") + '"><thead><tr><th>' + t("time") + "</th><th>" + t("symbol") + "</th>" + (narrow ? "" : "<th>" + t("typeCol") + "</th>") + "<th>" + t("side") + "</th><th>" + t("price") + "</th>" + (narrow ? "" : "<th>" + t("size") + "</th>") + "<th>" + t("status") + "</th></tr></thead><tbody>" +
+        S.ohist.map(function (h) { var o = h.order || {}, m = S.byCoin[o.coin], B = o.side === "B";
+          return "<tr><td>" + (narrow ? hms(h.statusTimestamp || o.timestamp) : dtm(h.statusTimestamp || o.timestamp)) + "</td><td><b>" + esc(o.coin) + "</b></td>" + (narrow ? "" : "<td>" + typeLbl(o) + "</td>") + '<td class="' + (B ? "up" : "dn") + '">' + (B ? t("long") : t("short")) + "</td><td>" + (isTrig(o) ? trigTxt(o, m) : fmtPx(o.limitPx, m)) + "</td>" +
+            (narrow ? "" : "<td>" + (num(o.origSz) > 0 ? fmtSz(o.origSz, m) : t("whole")) + "</td>") + "<td>" + esc(sth[h.status] || h.status) + "</td></tr>"; }).join("") + "</tbody></table>";
     } else if (tableTab === "fund") {
       if (!S.funding || !S.funding.length) { el.innerHTML = empty(t("noFund")); return; }
       el.innerHTML = '<table class="hx-tbl' + (narrow ? " hx-tbl-n" : "") + '"><thead><tr><th>' + t("time") + "</th><th>" + t("symbol") + "</th>" + (narrow ? "" : "<th>" + t("size") + "</th>") + "<th>" + t("payment") + "</th><th>" + t("rate") + "</th></tr></thead><tbody>" +
@@ -1131,6 +1172,22 @@
       S.busy = false; updateSubmit(); refreshAcct();
     };
   }
+  function editModal(oid) {
+    var o = S.orders.filter(function (x) { return x.oid === oid; })[0], m = o && S.byCoin[o.coin]; if (!o || !m || isTrig(o)) return;
+    var B = o.side === "B";
+    modal("<h3>" + t("modifyTitle") + '</h3><div class="hx-mrow"><span>' + esc(o.coin) + "-USDC · " + t("limit") + '</span><b class="' + (B ? "up" : "dn") + '">' + (B ? t("long") : t("short")) + "</b></div>" +
+      '<div class="hx-in"><span class="hx-in-l">' + t("priceLbl") + '</span><input id="hpEdPx" inputmode="decimal" autocomplete="off" value="' + esc(o.limitPx) + '"><span class="hx-in-u">USDC</span></div>' +
+      '<div class="hx-in"><span class="hx-in-l">' + t("sizeLbl") + '</span><input id="hpEdSz" inputmode="decimal" autocomplete="off" value="' + esc(o.sz) + '"><span class="hx-in-u">' + esc(o.coin) + "</span></div>" +
+      '<button type="button" class="hx-btn hx-btn-w hx-mbtn" id="hpEdGo">' + t("confirm") + "</button>");
+    $("hpModalBody").onclick = async function (e) {
+      var c = e.target.closest("button"); if (!c || c.id !== "hpEdGo" || S.busy) return;
+      var px = num($("hpEdPx").value), sz = num($("hpEdSz").value); if (!(px > 0) || !(sz > 0)) return toast(t("priceLbl") + " / " + t("sizeLbl") + "?", true);
+      modal(""); S.busy = t("working"); updateSubmit();
+      try { await HL.modifyOrder(S.agent, oid, { asset: m.asset, isBuy: B, px: px, sz: sz, reduceOnly: !!o.reduceOnly, tif: o.tif || "Gtc", szDecimals: m.szDecimals }); toast(t("modify") + " ✓"); }
+      catch (err) { toast(t("err") + ": " + niceErr(err), true); }
+      S.busy = false; updateSubmit(); refreshAcct();
+    };
+  }
   function tpslModal(coin) {
     var p = posOf(coin), m = S.byCoin[coin]; if (!p || !m) return;
     var szi = num(p.szi), abs = Math.abs(szi), Lg = szi > 0, ent = num(p.entryPx), old = posTpsl(coin);
@@ -1180,6 +1237,11 @@
       if (b.dataset.close) return closeModal(b.dataset.close);
       if (b.dataset.closeall) return closeAllModal();
       if (b.dataset.margin) return marginModal(b.dataset.margin);
+      if (b.dataset.edit) return editModal(+b.dataset.edit);
+      if (b.dataset.twapc) {
+        var tm = S.byCoin[b.dataset.tcoin]; if (!tm) return;
+        S.busy = t("working"); updateSubmit(); await HL.twapCancel(S.agent, tm.asset, +b.dataset.twapc); toast(t("cancel") + " TWAP ✓"); setTimeout(loadTwaps, 600);
+      } else
       if (b.dataset.tpsl) return tpslModal(b.dataset.tpsl);
       if (b.dataset.cancelall) {
         var list = S.orders.map(function (o) { var mo = S.byCoin[o.coin]; return mo ? { asset: mo.asset, oid: o.oid } : null; }).filter(Boolean); if (!list.length) return;

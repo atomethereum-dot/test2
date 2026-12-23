@@ -156,6 +156,7 @@
     var j = await r.json().catch(function () { return { status: "err", response: "HTTP " + r.status }; });
     if (j.status !== "ok") throw new Error(typeof j.response === "string" ? j.response : JSON.stringify(j.response || j));
     // errores dentro de una orden aceptada a nivel de envio
+    var ds = j.response && j.response.data && j.response.data.status; if (ds && ds.error) throw new Error(ds.error); // TWAP
     var st = j.response && j.response.data && j.response.data.statuses;
     if (st && st.length && st[0] && st[0].error) throw new Error(st[0].error);
     return j;
@@ -211,6 +212,20 @@
     var n = nonce(), action = { type: "updateIsolatedMargin", asset: asset, isBuy: true, ntli: Math.round(usd * 1e6) };
     return exchange(action, n, await signL1(agent, action, n));
   }
+  // TWAP: reparte la orden en partes a mercado durante m minutos (5-1440); t = intervalos aleatorios
+  async function twapOrder(agent, o) {
+    var n = nonce(), action = { type: "twapOrder", twap: { a: o.asset, b: !!o.isBuy, s: wire(roundSz(o.sz, o.szDecimals)), r: !!o.reduceOnly, m: Math.round(o.minutes), t: !!o.randomize } };
+    return exchange(action, n, await signL1(agent, action, n));
+  }
+  async function twapCancel(agent, asset, twapId) {
+    var n = nonce(), action = { type: "twapCancel", a: asset, t: twapId };
+    return exchange(action, n, await signL1(agent, action, n));
+  }
+  // cambiar precio y tamano de una orden abierta sin cancelarla (batchModify, igual que el SDK)
+  async function modifyOrder(agent, oid, o) {
+    var n = nonce(), action = { type: "batchModify", modifies: [{ oid: oid, order: orderWire(o) }] };
+    return exchange(action, n, await signL1(agent, action, n));
+  }
   // TP/SL a mercado: al dispararse se ejecuta a mercado; el precio limite deja 10 % de margen
   function triggerLimitPx(trig, isBuy, szDecimals) { return roundPx(trig * (isBuy ? 1.1 : 0.9), szDecimals); }
   function marketPx(mid, isBuy, szDecimals) { return roundPx(mid * (isBuy ? 1 + CFG.slippage : 1 - CFG.slippage), szDecimals); }
@@ -218,5 +233,5 @@
   return { CFG: CFG, packb: packb, actionHash: actionHash, signL1: signL1, signUser: signUser, userTyped: userTyped,
     wire: wire, roundPx: roundPx, roundSz: roundSz, info: info, exchange: exchange, nonce: nonce,
     approveAgent: approveAgent, approveBuilderFee: approveBuilderFee, withdraw: withdraw, updateLeverage: updateLeverage,
-    orderWire: orderWire, orderAction: orderAction, placeOrders: placeOrders, cancel: cancel, cancelMany: cancelMany, marketPx: marketPx, triggerLimitPx: triggerLimitPx, updateIsolatedMargin: updateIsolatedMargin };
+    orderWire: orderWire, orderAction: orderAction, placeOrders: placeOrders, cancel: cancel, cancelMany: cancelMany, marketPx: marketPx, triggerLimitPx: triggerLimitPx, updateIsolatedMargin: updateIsolatedMargin, twapOrder: twapOrder, twapCancel: twapCancel, modifyOrder: modifyOrder };
 });
