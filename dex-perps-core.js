@@ -101,7 +101,8 @@
   var USER_TYPES = {
     approveAgent: ["HyperliquidTransaction:ApproveAgent", [["hyperliquidChain", "string"], ["agentAddress", "address"], ["agentName", "string"], ["nonce", "uint64"]]],
     approveBuilderFee: ["HyperliquidTransaction:ApproveBuilderFee", [["hyperliquidChain", "string"], ["maxFeeRate", "string"], ["builder", "address"], ["nonce", "uint64"]]],
-    withdraw3: ["HyperliquidTransaction:Withdraw", [["hyperliquidChain", "string"], ["destination", "string"], ["amount", "string"], ["time", "uint64"]]]
+    withdraw3: ["HyperliquidTransaction:Withdraw", [["hyperliquidChain", "string"], ["destination", "string"], ["amount", "string"], ["time", "uint64"]]],
+    usdClassTransfer: ["HyperliquidTransaction:UsdClassTransfer", [["hyperliquidChain", "string"], ["amount", "string"], ["toPerp", "bool"], ["nonce", "uint64"]]]
   };
   function userTyped(action) {
     var spec = USER_TYPES[action.type], fields = spec[1].map(function (f) { return { name: f[0], type: f[1] }; });
@@ -180,6 +181,11 @@
     var action = { type: "withdraw3", hyperliquidChain: CFG.chain, signatureChainId: chainIdHex, destination: user, amount: wire(amount), time: n };
     return exchange(action, n, await signUser(provider, user, action));
   }
+  async function usdClassTransfer(provider, user, chainIdHex, amount, toPerp) {
+    var n = nonce();
+    var action = { type: "usdClassTransfer", hyperliquidChain: CFG.chain, signatureChainId: chainIdHex, amount: wire(amount), toPerp: !!toPerp, nonce: n };
+    return exchange(action, n, await signUser(provider, user, action));
+  }
   async function updateLeverage(agent, asset, isCross, leverage) {
     var n = nonce(), action = { type: "updateLeverage", asset: asset, isCross: !!isCross, leverage: Math.round(leverage) };
     return exchange(action, n, await signL1(agent, action, n));
@@ -233,5 +239,5 @@
   return { CFG: CFG, packb: packb, actionHash: actionHash, signL1: signL1, signUser: signUser, userTyped: userTyped,
     wire: wire, roundPx: roundPx, roundSz: roundSz, info: info, exchange: exchange, nonce: nonce,
     approveAgent: approveAgent, approveBuilderFee: approveBuilderFee, withdraw: withdraw, updateLeverage: updateLeverage,
-    orderWire: orderWire, orderAction: orderAction, placeOrders: placeOrders, cancel: cancel, cancelMany: cancelMany, marketPx: marketPx, triggerLimitPx: triggerLimitPx, updateIsolatedMargin: updateIsolatedMargin, twapOrder: twapOrder, twapCancel: twapCancel, modifyOrder: modifyOrder };
+    orderWire: orderWire, orderAction: orderAction, placeOrders: placeOrders, cancel: cancel, cancelMany: cancelMany, marketPx: marketPx, triggerLimitPx: triggerLimitPx, updateIsolatedMargin: updateIsolatedMargin, twapOrder: twapOrder, twapCancel: twapCancel, modifyOrder: modifyOrder, usdClassTransfer: usdClassTransfer };
 });

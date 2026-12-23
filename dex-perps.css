@@ -602,3 +602,12 @@ img.hx-ic{object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
 
 /* TWAP: opcion aleatorio bajo la duracion */
 .hx .hx-twr{margin:2px 0 6px}
+
+/* simbolo de la posicion: abre ese mercado */
+.hx .hx-goc{padding:0;border:0;background:none;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;text-align:start}
+.hx .hx-goc:hover{text-decoration:underline}
+.hx .hx-lnk{display:block;width:100%;margin-top:10px;padding:6px 0;border:0;background:none;color:var(--t2);font:inherit;font-size:12.5px;cursor:pointer;text-align:center}
+.hx .hx-lnk:hover{color:var(--tx)}
+/* libro: unidad del tamano (moneda / USDC) */
+.hx-bu{all:unset;cursor:pointer;color:inherit;font:inherit;white-space:nowrap;border-bottom:1px dashed rgba(255,255,255,.25)}
+.hx-bu:hover{color:#eaecef}
