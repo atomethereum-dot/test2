@@ -26963,6 +26963,13 @@
       "c": "Jakarta, ID",
       "la": -6.2,
       "lo": 106.8
+    },
+    "0x60f5dd6d0f729fc873b414b84b2bf66de32eb98e": {
+      "t": 1798149979000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "São Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
     }
   }
 }
