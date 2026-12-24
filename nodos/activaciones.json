@@ -26921,6 +26921,48 @@
       "c": "Sao Paulo, BR",
       "la": -23.5,
       "lo": -46.6
+    },
+    "0xb9fa97a55a45adc72792aabffb313dcba4301d78": {
+      "t": 1798075337000,
+      "n": "Sectora Node Makassar",
+      "c": "Makassar, ID",
+      "la": -5.1,
+      "lo": 119.4
+    },
+    "0xe47d4ae7640ce72c7069f3a67932a79279592adc": {
+      "t": 1798081646000,
+      "n": "Sectora Node Jakarta",
+      "c": "Jakarta, ID",
+      "la": -6.2,
+      "lo": 106.8
+    },
+    "0x4d49925d5bbedd105afa9d285c4715ee5b6e83c6": {
+      "t": 1798087319000,
+      "n": "Sectora Node Jakarta",
+      "c": "Jakarta, ID",
+      "la": -6.2,
+      "lo": 106.8
+    },
+    "0xf5af7ab1a646004afb1574dcc8417a42653ff0fd": {
+      "t": 1798091394000,
+      "n": "Sectora Node Bangkok",
+      "c": "Bangkok, TH",
+      "la": 13.8,
+      "lo": 100.5
+    },
+    "0xed66498cd883f20834e592307c61b0ebbeea2595": {
+      "t": 1798095482000,
+      "n": "Sectora Node Jakarta",
+      "c": "Jakarta, ID",
+      "la": -6.2,
+      "lo": 106.8
+    },
+    "0x12e2cd51d4467a64b16cf3006ca4b878e79638ba": {
+      "t": 1798117328000,
+      "n": "Sectora Node Jakarta",
+      "c": "Jakarta, ID",
+      "la": -6.2,
+      "lo": 106.8
     }
   }
 }
