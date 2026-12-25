@@ -1,0 +1,44 @@
+/* Sectora DEX · indicadores y herramientas de dibujo (dex-ta.js). Solo estilos de elementos nuevos. */
+.sxta-tb{margin-left:auto;display:flex;align-items:center;gap:4px;flex:none}
+.sxta-btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 9px;border:1px solid transparent;border-radius:5px;background:none;color:var(--t2,#848e9c);font:500 12.5px/1 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.sxta-btn svg{width:17px;height:17px;flex:none}
+.sxta-btn:hover{color:var(--tx,#eaecef);background:rgba(255,255,255,.04)}
+.sxta-btn.is-on{color:var(--tx,#eaecef);background:var(--p3,#2b3139)}
+.sxta-bi{padding:0 6px}
+.sxta-cv{position:absolute;left:0;top:0;z-index:2;pointer-events:none;touch-action:auto}
+.sxta-cv.is-draw{pointer-events:auto;cursor:crosshair;touch-action:none}
+.sxta-leg{position:absolute;left:12px;right:80px;top:46px;z-index:3;pointer-events:none;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11.5px;line-height:1.6;font-variant-numeric:tabular-nums}
+.sxta-palon .hx-legend,.sxta-palon .sxta-leg{left:52px}
+.sxta-pal{position:absolute;left:6px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:2px;padding:4px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:rgba(14,17,22,.94);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.sxta-pal[hidden]{display:none}
+.sxta-pal button{width:32px;height:30px;display:grid;place-items:center;border:0;border-radius:5px;background:none;color:#b7bdc8;cursor:pointer;padding:0}
+.sxta-pal button svg{width:18px;height:18px}
+.sxta-pal button:hover{background:rgba(255,255,255,.06);color:#fff}
+.sxta-pal button.is-on{background:#1f8fff;color:#fff}
+.sxta-sep{display:block;height:1px;margin:3px 4px;background:rgba(255,255,255,.1)}
+.sxta-menu{position:absolute;top:6px;right:8px;z-index:6;width:236px;max-height:calc(100% - 12px);overflow:auto;padding:6px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(14,17,22,.97);box-shadow:0 12px 32px rgba(0,0,0,.55);font-family:"IBM Plex Sans",system-ui,sans-serif}
+.sxta-menu[hidden]{display:none}
+.sxta-mh{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 6px;color:#eaecef;font-size:13px;font-weight:600}
+.sxta-mh button{width:26px;height:26px;border:0;border-radius:5px;background:none;color:#848e9c;font-size:18px;line-height:1;cursor:pointer}
+.sxta-mh button:hover{background:rgba(255,255,255,.06);color:#fff}
+.sxta-mg{margin:6px 6px 3px;color:#5e6673;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.sxta-mi{display:flex;align-items:center;gap:9px;width:100%;min-height:32px;padding:6px 8px;border:0;border-radius:6px;background:none;color:#b7bdc8;font-size:13px;text-align:start;cursor:pointer}
+.sxta-mi:hover{background:rgba(255,255,255,.05);color:#fff}
+.sxta-mi i{width:10px;height:3px;border-radius:2px;flex:none}
+.sxta-mi span{flex:1}
+.sxta-mi b{width:16px;height:16px;flex:none;border:1px solid #474d57;border-radius:4px}
+.sxta-mi.is-on{color:#fff}
+.sxta-mi.is-on b{border-color:#1f8fff;background:#1f8fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.sxta-mx{display:block;width:100%;margin-top:6px;padding:8px;border:0;border-top:1px solid rgba(255,255,255,.08);background:none;color:#f6465d;font-size:12.5px;cursor:pointer;border-radius:0 0 6px 6px}
+.sxta-mx:hover{background:rgba(246,70,93,.08)}
+.sxta-hint{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:5;max-width:calc(100% - 24px);padding:6px 12px;border-radius:999px;background:rgba(31,143,255,.95);color:#fff;font-size:12px;line-height:1.3;text-align:center;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sxta-hint[hidden]{display:none}
+.sxta-del{position:absolute;z-index:5;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid rgba(246,70,93,.5);border-radius:6px;background:rgba(14,17,22,.96);color:#f6465d;font-size:12px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.sxta-del svg{width:15px;height:15px}
+.sxta-del[hidden]{display:none}
+@media (max-width:560px){
+  .sxta-bl{display:none}
+  .sxta-btn{padding:0 6px}
+  .sxta-leg{right:12px}
+  .sxta-menu{left:8px;right:8px;width:auto}
+}

@@ -315,6 +315,9 @@
       if (!p || p.time == null || !p.point || p.point.x < 0) { hovering = false; legend(); return; }
       hovering = true; legend(cIdx[p.time]);
     });
+    /* indicadores y dibujo (dex-ta.js): protegido, si falla el grafico sigue igual */
+    try { if (window.SXTA) window.SXTA.attach("spot", { LW: LW, chart: chart, series: cS, hasVol: false, box: $("hsChartBox"), tool: $("hsTfs").parentNode, legend: $("hsLegend"),
+      candles: function () { return C; }, toT: tLocal, key: function () { return "SECT"; }, tfMs: function () { return TFS[H.tf]; }, fmt: fPx }); } catch (e) {}
   }
   // velas a partir de precios reales: apertura = cierre de la vela anterior
   function build() {
@@ -335,6 +338,7 @@
     MAS.forEach(function (x, j) { var d = []; C.forEach(function (k, i) { var v = maAt(x[0], i); if (isFinite(v)) d.push({ time: tLocal(k.t), value: v }); }); maS[j].setData(d); });
     if (fit && C.length) { var n = C.length; chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - (isNarrow() ? 60 : 110)), to: n + 4 }); }
     if (!hovering) legend();
+    try { if (window.SXTA) window.SXTA.data("spot"); } catch (e) {}
   }
   function liveCandle() {
     if (!chart || !C.length || typeof H.price !== "number" || !isFinite(H.price) || H.price <= 0) return;
@@ -345,6 +349,7 @@
     cS.update({ time: tLocal(last.t), open: last.o, high: last.h, low: last.l, close: last.c });
     var i = C.length - 1; MAS.forEach(function (x, j) { var v = maAt(x[0], i); if (isFinite(v)) maS[j].update({ time: tLocal(last.t), value: v }); });
     if (!hovering) legend();
+    try { if (window.SXTA) window.SXTA.live("spot"); } catch (e) {}
   }
   function legend(i) {
     if (!C.length) { $("hsLegend").innerHTML = ""; return; }

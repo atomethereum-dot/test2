@@ -451,6 +451,9 @@
       if (!p || p.time == null || !p.point || p.point.x < 0) { hovering = false; legend(); return; }
       hovering = true; var i = S.cIdx ? S.cIdx[p.time] : null; legend(i == null ? null : i);
     });
+    /* indicadores y dibujo (dex-ta.js): protegido, si falla el grafico sigue igual */
+    try { if (window.SXTA) window.SXTA.attach("perps", { LW: LW, chart: chart, series: cS, hasVol: true, box: $("hpChartBox"), tool: $("hpTfs").parentNode, legend: $("hpLegend"),
+      candles: function () { return S.candles; }, toT: tLocal, key: function () { return S.coin; }, tfMs: function () { return TFMS[S.tf]; }, fmt: fmtPx }); } catch (e) {}
   }
   function bar(k) { return { time: tLocal(k.t), open: k.o, high: k.h, low: k.l, close: k.c }; }
   function vbar(k) { return { time: tLocal(k.t), value: k.v, color: k.c >= k.o ? "rgba(14,203,129,0.42)" : "rgba(246,70,93,0.42)" }; }
@@ -465,6 +468,7 @@
     MAS.forEach(function (x, j) { maS[j].setData(maData(x[0])); });
     if (fit && S.candles.length) { var n = S.candles.length; chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - (isNarrow() ? 70 : 130)), to: n + 6 }); }
     legend();
+    try { if (window.SXTA) window.SXTA.data("perps"); } catch (e) {}
   }
   function liveCandle(d) {
     if (!chart || !S.candles.length) return;
@@ -473,6 +477,7 @@
     cS.update(bar(k)); vS.update(vbar(k));
     var i = C.length - 1; MAS.forEach(function (x, j) { var v = maAt(x[0], i); if (isFinite(v)) maS[j].update({ time: tLocal(k.t), value: v }); });
     if (!hovering) legend();
+    try { if (window.SXTA) window.SXTA.live("perps"); } catch (e) {}
   }
   function legend(i) {
     var C = S.candles; if (!C.length) { $("hpLegend").innerHTML = ""; return; }
