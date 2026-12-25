@@ -292,8 +292,12 @@
     wsSub("ctx", { type: "activeAssetCtx", coin: S.coin }); wsSub("candle", { type: "candle", coin: S.coin, interval: S.tf });
     wsSub("bbo", { type: "bbo", coin: S.coin });
   }
+  /* en la miniatura del cover (iframe) los datos en vivo se pintan como mucho una vez por segundo por canal: se ve igual
+     de viva y gasta mucho menos. La terminal real (fuera del iframe) no cambia. */
+  var EMB = window.self !== window.top, EMBT = {};
   function onWs(ch, d) {
     if (!d) return;
+    if (EMB) { var nwE = Date.now(); if (nwE - (EMBT[ch] || 0) < 1000) return; EMBT[ch] = nwE; }
     if (ch === "l2Book") { if (d.coin !== S.coin) return; setBook(d); }
     else if (ch === "trades") { if (!d.length || d[0].coin !== S.coin) return; addTrades(d); }
     else if (ch === "activeAssetCtx") { var m = S.byCoin[d.coin]; if (!m || !d.ctx) return; applyCtx(m, d.ctx); if (d.coin === S.coin) { schedule("head"); schedule("calc"); } if (posOf(d.coin)) livePos(); }

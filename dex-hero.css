@@ -194,8 +194,15 @@ html.sxh-on .sxh{display:block}
 .sxh-vig{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.86) 84%,#000 100%),radial-gradient(118% 88% at 50% 40%,transparent 46%,rgba(0,0,0,.72) 100%)}
 /* fondo del cover: libro de ordenes a los lados que se mueve suave (dex-hero-book.js); verde #19d38f del video en la linea y en la segunda linea del titulo */
 .sxh-obg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#040507}
-.sxh-obg canvas{position:absolute;left:0;top:0;display:block;-webkit-mask-image:linear-gradient(90deg,#000,transparent 28%,transparent 72%,#000);mask-image:linear-gradient(90deg,#000,transparent 28%,transparent 72%,#000)}
-@media (max-width:600px){.sxh-obg canvas{opacity:.55;-webkit-mask-image:linear-gradient(90deg,#000,transparent 22%,transparent 78%,#000);mask-image:linear-gradient(90deg,#000,transparent 22%,transparent 78%,#000)}}
+.sxh-obg .ob-s{position:absolute;top:0;bottom:0;width:min(260px,20%)}.sxh-obg .ob-l{left:0}.sxh-obg .ob-r{right:0}
+.sxh-obg .ob-r1{position:absolute;left:0;right:0;height:22px}
+.sxh-obg .ob-r1 i{position:absolute;top:0;bottom:0;left:0;width:100%;transform-origin:0 50%;opacity:.5;transition:transform 1.2s cubic-bezier(.3,.6,.3,1),opacity .45s;background:linear-gradient(90deg,rgba(25,211,143,.2),rgba(25,211,143,.06))}
+.sxh-obg .ob-r .ob-r1 i{left:auto;right:0;transform-origin:100% 50%;background:linear-gradient(270deg,rgba(246,70,93,.2),rgba(246,70,93,.06))}
+.sxh-obg .ob-r1 i.fl{opacity:1}
+.sxh-obg .ob-r1 span{position:absolute;top:0;left:12px;font:12px/22px "IBM Plex Mono",ui-monospace,monospace;color:rgba(255,255,255,.14);white-space:nowrap}
+.sxh-obg .ob-r .ob-r1 span{left:auto;right:12px}
+.sxh-obg.is-still .ob-r1 i{transition:none}
+@media (max-width:600px){.sxh-obg .ob-s{opacity:.55;width:20%}}
 #sxHero .sxh-eb i{background:#19d38f}
 .sxh h1 .b{color:#19d38f}
 /* las tarjetas flotantes van por encima del degradado inferior de la terminal (antes quedaban apagadas a medias) */
