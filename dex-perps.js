@@ -435,7 +435,7 @@
     if (!LW || chart) return;
     chart = LW.createChart($("hpChartBox"), {
       autoSize: true,
-      layout: { background: { type: "solid", color: "transparent" }, textColor: "#848e9c", fontSize: 11, fontFamily: "'IBM Plex Sans', system-ui, sans-serif" },
+      layout: { attributionLogo: false, background: { type: "solid", color: "transparent" }, textColor: "#848e9c", fontSize: 11, fontFamily: "'IBM Plex Sans', system-ui, sans-serif" },
       grid: { vertLines: { color: "rgba(255,255,255,0.035)" }, horzLines: { color: "rgba(255,255,255,0.035)" } },
       crosshair: { mode: LW.CrosshairMode.Normal, vertLine: { color: "#5e6673", width: 1, style: 3, labelBackgroundColor: "#2b2f36" }, horzLine: { color: "#5e6673", width: 1, style: 3, labelBackgroundColor: "#2b2f36" } },
       rightPriceScale: { borderColor: "#1c1f24", scaleMargins: { top: isNarrow() ? 0.2 : 0.1, bottom: 0.24 } },

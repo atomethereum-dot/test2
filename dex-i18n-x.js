@@ -135,5 +135,8 @@
   var MKS = { en: "Markets", es: "Mercados", zh: "市场", hi: "मार्केट्स", ar: "الأسواق", pt: "Mercados", fr: "Marchés",
     ru: "Рынки", de: "Märkte", ja: "マーケット", ko: "마켓", it: "Mercati", tr: "Piyasalar", vi: "Thị trường" };
   Object.keys(MKS).forEach(function (l) { X[l] = X[l] || {}; X[l]["dex.tabs.markets"] = MKS[l]; });
+  /* enlace "Licenses" del pie del terminal, en los 14 idiomas */
+  var LIC = {"en": "Licenses", "es": "Licencias", "zh": "许可证", "hi": "लाइसेंस", "ar": "التراخيص", "pt": "Licenças", "fr": "Licences", "ru": "Лицензии", "de": "Lizenzen", "ja": "ライセンス", "ko": "라이선스", "it": "Licenze", "tr": "Lisanslar", "vi": "Giấy phép"};
+  Object.keys(LIC).forEach(function (l) { X[l] = X[l] || {}; X[l]["dex.footer.licenses"] = LIC[l]; });
   window.SECTORA_I18N_EXTRA = X;
 })();
