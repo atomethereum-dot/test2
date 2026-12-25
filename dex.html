@@ -53,7 +53,7 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
 <link rel="stylesheet" href="dex.css?v=20261013p" />
 <link rel="stylesheet" href="dex-perps.css?v=20261223k" />
 <link rel="stylesheet" href="dex-ta.css?v=20261225a" />
-<link rel="stylesheet" href="dex-hero.css?v=20261225c" />
+<link rel="stylesheet" href="dex-hero.css?v=20261225d" />
 <script>/* la analitica no se carga dentro de la miniatura de Perps de la portada (iframe) */if(window.self===window.top){(function(){var s=document.createElement("script");s.src="/analytics.js";s.defer=true;document.head.appendChild(s)})()}</script>
 </head>
 <body>
@@ -64,7 +64,7 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
      Misma tipografia que Trade y Perpetuals (IBM Plex Sans). Cabe entera en cualquier pantalla. El boton de operar la cierra y muestra el DEX. -->
 <div class="sxh" id="sxHero" role="dialog" aria-label="Sectora DEX">
   <div class="sxh-in">
-<div class="sxh-vbg" aria-hidden="true"><i></i></div>
+<div class="sxh-obg" aria-hidden="true"><canvas></canvas></div>
 <div class="sxh-vig" aria-hidden="true"></div>
     <div class="sxh-fx" aria-hidden="true"><i class="sxh-beam"></i><i class="sxh-src"></i><i class="sxh-glow"></i></div>
     <div class="sxh-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -301,6 +301,7 @@ window.__sxCG={30:j(30),1:j(1)}}catch(e){}})();</script>
   </div>
 </aside>
 <script src="dex-hero.js?v=20261223d" async></script>
+<script src="dex-hero-book.js?v=20261225a" defer></script>
 <!-- Aviso de Perps (modelo 19): una vez por persona, despues de la intro (dex-pop.js) -->
 <script src="dex-pop.js?v=20261223g" defer></script>
 <!-- Aviso "Deposita en 3 pasos": una vez por persona, al entrar a la terminal del DEX (dex-fund-pop.js) -->
