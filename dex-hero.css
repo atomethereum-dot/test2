@@ -192,6 +192,8 @@ html.sxh-on .sxh{display:block}
 .sxh{background:#000;--blue:#1569ff;--deep:#0d4fd8;--ink2:#c6ccd8;--ink3:#7c8496;--hair:rgba(255,255,255,.1)}
 .sxh-cells{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .sxh-vig{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.86) 84%,#000 100%),radial-gradient(118% 88% at 50% 40%,transparent 46%,rgba(0,0,0,.72) 100%)}
+/* fondo del cover: mapa de puntos con las ciudades que tienen nodos de Sectora activados (datos de nodos/activaciones.json) */
+.sxh-map{position:absolute;left:0;right:0;top:5%;height:min(78vh,62vw);z-index:0;pointer-events:none;background:url(dex-media/dex-hero-map.svg?v=20261225a) center/contain no-repeat;opacity:.45;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 95%);mask-image:linear-gradient(180deg,#000 55%,transparent 95%)}
 .sxh-fx{z-index:0}
 .sxh-beam{opacity:.55}.sxh-src{opacity:.8}
 .sxh-marks{position:absolute;inset:clamp(10px,1.6vw,22px);z-index:4;pointer-events:none}
