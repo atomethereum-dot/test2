@@ -625,7 +625,7 @@
         "<div><span>" + t("supply") + "</span><b>50,000,000 → 25,000,000</b></div>" +
         "<div><span>" + t("tax") + "</span><b>0% / 0%</b></div></div>" +
         '<div class="hs-links"><span>' + t("verify") + "</span>" +
-          [["https://www.coingecko.com/en/coins/sectora", "CoinGecko"], ["https://etherscan.io/token/" + SECT, "Etherscan"], ["docs/tokenomics.html", t("lock")],
+          [["https://www.coingecko.com/en/coins/sectora", "CoinGecko"], ["https://etherscan.io/token/" + SECT, "Etherscan"], ["https://www.team.finance/view-coin/0x8C9984B06281f1CA9416e493c2E602AaB08513db?name=Sectora&amp;symbol=SECT&amp;chainid=0x1&amp;serviceIdx=1", t("lock")],
            ["https://github.com/cyberscope-io/audits/blob/main/sect/audit.pdf", t("audit")], ["docs/", t("whitepaper")]].map(function (l) {
             return '<a href="' + l[0] + '" target="_blank" rel="noopener">' + esc(l[1]) + " ↗</a>"; }).join("") + "</div>";
     } else {
