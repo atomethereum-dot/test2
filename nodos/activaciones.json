@@ -26998,6 +26998,13 @@
       "c": "Manaus, BR",
       "la": -3.1,
       "lo": -60
+    },
+    "0x82529c64d53771cf1b09efd5d3bb7e56466a8ce1": {
+      "t": 1798384656000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "Sao Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
     }
   }
 }
