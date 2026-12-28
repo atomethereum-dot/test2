@@ -26998,6 +26998,48 @@
       "c": "Manaus, BR",
       "la": -3.1,
       "lo": -60
+    },
+    "0x82529c64d53771cf1b09efd5d3bb7e56466a8ce1": {
+      "t": 1798384656000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "Sao Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
+    },
+    "0xa0b8f0c3ad76e6f5ecac458926993ddb49ad4e96": {
+      "t": 1798399256000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "Sao Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
+    },
+    "0x50437dcaea471abc598ee1606b2deb41ec6536e7": {
+      "t": 1798417392000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "Sao Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
+    },
+    "0x4a5695e8e55ed673bd7093fd0ccc9031d73bc31e": {
+      "t": 1798418462000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "Sao Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
+    },
+    "0x99346132bfeec2b0f5813a0ad5c79360089a7c10": {
+      "t": 1798421258000,
+      "n": "Sectora Node Brussels",
+      "c": "Brussels, BE",
+      "la": 50.8,
+      "lo": 4.3
+    },
+    "0x7d66d1425dd42b41db4f453c309e81c9e7710058": {
+      "t": 1798423989000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "Sao Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
     }
   }
 }
