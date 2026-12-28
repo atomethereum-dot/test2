@@ -27026,6 +27026,13 @@
       "c": "Sao Paulo, BR",
       "la": -23.5,
       "lo": -46.6
+    },
+    "0x99346132bfeec2b0f5813a0ad5c79360089a7c10": {
+      "t": 1798421258000,
+      "n": "Sectora Node Brussels",
+      "c": "Brussels, BE",
+      "la": 50.8,
+      "lo": 4.3
     }
   }
 }
