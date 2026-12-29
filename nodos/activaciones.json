@@ -27089,6 +27089,13 @@
       "c": "Bangkok, TH",
       "la": 13.8,
       "lo": 100.5
+    },
+    "0xea5c8ed9c054c829108cdba697fb17a66a43020e": {
+      "t": 1798529189000,
+      "n": "Sectora Node Jakarta",
+      "c": "Jakarta, ID",
+      "la": -6.2,
+      "lo": 106.8
     }
   }
 }
