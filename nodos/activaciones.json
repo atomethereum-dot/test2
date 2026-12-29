@@ -27061,6 +27061,27 @@
       "c": "Jakarta, ID",
       "la": -6.2,
       "lo": 106.8
+    },
+    "0xf0af443dfd4ed558f9669682d9df71e5d17b2ae3": {
+      "t": 1798499243000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "Sao Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
+    },
+    "0xebf5d2b926bf811482f90f5eb6decc963e1c33fa": {
+      "t": 1798506741000,
+      "n": "Sectora Node Bangkok",
+      "c": "Bangkok, TH",
+      "la": 13.8,
+      "lo": 100.5
+    },
+    "0x44eba8bccf4cd9a12a9a186946fd769e32c4c5ac": {
+      "t": 1798507769000,
+      "n": "Sectora Node Sao Paulo",
+      "c": "São Paulo, BR",
+      "la": -23.5,
+      "lo": -46.6
     }
   }
 }
