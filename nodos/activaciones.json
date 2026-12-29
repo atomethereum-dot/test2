@@ -27131,6 +27131,13 @@
       "c": "Ho Chi Minh, VN",
       "la": 10.8,
       "lo": 106.7
+    },
+    "0x2ef4c0d936ed5dadec609df69d799c21c2086926": {
+      "t": 1798576598000,
+      "n": "Sectora Node Seoul",
+      "c": "Seoul, KR",
+      "la": 37.5,
+      "lo": 127
     }
   }
 }
