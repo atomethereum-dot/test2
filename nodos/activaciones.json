@@ -27124,6 +27124,13 @@
       "c": "Pontianak, ID",
       "la": 0,
       "lo": 109.3
+    },
+    "0x60bbf80d5893ea926e9d1e2a289c29943a4da2c5": {
+      "t": 1798553913000,
+      "n": "Sectora Node Ho Chi Minh",
+      "c": "Ho Chi Minh, VN",
+      "la": 10.8,
+      "lo": 106.7
     }
   }
 }
