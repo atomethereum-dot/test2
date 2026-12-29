@@ -27117,6 +27117,13 @@
       "c": "Jakarta, ID",
       "la": -6.2,
       "lo": 106.8
+    },
+    "0x852000eb777361b4aaf06e77aee0178711e36c7f": {
+      "t": 1798551669000,
+      "n": "Sectora Node Pontianak",
+      "c": "Pontianak, ID",
+      "la": 0,
+      "lo": 109.3
     }
   }
 }
