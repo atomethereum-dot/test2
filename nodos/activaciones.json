@@ -27208,6 +27208,13 @@
       "c": "Jakarta, ID",
       "la": -6.2,
       "lo": 106.8
+    },
+    "0x1df90a6a1596a31df9bb12aa4f0e447880691cb7": {
+      "t": 1798645800000,
+      "n": "Sectora Node Taipei",
+      "c": "Taipei, TW",
+      "la": 25.1,
+      "lo": 121.5
     }
   }
 }
