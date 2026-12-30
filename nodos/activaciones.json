@@ -27222,6 +27222,20 @@
       "c": "Jakarta, ID",
       "la": -6.2,
       "lo": 106.8
+    },
+    "0x5353e270d1fc02aa05355019535132a622de85dd": {
+      "t": 1798649868000,
+      "n": "Sectora Node Jakarta",
+      "c": "Jakarta, ID",
+      "la": -6.2,
+      "lo": 106.8
+    },
+    "0xcabd8dedd94e28b2e1af98a637cf73505a9f1668": {
+      "t": 1798650137000,
+      "n": "Sectora Node Jakarta",
+      "c": "Jakarta, ID",
+      "la": -6.2,
+      "lo": 106.8
     }
   }
 }
