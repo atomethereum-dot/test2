@@ -1,13 +1,5 @@
 {
   "pendientes": {
-    "0xf3d562f6de2a369afef8aaac1147062d5c20bcb6": {
-      "t": 1796034083000,
-      "n": "Sectora Node Singapore",
-      "c": "Singapore, SG",
-      "la": 1.4,
-      "lo": 103.8,
-      "chk": 1798618487711
-    },
     "0x1111111111111111111111111111111111111111": {
       "t": 1796335591000,
       "n": "SECTORA-PENTEST-PEND-20261203-7f3a9c",
