@@ -27243,6 +27243,13 @@
       "c": "Makassar, ID",
       "la": -5.1,
       "lo": 119.4
+    },
+    "0xc519e0d9601e268c17eb72bd321bbbc6910ccb63": {
+      "t": 1798659745000,
+      "n": "Sectora Node Amsterdam",
+      "c": "Amsterdam, NL",
+      "la": 52.4,
+      "lo": 4.9
     }
   }
 }
