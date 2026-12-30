@@ -27138,6 +27138,13 @@
       "c": "Seoul, KR",
       "la": 37.5,
       "lo": 127
+    },
+    "0x71dcb8d7e14126efbae13c108fe3325057e7729d": {
+      "t": 1798590239000,
+      "n": "Sectora Node Jakarta",
+      "c": "Jakarta, ID",
+      "la": -6.2,
+      "lo": 106.8
     }
   }
 }
