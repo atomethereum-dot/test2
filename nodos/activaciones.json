@@ -27257,6 +27257,13 @@
       "c": "Colombo, LK",
       "la": 6.9,
       "lo": 79.8
+    },
+    "0x6c59ae2aac9c8479c8e49c07934246caca960ce1": {
+      "t": 1798662424000,
+      "n": "Sectora Node Jakarta",
+      "c": "Jakarta, ID",
+      "la": -6.2,
+      "lo": 106.8
     }
   }
 }
