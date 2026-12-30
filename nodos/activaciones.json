@@ -27145,6 +27145,13 @@
       "c": "Jakarta, ID",
       "la": -6.2,
       "lo": 106.8
+    },
+    "0xf0ed074639273eb6dc38ef506bb819071ac1bfc1": {
+      "t": 1798593308000,
+      "n": "Sectora Node Singapore",
+      "c": "Singapore, SG",
+      "la": 1.3,
+      "lo": 103.8
     }
   }
 }
