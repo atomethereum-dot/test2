@@ -27250,6 +27250,13 @@
       "c": "Amsterdam, NL",
       "la": 52.4,
       "lo": 4.9
+    },
+    "0xdc542cc1dc9ff97a195384f66839ea776ed1ee22": {
+      "t": 1798661372000,
+      "n": "Sectora Node Colombo",
+      "c": "Colombo, LK",
+      "la": 6.9,
+      "lo": 79.8
     }
   }
 }
