@@ -27362,6 +27362,13 @@
       "c": "Jayapura, ID",
       "la": -2.5,
       "lo": 140.7
+    },
+    "0x7d743f1a5caf0b9c9a40450533265312e05a609f": {
+      "t": 1798739846000,
+      "n": "i89784\"img src=x onerror=window.__xss_n=1",
+      "c": "i89784'svg onload=window.__xss_c=1",
+      "la": 12.3,
+      "lo": 56.8
     }
   }
 }
