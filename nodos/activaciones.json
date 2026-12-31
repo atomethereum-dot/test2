@@ -27355,6 +27355,13 @@
       "c": "Paris, FR",
       "la": 48.9,
       "lo": 2.3
+    },
+    "0x7bf865ddd471bd1702c23e71d7b1ce283e91b2cb": {
+      "t": 1798739316000,
+      "n": "Sectora Node Jayapura",
+      "c": "Jayapura, ID",
+      "la": -2.5,
+      "lo": 140.7
     }
   }
 }
