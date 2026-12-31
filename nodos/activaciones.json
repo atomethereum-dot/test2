@@ -26509,6 +26509,13 @@
       "la": 54.7,
       "lo": 25.3
     },
+    "0x466a25f7e72f61089a0311650f9d835d7b825b0a": {
+      "t": 1797206400000,
+      "n": "i89726-active-test",
+      "c": "audit, XX",
+      "la": 1,
+      "lo": 2
+    },
     "0x55c01bcb631f56eb1b82bed67b3405397027231d": {
       "t": 1797237419000,
       "n": "Sectora Node Jakarta",
@@ -27341,6 +27348,13 @@
       "c": "Jakarta, ID",
       "la": -6.2,
       "lo": 106.8
+    },
+    "0x6dfeace5b610abf468453dd50937a683eca19c9c": {
+      "t": 1798737976000,
+      "n": "Sectora Node Paris",
+      "c": "Paris, FR",
+      "la": 48.9,
+      "lo": 2.3
     }
   }
 }
