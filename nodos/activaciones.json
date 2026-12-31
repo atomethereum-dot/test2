@@ -27278,6 +27278,13 @@
       "c": "TEST COORD",
       "la": 10.5,
       "lo": 20.5
+    },
+    "0x2244da66bd80245308749a3ee033ae0dd4ead23c": {
+      "t": 1798684359000,
+      "n": "Sectora Node Jakarta",
+      "c": "Jakarta, ID",
+      "la": -6.2,
+      "lo": 106.8
     }
   }
 }
