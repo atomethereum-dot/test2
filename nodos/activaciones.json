@@ -27320,6 +27320,13 @@
       "c": "Melbourne, AU",
       "la": -37.8,
       "lo": 145
+    },
+    "0x9ad67874ed62ecb75f9f40188c9ab1e2420ccc63": {
+      "t": 1798723438000,
+      "n": "Sectora Node Jakarta",
+      "c": "Jakarta, ID",
+      "la": -6.2,
+      "lo": 106.8
     }
   }
 }
