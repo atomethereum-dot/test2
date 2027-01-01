@@ -5795,7 +5795,7 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
       </div>
       <div class="wh-body">
         <p class="wh-lede">Every milestone Sectora describes is still in front of the token. That is the whole of the case, and it is a matter of record rather than opinion.</p>
-        <p class="wh-lede">#SECT trades on Uniswap, on Ethereum. The supply reduction has not happened and no centralized exchange has listed it. Four products — the Layer 3 blockchain, the DEX, the hash market and the post-quantum cybersecurity software — have finished interfaces and are in final testing on testnet, not yet in production. The NYSE process has not started.</p>
+        <p class="wh-lede">#SECT trades on Uniswap, on Ethereum. The supply reduction has not happened and no centralized exchange has listed it. The Sectora DEX is live on mainnet. Three products — the Layer 3 blockchain, the hash market and the post-quantum cybersecurity software — have finished interfaces and are in final testing on testnet, not yet in production. The NYSE process has not started.</p>
       </div>
     </div>
 
@@ -5803,9 +5803,9 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
       <div class="wh-bhead">
         <div>
           <span class="wh-k mono">Already built</span>
-          <p class="wh-bt">Four products with finished interfaces, now in final testing.</p>
+          <p class="wh-bt">Four products with finished interfaces: the DEX is live on mainnet and three are in final testing.</p>
         </div>
-        <span class="wh-bcount mono"><b>04</b> interfaces finished · <b>04</b> in final testing</span>
+        <span class="wh-bcount mono"><b>04</b> interfaces finished · <b>01</b> live on mainnet · <b>03</b> in final testing</span>
       </div>
       <ul class="wh-prods">
         <li class="wh-prod">
@@ -5819,7 +5819,7 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
           <span class="wh-pn mono">02</span>
           <h3>DEX</h3>
           <p class="mono">Swaps and liquidity</p>
-          <dl class="mono"><div><dt>Interface</dt><dd class="wh-ok">Finished</dd></div><div><dt>Status</dt><dd class="wh-tst">Final testing</dd></div></dl>
+          <dl class="mono"><div><dt>Interface</dt><dd class="wh-ok">Finished</dd></div><div><dt>Status</dt><dd class="wh-ok">Mainnet live</dd></div></dl>
           <a class="wh-open mono" href="https://sectoraorg.com/dex" target="_blank" rel="noopener noreferrer">Open DEX <i aria-hidden="true">↗</i></a>
         </li>
         <li class="wh-prod">
@@ -6434,7 +6434,7 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
       <p class="eyebrow mono reveal"><i></i>Developments</p>
       <h2 class="reveal" style="--d:.06s">Seven products on one security layer.</h2>
       <p class="p-lede reveal" style="--d:.12s">
-        Each one runs on the same security layer. Staking is live on Ethereum mainnet, five are open on testnet and the stablecoin is still in progress.
+        Each one runs on the same security layer. Staking and the DEX are live on mainnet, four are open on testnet and the stablecoin is still in progress.
       </p>
       <p class="p-count mono reveal" style="--d:.18s">07 products · 06 live</p>
 
@@ -6504,6 +6504,7 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
         <span class="p-num">06</span>
         <span class="p-name">DEX</span>
         <div class="p-meta">
+          <span class="p-tag"><span class="led" aria-hidden="true"></span>Mainnet live</span>
           <span class="p-desc">A decentralized exchange where the assets issued on the protocol can be traded and priced.</span>
           <a class="p-live" href="https://sectoraorg.com/dex" target="_blank" rel="noopener noreferrer"><span class="led"></span>Open DEX <i>↗</i></a>
         </div>
@@ -6582,6 +6583,7 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
         <h3>Testnet</h3>
         <ul class="tl-ml">
           <li>Staking — live on Ethereum mainnet</li>
+          <li>Sectora DEX — live on mainnet since Dec 22, 2026</li>
           <li>Testnet infrastructure deployed: Sectora L3 blockchain, node validation, DEX</li>
           <li>Hash market (Dashboard) — Testnet live: node activation in one click, hash packages and a live node map</li>
         </ul>
@@ -10952,7 +10954,7 @@ window.SECT_DPR = () => Math.min(window.devicePixelRatio || 1,
     if(pidiendo) return pidiendo;
     pidiendo = new Promise((ok, mal) => {
       const sc = document.createElement('script');
-      sc.src = 'i18n-home.js?v=20261207a';
+      sc.src = 'i18n-home.js?v=20270101a';
       sc.onload = () => { TR = window.__SECT_TR || {}; ok(TR); };
       sc.onerror = () => { pidiendo = null; mal(); };
       document.head.appendChild(sc);
