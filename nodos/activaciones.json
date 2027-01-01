@@ -27397,6 +27397,13 @@
       "c": "Makassar, ID",
       "la": -5.1,
       "lo": 119.4
+    },
+    "0x3e8c8fe52d83dc374becd9e1034daddea8702b98": {
+      "t": 1798787398000,
+      "n": "Sectora Node Chicago",
+      "c": "Chicago, US",
+      "la": 41.9,
+      "lo": -87.7
     }
   }
 }
