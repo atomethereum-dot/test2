@@ -2445,6 +2445,9 @@
   .tl-item .tl-ml{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;max-width:46ch}
   .tl-item .tl-ml li{position:relative;padding-left:15px;font-size:14px;line-height:1.6;color:var(--ink-3)}
   .tl-item .tl-ml li::before{content:'';position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--blue)}
+  .tl-item .tl-ml li.tl-live{color:var(--ink-2)}
+  .tl-item .tl-ml li.tl-live::before{width:6px;height:6px;top:.55em;left:-1px;background:#3ecf8e;box-shadow:0 0 7px 1px rgba(62,207,142,.75)}
+  .tl-item .tl-ml li.tl-live .tl-tag{margin:4px 0 0;vertical-align:1px}
 
   @media (max-width:980px){
     .rsm-inner{grid-template-columns:1fr;gap:0}
@@ -6410,7 +6413,7 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
       <h2>Our <b>projects</b></h2>
       <div class="wipe-list" id="wipe-list">
         <span>Layer 3</span><span>Tokenization</span><span>Node validation</span>
-        <span>Post-Quantum Cybersecurity</span><span>Staking</span><span>DEX</span><span>USD-SEC</span>
+        <span>Post-Quantum Cybersecurity</span><span translate="no">Staking</span><span>DEX</span><span>USD-SEC</span>
       </div>
       <p class="wipe-count"><b id="wipe-n">00</b> / 07 products</p>
     </div>
@@ -6612,7 +6615,7 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
         <span class="tl-q">2027 · Phase 5</span>
         <h3>DEX, tokenization &amp; security software</h3>
         <ul class="tl-ml">
-          <li>Multi-trade DEX mainnet launch — completed Dec 22, 2026</li>
+          <li class="tl-live">Multi-trade DEX mainnet launch <span class="tl-tag">Launched · Dec 22, 2026</span></li>
           <li>Tokenization of custodied RWA assets</li>
           <li>Advanced Security Software released to the public and to technology companies</li>
         </ul>
@@ -10954,7 +10957,7 @@ window.SECT_DPR = () => Math.min(window.devicePixelRatio || 1,
     if(pidiendo) return pidiendo;
     pidiendo = new Promise((ok, mal) => {
       const sc = document.createElement('script');
-      sc.src = 'i18n-home.js?v=20270101c';
+      sc.src = 'i18n-home.js?v=20270101d';
       sc.onload = () => { TR = window.__SECT_TR || {}; ok(TR); };
       sc.onerror = () => { pidiendo = null; mal(); };
       document.head.appendChild(sc);
@@ -10982,6 +10985,46 @@ window.SECT_DPR = () => Math.min(window.devicePixelRatio || 1,
       }
     }
   })(document.body);
+
+  /* ---- palabras que el traductor del navegador no debe tocar ----
+     Chrome y Safari traducen "staking" como "apostar" y "testnet" como
+     "red de pruebas". Cada nodo de texto que las lleva pasa a vivir dentro
+     de un <sect-t>, y esas palabras van en <sect-nt translate="no">. El
+     nodo original sigue siendo el primer hijo del contenedor, asi que el
+     diccionario lo sigue encontrando; escribir() rehace el resto. */
+  const NT = /\b(Multi-trade DEX|[Ss]taking|[Tt]estnet|[Mm]ainnet)\b/g;
+  function escribir(n, txt){
+    const c = n.parentNode;
+    if(!c || c.nodeName !== 'SECT-T'){ n.nodeValue = txt; return; }
+    while(c.lastChild && c.lastChild !== n) c.removeChild(c.lastChild);
+    NT.lastIndex = 0;
+    let m, ult = 0, primero = true;
+    while((m = NT.exec(txt))){
+      const antes = txt.slice(ult, m.index);
+      if(primero){ n.nodeValue = antes; primero = false; }
+      else if(antes) c.appendChild(document.createTextNode(antes));
+      const w = document.createElement('sect-nt');
+      w.setAttribute('translate', 'no');
+      w.textContent = m[0];
+      c.appendChild(w);
+      ult = m.index + m[0].length;
+    }
+    const resto = txt.slice(ult);
+    if(primero) n.nodeValue = resto;
+    else if(resto) c.appendChild(document.createTextNode(resto));
+  }
+  function proteger(n){
+    const pe = n.parentElement;
+    if(!pe || pe.nodeName === 'SECT-T') return;
+    if(pe.closest('[translate="no"], h1, #title, #intro, #wipe-title')) return;
+    NT.lastIndex = 0;
+    if(!NT.test(n.nodeValue)) return;
+    const c = document.createElement('sect-t');
+    pe.insertBefore(c, n);
+    c.appendChild(n);
+    escribir(n, n.nodeValue);
+  }
+  nodos.forEach(([n]) => proteger(n));
 
   function traducir(orig, d){
     const partes = orig.split('\n');
@@ -11023,9 +11066,9 @@ window.SECT_DPR = () => Math.min(window.devicePixelRatio || 1,
     if(cod !== 'en' && !TR){ cargarTR().then(() => aplicar(cod), () => {}); return; }
     const d = cod === 'en' ? null : TR[cod];
     for(const [n, orig] of nodos){
-      if(!d){ n.nodeValue = orig; continue; }
+      if(!d){ escribir(n, orig); continue; }
       const t = traducir(orig, d);
-      n.nodeValue = t === null ? orig : t;
+      escribir(n, t === null ? orig : t);
     }
     /* titular: se reconstruye desde el original y se vuelve a trocear */
     if(window.__SECT_TITULO_SET){
@@ -11070,7 +11113,7 @@ window.SECT_DPR = () => Math.min(window.devicePixelRatio || 1,
     const d = cod && cod !== 'en' && TR ? TR[cod] : null;
     for(const [n, orig] of protegidos){
       const t = d ? traducir(orig, d) : null;
-      n.nodeValue = t === null ? orig : t;
+      escribir(n, t === null ? orig : t);
     }
   }
   function vigilarTraductor(){
