@@ -2192,6 +2192,9 @@
   .p-tag{display:inline-flex;align-items:center;gap:10px;margin:2px 0 14px;padding:7px 12px 7px 11px;
     border:1px solid rgba(37,211,102,.4);background:rgba(37,211,102,.08);color:#25d366;
     font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  .p-tags{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+  .p-tags .p-tag{margin:0}
+  .p-tag--n{color:#8ff0b8;border-color:rgba(37,211,102,.28);background:rgba(37,211,102,.05)}
   .p-tag .led{position:relative;width:6px;height:6px;border-radius:50%;flex:none;
     background:#25d366;box-shadow:0 0 10px 1px rgba(37,211,102,.65)}
   .p-tag .led::after{content:'';position:absolute;inset:-4px;border-radius:50%;
@@ -6444,7 +6447,7 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
       <div class="p-index reveal" style="--d:.24s" aria-hidden="true">
         <span class="p-index-num" id="p-index-num">01</span>
         <span class="p-rail" id="p-rail"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="p-index-name" id="p-index-name">Blockchain Layer 3</span>
+        <span class="p-index-name" id="p-index-name" translate="no">Blockchain Layer 3</span>
       </div>
     </div></div>
 
@@ -6505,10 +6508,10 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
       <div class="p-row reveal" style="--d:0.36s">
         <span class="p-mark"></span>
         <span class="p-num">06</span>
-        <span class="p-name">DEX</span>
+        <span class="p-name" translate="no">Perpetual DEX</span>
         <div class="p-meta">
-          <span class="p-tag"><span class="led" aria-hidden="true"></span>Mainnet live</span>
-          <span class="p-desc">A decentralized exchange where the assets issued on the protocol can be traded and priced.</span>
+          <span class="p-tags"><span class="p-tag"><span class="led" aria-hidden="true"></span>Mainnet live</span><span class="p-tag p-tag--n">170+ markets</span></span>
+          <span class="p-desc">Trade perpetuals on 170+ markets with up to 40x leverage, and buy $SECT on spot. Every order is signed by your own wallet.</span>
           <a class="p-live" href="https://sectoraorg.com/dex" target="_blank" rel="noopener noreferrer"><span class="led"></span>Open DEX <i>↗</i></a>
         </div>
       </div>
@@ -10957,7 +10960,7 @@ window.SECT_DPR = () => Math.min(window.devicePixelRatio || 1,
     if(pidiendo) return pidiendo;
     pidiendo = new Promise((ok, mal) => {
       const sc = document.createElement('script');
-      sc.src = 'i18n-home.js?v=20270101d';
+      sc.src = 'i18n-home.js?v=20270101f';
       sc.onload = () => { TR = window.__SECT_TR || {}; ok(TR); };
       sc.onerror = () => { pidiendo = null; mal(); };
       document.head.appendChild(sc);
