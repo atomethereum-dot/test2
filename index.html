@@ -5823,8 +5823,8 @@ body.nvp-abierto .ck{opacity:0;pointer-events:none;visibility:hidden}
         </li>
         <li class="wh-prod">
           <span class="wh-pn mono">02</span>
-          <h3>DEX</h3>
-          <p class="mono">Swaps and liquidity</p>
+          <h3 translate="no">Perpetual DEX</h3>
+          <p class="mono">Perpetuals · 170+ markets</p>
           <dl class="mono"><div><dt>Interface</dt><dd class="wh-ok">Finished</dd></div><div><dt>Status</dt><dd class="wh-ok">Mainnet live</dd></div></dl>
           <a class="wh-open mono" href="https://sectoraorg.com/dex" target="_blank" rel="noopener noreferrer">Open DEX <i aria-hidden="true">↗</i></a>
         </li>
@@ -10960,7 +10960,7 @@ window.SECT_DPR = () => Math.min(window.devicePixelRatio || 1,
     if(pidiendo) return pidiendo;
     pidiendo = new Promise((ok, mal) => {
       const sc = document.createElement('script');
-      sc.src = 'i18n-home.js?v=20270101f';
+      sc.src = 'i18n-home.js?v=20270101g';
       sc.onload = () => { TR = window.__SECT_TR || {}; ok(TR); };
       sc.onerror = () => { pidiendo = null; mal(); };
       document.head.appendChild(sc);
