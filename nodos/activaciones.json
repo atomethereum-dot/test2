@@ -27474,6 +27474,13 @@
       "c": "Jakarta, ID",
       "la": -6.2,
       "lo": 106.8
+    },
+    "0x28862672ddb702aa8c14e2b41f6ba8915002dd54": {
+      "t": 1798922723000,
+      "n": "Sectora Node Los Angeles",
+      "c": "Los Angeles, US",
+      "la": 34.1,
+      "lo": -118.2
     }
   }
 }
